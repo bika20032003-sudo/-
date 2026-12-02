@@ -17,7 +17,7 @@ export const EquipmentInspectionModal = ({ isOpen, onClose, onSave, currentUser 
     inspectionNumber: `EQP-INSP-${Date.now().toString().slice(-6)}`,
     date: todayStr,
     dayName: dayName,
-    location: 'مسار طريق أوباري - غات (360 كم) • المرحلة الأولى والثانية',
+    location: 'مسار الطريق الرئيسي (360 كم) • المرحلة الأولى والثانية',
     contractor: 'الشركة العامة للطرق والجسور / ائتلاف الشركات المنفذة',
     inspectorName: currentUser?.name || 'م. مهندس الآليات والمعدات',
     inspectorRole: currentUser?.title || currentUser?.role || 'مسؤول المعدات والآليات الميداني',
@@ -49,7 +49,7 @@ export const EquipmentInspectionModal = ({ isOpen, onClose, onSave, currentUser 
         name: '',
         code: '',
         operator: '',
-        sector: 'مسار طريق أوباري - غات',
+        sector: 'المسار العام للطريق',
         status: 'operational',
         meterHours: '',
         fuelLevel: '100%',
@@ -78,8 +78,8 @@ export const EquipmentInspectionModal = ({ isOpen, onClose, onSave, currentUser 
   const handleExportExcel = () => {
     try {
       const dataRows = [
-        ['دولة ليبيا - وزارة المواصلات - جهاز تنفيذ مشروعات المواصلات'],
-        ['مشروع صيانة وتطوير طريق أوباري - غات (360 كم)'],
+        ['إدارة أعمال الطريق - مكتب الإشراف والمتابعة الميدانية'],
+        ['مشروع صيانة وتطوير الطريق (360 كم)'],
         ['كشف وسجل حصر وفحص المعدات والآليات الميدانية الرسمي (المعتمد)'],
         [],
         [`رقم الكشف المرجعي: ${inspectionData.inspectionNumber}`, `التاريخ: ${inspectionData.date}`, `اليوم: ${inspectionData.dayName}`],
@@ -246,10 +246,10 @@ export const EquipmentInspectionModal = ({ isOpen, onClose, onSave, currentUser 
               </div>
               <div>
                 <h2 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 900 }}>
-                  فورم كشف حصر وفحص المعدات والآليات الميدانية الرسمي (بالشعار)
+                  فورم كشف حصر وفحص المعدات والآليات الميدانية الرسمي
                 </h2>
                 <span style={{ fontSize: '0.8rem', color: '#cbd5e1' }}>
-                  جهاز تنفيذ مشروعات المواصلات • مشروع صيانة وتطوير طريق أوباري - غات (360 كم)
+                  إدارة أعمال الطريق • مشروع صيانة وتطوير الطريق (360 كم)
                 </span>
               </div>
             </div>
@@ -349,43 +349,19 @@ export const EquipmentInspectionModal = ({ isOpen, onClose, onSave, currentUser 
               paddingBottom: '0.65rem',
               marginBottom: '0.5rem'
             }}>
-              {/* Right: State Entities */}
+              {/* Right: Header Title (Without Logo) */}
               <div style={{ textAlign: 'right' }}>
-                <h4 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 800, color: '#000000' }}>دولة ليبيا</h4>
-                <h3 style={{ margin: '0.15rem 0', fontSize: '1.1rem', fontWeight: 900, color: '#000000' }}>وزارة المواصلات</h3>
-                <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 900, color: '#1e3a8a' }}>جهاز تنفيذ مشروعات المواصلات</h2>
+                <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 900, color: '#1e3a8a' }}>إدارة أعمال الطريق</h2>
                 <p style={{ margin: '0.2rem 0 0', fontSize: '0.88rem', fontWeight: 800, color: '#334155' }}>
-                  مكتب جهاز الإشراف والمتابعة • إدارة المشروعات الكبرى
+                  مكتب الإشراف والمتابعة • إدارة العمليات الميدانية
                 </p>
-              </div>
-
-              {/* Center: Official Agency Emblem */}
-              <div style={{ textAlign: 'center' }}>
-                <img
-                  src={`${import.meta.env.BASE_URL}logo-agency.jpg`}
-                  alt="شعار جهاز تنفيذ مشروعات المواصلات"
-                  style={{
-                    width: '80px',
-                    height: '80px',
-                    objectFit: 'contain',
-                    borderRadius: '50%',
-                    border: '2px solid #000000',
-                    padding: '3px',
-                    background: '#ffffff',
-                    display: 'inline-block',
-                    boxShadow: '0 2px 8px rgba(0,0,0,0.1)'
-                  }}
-                />
-                <div style={{ fontSize: '0.78rem', fontWeight: 900, color: '#1e3a8a', marginTop: '0.25rem' }}>
-                  جهاز الإشراف المعتمد
-                </div>
               </div>
 
               {/* Left: Official Reference Metadata */}
               <div style={{ textAlign: 'left', direction: 'ltr', fontSize: '0.86rem', fontWeight: 800, color: '#000000' }}>
                 <div><strong>Manifest No:</strong> {inspectionData.inspectionNumber}</div>
                 <div><strong>Date:</strong> {inspectionData.date} ({inspectionData.dayName})</div>
-                <div><strong>Project:</strong> Obari - Ghat (360 km)</div>
+                <div><strong>Project:</strong> Road Project (360 km)</div>
                 <div style={{ color: '#16a34a' }}><strong>Status:</strong> Certified Active Fleet</div>
               </div>
             </div>
@@ -404,7 +380,7 @@ export const EquipmentInspectionModal = ({ isOpen, onClose, onSave, currentUser 
                 كشف وسجل حصر وفحص المعدات والآليات الميدانية الرسمي
               </h1>
               <p style={{ margin: '0.3rem 0 0', fontSize: '0.92rem', fontWeight: 800 }}>
-                مشروع صيانة وتطوير طريق أوباري - غات بطول 360 كم (المرحلة الأولى: 226.08 كم • المرحلة الثانية: 133.92 كم)
+                مشروع صيانة وتطوير الطريق بطول 360 كم (المرحلة الأولى: 226.08 كم • المرحلة الثانية: 133.92 كم)
               </p>
             </div>
 

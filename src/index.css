@@ -1585,18 +1585,18 @@ input[type="number"] {
   }
 
   .promo-brand-text h4 {
-    font-size: 14px !important;
+    font-size: 15px !important;
     font-weight: 800 !important;
     color: #ffffff !important;
     text-shadow: 0 2px 4px rgba(0,0,0,0.5) !important;
-    text-align: right !important;
+    text-align: center !important;
   }
 
   .promo-brand-text p {
     font-size: 11px !important;
     opacity: 0.95 !important;
     color: #93c5fd !important;
-    text-align: right !important;
+    text-align: center !important;
   }
 
   .promo-main-info {

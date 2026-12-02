@@ -15,7 +15,7 @@ import { getAllSupervisors, canonicalizeUsername, getSupervisorInfo } from '../u
 
 // Default initial data matching the approved executive progress document (24/10/2026)
 export const initialExecutiveData = {
-  projectName: 'مشروع صيانة طريق اوباري غات بطول 360 كيلومتر',
+  projectName: 'مشروع صيانة وتطوير الطريق بطول 360 كيلومتر',
   reportTitle: 'الموقف التنفيذي.',
   contractValue: 897665675.030,
   currency: 'دينار',
@@ -619,7 +619,7 @@ export const ExecutiveProgressForm = ({
           toRole: targetUser.role,
           type: 'تقرير الموقف التنفيذي',
           subject: 'إحالة تقرير الموقف التنفيذي المعتمد - رقم (' + data.reportNumber + ')',
-          content: forwardNote.trim() || ('نحيل إليكم التقرير المعتمد للموقف التنفيذي المالي والفني لمشروع صيانة وتطوير طريق أوباري - غات (360 كم). نسبة الإنجاز المالي العام: ' + calculations.overallFinancialPercentage + '%.'),
+          content: forwardNote.trim() || ('نحيل إليكم التقرير المعتمد للموقف التنفيذي المالي والفني لمشروع صيانة وتطوير الطريق (360 كم). نسبة الإنجاز المالي العام: ' + calculations.overallFinancialPercentage + '%.'),
           reportId: data.reportNumber,
           reportNumber: data.reportNumber,
           reportData: data,
@@ -695,9 +695,9 @@ export const ExecutiveProgressForm = ({
       date: data.reportDate ? new Date(data.reportDate).toISOString() : new Date('2026-10-29').toISOString(),
       dateFormatted: data.reportDate || '2026-10-29',
       dayName: 'الخميس',
-      sector: 'مشروع صيانة وتطوير طريق أوباري - غات (360 كم)',
-      projectName: data.projectName || 'مشروع صيانة طريق اوباري غات بطول 360 كيلومتر',
-      companyName: 'ائتلاف الشركات المنفذة لطريق أوباري غات',
+      sector: 'مشروع صيانة وتطوير الطريق (360 كم)',
+      projectName: (data.projectName && !String(data.projectName).includes('أوباري') && !String(data.projectName).includes('اوباري')) ? data.projectName : 'مشروع صيانة وتطوير الطريق بطول 360 كيلومتر',
+      companyName: 'إدارة أعمال الطريق',
       contractValue: calculations.contractVal,
       totalExecutedValue: calculations.grandExecutedSum,
       totalRemainingValue: calculations.grandRemainingVal,
@@ -827,7 +827,7 @@ export const ExecutiveProgressForm = ({
     const wsAdd = XLSX.utils.json_to_sheet(addRows);
     XLSX.utils.book_append_sheet(wb, wsAdd, 'البنود الإضافية');
 
-    XLSX.writeFile(wb, `الموقف_التنفيذي_طريق_اوباري_غات_360كم_${data.reportDate}.xlsx`);
+    XLSX.writeFile(wb, `الموقف_التنفيذي_ادارة_اعمال_الطريق_360كم_${data.reportDate}.xlsx`);
   };
 
   // Prepare full data payload for official print layout
@@ -907,7 +907,7 @@ export const ExecutiveProgressForm = ({
               </span>
             </div>
             <p style={{ fontSize: '0.84rem', color: '#64748b', marginTop: '0.2rem' }}>
-              وثيقة الموقف التنفيذي المعتمدة لمشروع طريق أوباري - غات (360 كم) بقيمة عقد 897,665,675.030 دينار
+              وثيقة الموقف التنفيذي المعتمدة لإدارة أعمال الطريق (360 كم) بقيمة عقد 897,665,675.030 دينار
             </p>
           </div>
         </div>
@@ -1076,7 +1076,7 @@ export const ExecutiveProgressForm = ({
             {fmt(calculations.contractVal)} <span style={{ fontSize: '0.85rem' }}>د.ل</span>
           </div>
           <span style={{ fontSize: '0.74rem', color: '#bfdbfe' }}>
-            مشروع صيانة طريق أوباري - غات (360 كم)
+            إدارة أعمال الطريق (360 كم)
           </span>
         </div>
 

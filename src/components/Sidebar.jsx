@@ -236,15 +236,12 @@ export const Sidebar = ({
 
     return (
       <aside className={`custom-app-sidebar ${isMobileOpen ? 'mobile-open' : ''}`}>
-        {/* Brand Header with Agency Emblem */}
+        {/* Brand Header (Without Logo) */}
         <div className="sidebar-app-brand" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <div className="agency-logo-wrap">
-              <img src={`${import.meta.env.BASE_URL}logo-agency.jpg`} alt="شعار جهاز تنفيذ مشروعات المواصلات" className="agency-sidebar-logo"/>
-            </div>
             <div className="brand-app-title">
               <h2>إدارة أعمال الطريق</h2>
-              <h3>مشروع طريق أوباري - غات (360 كم)</h3>
+              <h3>متابعة وتنفيذ أعمال الطريق (360 كم)</h3>
             </div>
           </div>
 
@@ -365,8 +362,8 @@ export const Sidebar = ({
         {/* Footer Section with Logout Button */}
         <div className="sidebar-app-footer">
           <div className="agency-meta-card">
-            <p className="agency-meta-title">جهاز تنفيذ مشروعات المواصلات</p>
-            <p className="agency-meta-sub">إدارة أعمال الطريق • جهاز الإشراف والمتابعة</p>
+            <p className="agency-meta-title">إدارة أعمال الطريق</p>
+            <p className="agency-meta-sub">جهاز الإشراف والمتابعة الميدانية</p>
           </div>
 
           <button className="nav-logout-btn" onClick={onLogout}>

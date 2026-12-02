@@ -1,7 +1,7 @@
 /**
  * Standard Engineering & Quantity Surveying Calculation Formulas
  * Extracted directly from certified project Excel sheets:
- * "مشروع صيانة وتطوير طريق أوباري - غات (360 كم)" - 29/10/2026
+ * "مشروع صيانة وتطوير الطريق (360 كم)" - 29/10/2026
  */
 
 import { toCleanLatinDigits } from './forceLatinDigits.js';
@@ -246,7 +246,7 @@ export const CERTIFIED_PROJECT_META = {
   contractValue: 897665675.030,
   reportDate: '2026-10-29',
   reportNumber: '093436_29.10.2026',
-  projectName: 'مشروع صيانة طريق اوباري غات بطول 360 كيلومتر',
+  projectName: 'مشروع صيانة وتطوير الطريق بطول 360 كيلومتر',
   currency: 'دينار'
 };
 

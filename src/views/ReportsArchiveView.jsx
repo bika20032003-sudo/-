@@ -107,7 +107,7 @@ export const ReportsArchiveView = ({ currentUser, onNavigateTab, initialMode = '
       reportNumber: r.reportNumber || '',
       date: (r.date || '').split('T')[0] || new Date().toISOString().split('T')[0],
       sector: r.sector || 'المرحلة الأولى',
-      companyName: r.companyName || 'جهاز مشروعات المواصلات',
+      companyName: r.companyName || 'إدارة أعمال الطريق',
       reportType: r.reportType || 'تقرير يومي شامل',
       materialName: r.materialName || '',
       productionAmount: r.productionAmount || 0,
@@ -197,7 +197,7 @@ export const ReportsArchiveView = ({ currentUser, onNavigateTab, initialMode = '
           toRole: targetUser.role,
           type: 'إحالة تقرير رسمي معتمد',
           subject: `إحالة ${rep.title || rep.reportType || 'تقرير رسمي'} - رقم (${rep.reportNumber || rep.id})`,
-          content: forwardNote.trim() || `نحيل إليكم رسمياً نسخة معتمدة من ${rep.title || rep.reportType || 'التقرير الميداني'} برقم (${rep.reportNumber || rep.id}) بموقع ${rep.sector || 'طريق أوباري - غات'} للإحاطة والمتابعة الهندسية.`,
+          content: forwardNote.trim() || `نحيل إليكم رسمياً نسخة معتمدة من ${rep.title || rep.reportType || 'التقرير الميداني'} برقم (${rep.reportNumber || rep.id}) بموقع ${rep.sector || 'المسار العام للطريق'} للإحاطة والمتابعة الهندسية.`,
           reportId: rep.id,
           reportNumber: rep.reportNumber,
           reportData: rep,
@@ -1103,10 +1103,10 @@ export const ReportsArchiveView = ({ currentUser, onNavigateTab, initialMode = '
                       {/* Location & Sector */}
                       <td style={{ padding: '0.9rem 1.1rem' }}>
                         <div style={{ fontWeight: 800, fontSize: '0.86rem', color: '#1e40af' }}>
-                          {r.sector || (r.isTwoPhaseProgressReport ? 'المرحلتين (الأولى والثانية)' : 'مشروع طريق أوباري - غات')}
+                          {r.sector || (r.isTwoPhaseProgressReport ? 'المرحلتين (الأولى والثانية)' : 'المسار العام للطريق')}
                         </div>
                         <div style={{ fontSize: '0.74rem', color: '#64748b' }}>
-                          {r.companyName || 'جهاز تنفيذ مشروعات المواصلات'}
+                          {r.companyName && !String(r.companyName).includes('المواصلات') && !String(r.companyName).includes('أوباري') ? r.companyName : 'إدارة أعمال الطريق'}
                         </div>
                       </td>
 

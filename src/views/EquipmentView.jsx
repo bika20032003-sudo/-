@@ -429,7 +429,7 @@ export const EquipmentView = ({ currentUser }) => {
               </span>
             </div>
             <p style={{ fontSize: '0.82rem', color: '#64748b', marginTop: '0.25rem', margin: 0 }}>
-              حصر دقيق ومباشر لأسماء المعدات وأعدادها المتوفرة والجاهزة في الموقع لمشروع صيانة طريق أوباري - غات
+              حصر دقيق ومباشر لأسماء المعدات وأعدادها المتوفرة والجاهزة في الموقع لمشروع صيانة وتطوير الطريق
             </p>
           </div>
         </div>
@@ -456,7 +456,7 @@ export const EquipmentView = ({ currentUser }) => {
             }}
           >
             <ClipboardList size={16} />
-            <span>📋 فورم كشف المعدات والآليات الرسمي (بالشعار)</span>
+            <span>📋 فورم كشف المعدات والآليات الرسمي</span>
           </button>
 
           <button 
@@ -504,10 +504,10 @@ export const EquipmentView = ({ currentUser }) => {
               gap: '0.45rem',
               boxShadow: '0 4px 12px rgba(37, 99, 235, 0.3)'
             }}
-            title="فتح وعرض التقرير الرسمي المعتمد لحصر المعدات والآليات مع شعار الجهاز والترويسة الحكومية"
+            title="فتح وعرض التقرير الرسمي المعتمد لحصر المعدات والآليات"
           >
             <Printer size={16} />
-            <span>📄 تقرير حصر المعدات الرسمي (بالشعار)</span>
+            <span>📄 تقرير حصر المعدات الرسمي</span>
           </button>
         </div>
       </div>
@@ -577,7 +577,7 @@ export const EquipmentView = ({ currentUser }) => {
             }}
           >
             <ClipboardList size={16} />
-            <span>فتح فورم كشف المعدات الرسمي (بالشعار) 📋</span>
+            <span>فتح فورم كشف المعدات الرسمي 📋</span>
           </button>
         </div>
 

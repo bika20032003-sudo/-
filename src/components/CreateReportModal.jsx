@@ -207,7 +207,7 @@ export const CreateReportModal = ({
         dayName: day,
         title: `تقرير أعمال الطريق اليومي - ${day} ${reportDate}`,
         reportType: 'تقرير أعمال الطريق اليومي',
-        sector: 'طريق أوباري - غات',
+        sector: 'المسار العام للطريق',
         // كل بند يحسب وحده دون جمع تراكمي للأطوال
         items: roadItems.map((r, idx) => ({
           index: idx + 1,
@@ -238,7 +238,7 @@ export const CreateReportModal = ({
         title: 'تقرير كميات الوقود اليومية',
         reportType: 'تقرير كميات الوقود اليومية',
         isFuelReport: true,
-        sector: 'مشروع أوباري - غات',
+        sector: 'المسار العام للطريق',
         fuelAmount: totalSolarDispatched,
         totalDispatchedLiters: totalSolarDispatched,
         totalReceivedLiters: totalFuelReceived,
@@ -268,7 +268,7 @@ export const CreateReportModal = ({
         title: `بيان أعمال يوم ${day} ${reportDate}`,
         reportType: 'تقرير الأعمال المستهدفة',
         isTargetedWorksReport: true,
-        sector: 'طريق أوباري - غات',
+        sector: 'المسار العام للطريق',
         totalTargetLength: totalTargetLength,
         totalTargetEquipment: totalTargetEquipment,
         roadMeters: totalTargetLength,
@@ -278,7 +278,7 @@ export const CreateReportModal = ({
         ownerRepresentative,
         status: 'approved',
         approvedBy: ownerRepresentative,
-        notes: notes || `بيان الأعمال المستهدفة والمعدات المطلوبة بموقع طريق أوباري غات`,
+        notes: notes || `بيان الأعمال المستهدفة والمعدات المطلوبة بموقع العمل`,
         imageUrl: attachedFile,
         fileName
       };
@@ -291,7 +291,7 @@ export const CreateReportModal = ({
         dateFormatted: reportDate,
         dayName: day,
         title: `بيان أعمال إنجاز المرحلتين يوم ${day} ${reportDate}`,
-        projectName: 'مشروع صيانة طريق أوباري غات (360 كم)',
+        projectName: 'مشروع صيانة وتطوير الطريق (360 كم)',
         reportType: 'تقرير إنجاز المرحلتين',
         sector: 'المرحلتين الأولى والثانية (360 كم)',
         isTwoPhaseProgressReport: true,

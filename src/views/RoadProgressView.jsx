@@ -182,7 +182,7 @@ export const RoadProgressView = ({ currentUser, onNavigateTab }) => {
         const ws = XLSX.utils.json_to_sheet(exportData);
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, 'نسبة الإنجاز اليومية');
-        XLSX.writeFile(wb, `نسبة_الانجاز_طريق_اوباري_غات_${new Date().toISOString().split('T')[0]}.xlsx`);
+        XLSX.writeFile(wb, `نسبة_انجاز_ادارة_اعمال_الطريق_${new Date().toISOString().split('T')[0]}.xlsx`);
     };
 
     // Robust fallback to guarantee executive progress items are always displayed for BOTH phases
@@ -275,7 +275,7 @@ export const RoadProgressView = ({ currentUser, onNavigateTab }) => {
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <h2 style={{ fontSize: '1.25rem', fontWeight: 900, color: '#0f172a', margin: 0 }}>
-                مشروع صيانة طريق أوباري - غات
+                إدارة أعمال الطريق — متابعة نسب الإنجاز
               </h2>
               <span className="stock-pill" style={{ fontSize: '0.78rem', background: '#f0fdf4', color: '#166534', border: '1px solid #bbf7d0' }}>
                 المسار الكلي الموحد: 360.00 كم (المرحلة الأولى: 226.08 كم • المرحلة الثانية: 133.92 كم)
@@ -768,7 +768,7 @@ export const RoadProgressView = ({ currentUser, onNavigateTab }) => {
                         </span>
                       </td>
                       <td>
-                        <span className="sector-tag">{(rep.sector || '').includes('B') || (rep.sector || '').includes('الثانية') ? 'المرحلة الثانية' : ((rep.sector || '').includes('أوباري') ? 'طريق أوباري - غات' : 'المرحلة الأولى')}</span>
+                        <span className="sector-tag">{(rep.sector || '').includes('B') || (rep.sector || '').includes('الثانية') ? 'المرحلة الثانية' : ((rep.sector || '').includes('أوباري') || (rep.sector || '').includes('العام') ? 'المسار العام للطريق' : 'المرحلة الأولى')}</span>
                       </td>
                       <td>
                         {hasItems ? (

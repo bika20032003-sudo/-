@@ -294,7 +294,7 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
       if (report.isExecutiveProgressReport || report.reportType === 'الموقف التنفيذي' || report.reportCategory === 'executive' || (Array.isArray(report.basicItems) && report.basicItems.length > 0)) {
         const contractVal = report.contractValue || report.calculations?.contractVal || 897665675.03;
         dataRows = [
-          [report.projectName || 'مشروع صيانة طريق اوباري غات بطول 360 كيلومتر'],
+          [report.projectName && !String(report.projectName).includes('أوباري') && !String(report.projectName).includes('اوباري') ? report.projectName : 'مشروع صيانة وتطوير الطريق بطول 360 كيلومتر'],
           [report.reportTitle || 'الموقف التنفيذي.'],
           [`قيمة العقد: ${Number(contractVal).toLocaleString('en-US', { minimumFractionDigits: 3 })} دينار`, '', '', '', '', `التاريخ / ${report.reportDate || '24/10/2026'}`],
           [],
@@ -421,7 +421,7 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
         dataRows.push([`منشئ التقرير المعتمد: ${authorInfo.name} (${authorInfo.role})`]);
       } else if (Boolean(report.isPeriodicReport || report.reportType === 'تقرير دوري لأعمال الطريق' || report.reportCategory === 'periodic' || report.periodicType)) {
         dataRows = [
-          ['مشروع صيانة طريق أوباري غات - ' + (report.reportTitle || report.title || 'التقرير الدوري لأعمال الطريق')],
+          ['إدارة أعمال الطريق - ' + (report.reportTitle || report.title || 'التقرير الدوري لأعمال الطريق')],
           [`الفترة: من ${report.startDate || ''} إلى ${report.endDate || ''}`, `رقم التقرير: ${reportNumber}`],
           [],
           ['م', 'البند / الطبقة', 'منجز الفترة (م.ط)', 'المساحة (م²)', 'الحجم (م³)', 'الفئة التعاقدية (د.ل)', 'القيمة المنفذة (د.ل)', 'التراكمي الكلي (م.ط)']
@@ -444,7 +444,7 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
         dataRows.push([`منشئ التقرير المعتمد: ${authorInfo.name} (${authorInfo.role})`]);
       } else if (Boolean(report.isTwoPhaseProgressReport || report.reportType === 'تقرير إنجاز المرحلتين' || report.reportCategory === 'two_phase' || (Array.isArray(report.phase1Items) && report.phase1Items.length > 0))) {
         dataRows = [
-          ['مشروع صيانة طريق أوباري غات - تقرير الأعمال المنجزة للمرحلتين'],
+          ['إدارة أعمال الطريق - تقرير الأعمال المنجزة للمرحلتين'],
           [`التاريخ: ${report.dateFormatted || reportDateStr}`, `اليوم: يوم ${cleanDayName(report.dayName)}`, `رقم التقرير: ${reportNumber}`],
           [],
           ['المرحلة الأولى - بنود أساسية وإضافية:'],
@@ -499,7 +499,7 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
         dataRows.push([`مدير القطاع: ${customSectorDirector || '................'}`, '', '', `ممثل الجهة المالكة: ${customOwnerRep || '................'}`]);
       } else {
         dataRows = [
-          ['مكتب جهاز الإشراف والمتابعة - مشروع صيانة وتطوير طريق أوباري - غات (360 كم)'],
+          ['إدارة أعمال الطريق - مكتب الإشراف والمتابعة (360 كم)'],
           ['التقرير الفني والتشغيلي اليومي المعتمد'],
           ['رقم التقرير', reportNumber, 'التاريخ', reportDateStr],
           ['المرحلة التنفيذية', sectorTitle, 'الشركة المنفذة', companyTitle],
@@ -1143,34 +1143,19 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
           }}
         >
 
-          {/* 1. Official Header with Agency Logo and Libyan Emblems (Shown only for generic legacy reports) */}
+          {/* 1. Official Header (Without Logo) */}
           {!isStandardNewForm && (
             <div className="official-report-header">
               <div className="header-agency-info">
-                <h4>دولة ليبيا</h4>
-                <h3>وزارة المواصلات</h3>
-                <h2>جهاز تنفيذ مشروعات المواصلات</h2>
-                <p style={{ fontWeight: 800, color: '#1e3a8a', fontSize: '0.92rem' }}>مكتب جهاز الإشراف والمتابعة</p>
-                <p>مشروع صيانة وتطوير طريق أوباري - غات (360 كم)</p>
+                <h2>إدارة أعمال الطريق</h2>
+                <p style={{ fontWeight: 800, color: '#1e3a8a', fontSize: '0.92rem' }}>مكتب الإشراف والمتابعة الميدانية</p>
+                <p>مشروع صيانة وتطوير الطريق (360 كم)</p>
               </div>
 
               <div className="header-agency-emblem">
-                <img 
-                  src={`${import.meta.env.BASE_URL}logo-agency.jpg`} 
-                  alt="شعار جهاز تنفيذ مشروعات المواصلات" 
-                  style={{
-                    width: '78px',
-                    height: '78px',
-                    maxWidth: '78px',
-                    maxHeight: '78px',
-                    objectFit: 'contain',
-                    borderRadius: '50%',
-                    border: '1.5px solid #cbd5e1',
-                    padding: '2px',
-                    display: 'inline-block'
-                  }}
-                />
-                <div className="emblem-sub">إدارة أعمال الطريق • المتابعة اليومية المعتمدة</div>
+                <div className="emblem-sub" style={{ fontWeight: 900, fontSize: '0.9rem', color: '#1e3a8a' }}>
+                  إدارة أعمال الطريق • المتابعة اليومية المعتمدة
+                </div>
               </div>
 
               <div className="header-report-meta">
@@ -1198,7 +1183,7 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
           {isExecutiveDoc ? (
             <div style={{ marginBottom: '0.4rem', direction: 'rtl', fontFamily: 'inherit' }}>
               
-              {/* Official Libyan Agency Header */}
+              {/* Official Header (Without Logo) */}
               <div style={{
                 display: 'flex',
                 justifyContent: 'space-between',
@@ -1208,15 +1193,13 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
                 marginBottom: '4px'
               }}>
                 <div style={{ textAlign: 'right', minWidth: '180px' }}>
-                  <h4 style={{ margin: 0, fontSize: '0.78rem', fontWeight: 900, color: '#000000' }}>دولة ليبيا</h4>
-                  <h3 style={{ margin: '1px 0', fontSize: '0.84rem', fontWeight: 900, color: '#000000' }}>وزارة المواصلات</h3>
-                  <h2 style={{ margin: '1px 0', fontSize: '0.90rem', fontWeight: 900, color: '#1e3a8a' }}>جهاز تنفيذ مشروعات المواصلات</h2>
-                  <div style={{ fontSize: '0.74rem', fontWeight: 800, color: '#334155' }}>مكتب جهاز الإشراف والمتابعة</div>
+                  <h2 style={{ margin: '1px 0', fontSize: '0.94rem', fontWeight: 900, color: '#1e3a8a' }}>إدارة أعمال الطريق</h2>
+                  <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#334155' }}>مكتب الإشراف والمتابعة الميدانية</div>
                 </div>
 
                 <div style={{ textAlign: 'center', flex: 1, padding: '0 0.5rem' }}>
                   <h1 style={{ margin: 0, fontSize: '1.14rem', fontWeight: 900, color: '#000000', letterSpacing: '-0.2px' }}>
-                    {report.projectName || 'مشروع صيانة طريق اوباري غات بطول 360 كيلومتر'}
+                    {report.projectName && !String(report.projectName).includes('أوباري') && !String(report.projectName).includes('اوباري') ? report.projectName : 'مشروع صيانة وتطوير الطريق بطول 360 كيلومتر'}
                   </h1>
                   <h2 style={{ margin: '2px 0 0', fontSize: '1.02rem', fontWeight: 900, color: '#0f172a' }}>
                     {report.reportTitle || 'الموقف التنفيذي.'}
@@ -1229,18 +1212,6 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
                     <div><span style={{ color: '#64748b' }}>التاريخ:</span> <strong dir="ltr" style={{ color: '#000' }}>{report.reportDate || '24/10/2026'}</strong></div>
                     <div><span style={{ color: '#64748b' }}>الحالة:</span> <strong style={{ color: '#16a34a' }}>معتمد رسمياً</strong></div>
                   </div>
-                  <img 
-                    src={`${import.meta.env.BASE_URL}logo-agency.jpg`} 
-                    alt="شعار الجهاز" 
-                    style={{
-                      width: '46px',
-                      height: '46px',
-                      objectFit: 'contain',
-                      borderRadius: '50%',
-                      border: '1.5px solid #000000',
-                      padding: '1px'
-                    }}
-                  />
                 </div>
               </div>
 
@@ -1732,9 +1703,9 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
             </div>
           
           ) : isEquipmentDoc ? (
-            /* 2.5 Official Equipment Report (سجل المعدات والآليات الميدانية مع الشعار) */
+            /* 2.5 Official Equipment Report (سجل المعدات والآليات الميدانية - بدون شعار) */
             <div style={{ marginBottom: '0.5rem', direction: 'rtl', width: '100%' }}>
-              {/* Official Libyan Agency Header */}
+              {/* Official Header (Without Logo) */}
               <div style={{
                 display: 'flex',
                 justifyContent: 'space-between',
@@ -1744,35 +1715,14 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
                 marginBottom: '0.75rem'
               }}>
                 <div style={{ textAlign: 'right' }}>
-                  <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: '#000000' }}>دولة ليبيا</h4>
-                  <h3 style={{ margin: '0.1rem 0', fontSize: '1.05rem', fontWeight: 900, color: '#000000' }}>وزارة المواصلات</h3>
-                  <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 900, color: '#1e3a8a' }}>جهاز تنفيذ مشروعات المواصلات</h2>
-                  <p style={{ margin: '0.15rem 0 0', fontSize: '0.85rem', fontWeight: 800, color: '#475569' }}>مكتب جهاز الإشراف والمتابعة</p>
-                </div>
-
-                <div style={{ textAlign: 'center' }}>
-                  <img
-                    src={`${import.meta.env.BASE_URL}logo-agency.jpg`}
-                    alt="شعار جهاز تنفيذ مشروعات المواصلات"
-                    style={{
-                      width: '74px',
-                      height: '74px',
-                      objectFit: 'contain',
-                      borderRadius: '50%',
-                      border: '1.5px solid #000000',
-                      padding: '2px',
-                      display: 'inline-block'
-                    }}
-                  />
-                  <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#1e3a8a', marginTop: '0.2rem' }}>
-                    جهاز الإشراف المعتمد
-                  </div>
+                  <h2 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 900, color: '#1e3a8a' }}>إدارة أعمال الطريق</h2>
+                  <p style={{ margin: '0.15rem 0 0', fontSize: '0.88rem', fontWeight: 800, color: '#475569' }}>مكتب الإشراف والمتابعة الميدانية</p>
                 </div>
 
                 <div style={{ textAlign: 'left', direction: 'ltr', fontSize: '0.88rem', fontWeight: 800, color: '#000000' }}>
                   <div><strong>Report No:</strong> {report.reportNumber || 'EQP-REP-2026'}</div>
                   <div><strong>Date:</strong> {report.dateFormatted || (report.date ? report.date.split('T')[0] : '2026-10-29')}</div>
-                  <div><strong>Project:</strong> Obari - Ghat (360 km)</div>
+                  <div><strong>Project:</strong> Road Project (360 km)</div>
                 </div>
               </div>
 
@@ -1790,7 +1740,7 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
                   كشف وسجل حصر المعدات والآليات الميدانية العاملة بالمشروع
                 </h1>
                 <p style={{ margin: '0.25rem 0 0', fontSize: '0.9rem', fontWeight: 800 }}>
-                  مشروع صيانة وتطوير طريق أوباري - غات بطول 360 كم (المرحلة الأولى: 226.08 كم • المرحلة الثانية: 133.92 كم)
+                  مشروع صيانة وتطوير الطريق بطول 360 كم (المرحلة الأولى: 226.08 كم • المرحلة الثانية: 133.92 كم)
                 </p>
               </div>
 
@@ -1948,7 +1898,7 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
               }}>
                 <div style={{ textAlign: 'right' }}>
                   <h2 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 900, color: '#000000' }}>
-                    مشروع صيانة طريق أوباري غات
+                    إدارة أعمال الطريق
                   </h2>
                   <h3 style={{ margin: '1px 0 0', fontSize: '0.96rem', fontWeight: 800, color: '#1e3a8a' }}>
                     الأعمال المنجزة
@@ -2233,10 +2183,10 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
               }}>
                 <div style={{ textAlign: 'right' }}>
                   <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 900, color: '#000000' }}>
-                    دولة ليبيا - وزارة المواصلات - جهاز تنفيذ مشروعات المواصلات
+                    إدارة أعمال الطريق
                   </h2>
                   <h3 style={{ margin: '0.2rem 0 0', fontSize: '1.05rem', fontWeight: 800, color: '#1e3a8a' }}>
-                    مشروع صيانة وتطوير طريق أوباري - غات (360 كم)
+                    مشروع صيانة وتطوير الطريق (360 كم)
                   </h3>
                   <div style={{ fontSize: '0.95rem', fontWeight: 900, color: '#16a34a', marginTop: '0.2rem' }}>
                     {report.reportTitle || report.title || (report.periodicType === 'weekly' ? 'التقرير الأسبوعي التجميعي لأعمال الطريق' : 'التقرير الشهري التجميعي لأعمال الطريق')}
@@ -2584,7 +2534,7 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
 
               <div className="official-notes-box">
                 <p>
-                  {report.notes || 'تمت كافة الأعمال الميدانية وفقاً للجدول الزمني المعتمد لليوم، مع الالتزام بالمواصفات الفنية القياسية المعتمدة من جهاز تنفيذ مشروعات المواصلات.'}
+                  {report.notes || 'تمت كافة الأعمال الميدانية وفقاً للجدول الزمني المعتمد لليوم، مع الالتزام بالمواصفات الفنية القياسية المعتمدة.'}
                 </p>
                 {report.reviewNotes && (
                   <div style={{ marginTop: '0.65rem', padding: '0.5rem', background: '#fee2e2', borderRadius: '6px', color: '#991b1b', fontSize: '0.82rem' }}>
@@ -2636,7 +2586,7 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
           {/* 7. Footer Meta (Only for legacy operational reports) */}
           {!isStandardNewForm && (
             <div className="official-report-footer">
-              <span>إدارة أعمال الطريق - جهاز تنفيذ مشروعات المواصلات</span>
+              <span>إدارة أعمال الطريق - جهاز الإشراف والمتابعة</span>
               <span>طُبع بتاريخ ووقت: {printTimeStr}</span>
               <span>صفحة 1 من 1</span>
             </div>

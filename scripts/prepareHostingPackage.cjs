@@ -59,7 +59,7 @@ copyRecursiveSync(distDir, path.join(serverDest, 'public'));
 // 3. Add .htaccess for Apache / cPanel / LiteSpeed to public_html
 const htaccessContent = `# ==============================================================================
 # تكوين خادم أباتشي وسي بانل (cPanel / Apache / LiteSpeed)
-# لمنظومة جهاز الإشراف والمتابعة - مشروع صيانة وتطوير طريق أوباري - غات (360 كم)
+# لنظام إدارة أعمال الطريق - جهاز الإشراف والمتابعة (360 كم)
 # ==============================================================================
 
 # 1. تحديد أولوية الملفات الافتراضية لمنع الشاشة البيضاء نهائياً
@@ -190,7 +190,7 @@ fs.writeFileSync(path.join(serverDest, '.env'), serverEnvContent, 'utf8');
 const rootPkg = {
   name: "crusher-supervision-system-hosting",
   version: "2.0.0",
-  description: "نسخة الاستضافة المعتمدة لنظام إدارة أعمال الطريق - طريق أوباري غات (360 كم)",
+  description: "نسخة الاستضافة المعتمدة لنظام إدارة أعمال الطريق - جهاز الإشراف والمتابعة (360 كم)",
   main: "server/src/index.js",
   type: "module",
   scripts: {
@@ -310,7 +310,7 @@ fs.writeFileSync(path.join(outDir, 'start_server.sh'), shContent, 'utf8');
 
 // 13. Comprehensive Documentation Guide in Arabic
 const guideContent = `# دليل تشغيل ورفع نسخة المشروع على الاستضافة (Hosting Deployment Guide)
-### منظومة جهاز الإشراف والمتابعة - مشروع صيانة وتطوير طريق أوباري - غات (360 كم)
+### إدارة أعمال الطريق - جهاز الإشراف والمتابعة (360 كم)
 
 تم إعداد هذه الحزمة خصيصاً لتكون جاهزة للتشغيل والنشر على أي نوع من الاستضافات (مشتركة، سحابية، سيرفرات خاصة VPS، أو شبكة داخلية).
 

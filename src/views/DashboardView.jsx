@@ -381,7 +381,7 @@ export const DashboardView = ({ onNavigateTab, currentUser }) => {
             </div>
             <div>
               <h3 style={{ fontSize: '1.05rem', fontWeight: 900, color: '#0f172a', margin: 0, lineHeight: 1.3 }}>
-                مشروع صيانة وتطوير طريق أوباري - غات (عدادات إنجاز المرحلة الأولى والثانية)
+                إدارة أعمال الطريق (عدادات إنجاز المرحلة الأولى والثانية)
               </h3>
               <p style={{ margin: '0.15rem 0 0', fontSize: '0.78rem', color: '#64748b' }}>
                 المسار الكلي المعتمد: 360.00 كم (المرحلة الأولى: 226.08 كم • المرحلة الثانية: 133.92 كم)
@@ -1006,7 +1006,7 @@ export const DashboardView = ({ onNavigateTab, currentUser }) => {
 
                 const repTitle = rep.title || (isRoad ? 'تقرير أعمال الطريق اليومي' : (isFuel ? 'تقرير كميات الوقود اليومية' : (rep.materialName || 'تقرير ميداني معتمد')));
                 const repDate = rep.dateFormatted || (rep.date ? new Date(rep.date).toLocaleDateString('ar-LY') : '2026-10-24');
-                const repSector = rep.sector || rep.crusherName || 'مشروع صيانة طريق أوباري - غات';
+                const repSector = rep.sector || rep.crusherName || 'المسار العام للطريق';
                 const repNumber = rep.reportNumber || (rep.id ? `REP-${rep.id}` : 'REP-001');
 
                 return (

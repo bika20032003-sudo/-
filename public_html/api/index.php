@@ -2,7 +2,7 @@
 /**
  * ==============================================================================
  * Cloud Synchronization & Resilience REST API
- * منظومة جهاز الإشراف والمتابعة - مشروع صيانة وتطوير طريق أوباري - غات (360 كم)
+ * إدارة أعمال الطريق - جهاز الإشراف والمتابعة (360 كم)
  * ==============================================================================
  * High-performance, atomic JSON backend providing real-time data persistence,
  * cross-device synchronization, and zero-configuration cPanel hosting support.
@@ -502,7 +502,7 @@ if ($path === '/' || $path === '/status' || $path === '/health') {
     $db = get_db();
     echo json_encode([
         'success' => true,
-        'app' => 'إدارة أعمال الطريق - مشروع طريق أوباري غات (360 كم)',
+        'app' => 'إدارة أعمال الطريق - جهاز الإشراف والمتابعة (360 كم)',
         'server' => 'Apache/cPanel Cloud Sync Engine',
         'status' => 'operational',
         'reportsCount' => count($db['reports'] ?? []),
@@ -1398,7 +1398,7 @@ if ($resource === 'backup') {
     if ($subId === 'export') {
         echo json_encode([
             'success' => true,
-            'app' => 'إدارة أعمال الطريق - مشروع صيانة طريق أوباري غات (360 كم)',
+            'app' => 'إدارة أعمال الطريق - جهاز الإشراف والمتابعة (360 كم)',
             'timestamp' => gmdate('Y-m-d\TH:i:s\Z'),
             'data' => $db
         ]);

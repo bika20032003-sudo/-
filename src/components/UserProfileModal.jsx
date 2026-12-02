@@ -196,7 +196,7 @@ export const UserProfileModal = ({ isOpen, onClose, currentUser, onUpdateUser })
                 الملف الشخصي للمستخدم
               </h3>
               <p style={{ fontSize: '0.78rem', color: '#93c5fd', margin: '0.15rem 0 0' }}>
-                إدارة أعمال الطريق • جهاز الإشراف والمتابعة (360 كم)
+                إدارة أعمال الطريق • متابعة وتنفيذ الطريق (360 كم)
               </p>
             </div>
           </div>

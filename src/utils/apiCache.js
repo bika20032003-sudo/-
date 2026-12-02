@@ -329,8 +329,8 @@ export function getFallbackData(url) {
 
     const reportCode = isAnnual ? `REP-YR-${year}` : `REP-MO-${year}-${String(month).padStart(2, '0')}`;
     const reportTitle = isAnnual 
-      ? `التقرير السنوي الشامل لمشروع صيانة طريق أوباري - غات لعام ${year}`
-      : `التقرير الشهري الموحد لشهر ${monthName} ${year} - مشروع أوباري - غات`;
+      ? `التقرير السنوي الشامل لإدارة أعمال الطريق لعام ${year}`
+      : `التقرير الشهري الموحد لشهر ${monthName} ${year} - إدارة أعمال الطريق`;
 
     // 4. Sector breakdown from daily reports
     const secAReports = matchingReports.filter(r => String(r.sector || '').includes('A') || String(r.sector || '').includes('الرواد'));

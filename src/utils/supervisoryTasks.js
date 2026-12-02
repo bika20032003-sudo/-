@@ -1,6 +1,6 @@
 /**
  * سجل المهام الإشرافية والتكليفات الميدانية لمدير المشروع
- * مشروع صيانة وتطوير طريق أوباري - غات (360 كم)
+ * إدارة أعمال الطريق (360 كم)
  */
 
 export const DEFAULT_SUPERVISORY_TASKS = [
@@ -95,7 +95,7 @@ export function saveSupervisoryTask(taskData, currentUser) {
       assignedToUsername: taskData.assignedToUsername || 'abrikaw',
       assignedToName: taskData.assignedToName || 'م. الصالحين بريكاو',
       assignedToRole: taskData.assignedToRole || 'مشرف قطاع أ',
-      sector: taskData.sector || 'طريق أوباري - غات (360 كم)',
+      sector: taskData.sector || 'المسار العام للطريق (360 كم)',
       priority: taskData.priority || 'high',
       priorityLabel: taskData.priority === 'urgent' ? 'عاجل وفوري' : (taskData.priority === 'normal' ? 'متابعة دورية' : 'أولوية عالية'),
       status: 'pending',

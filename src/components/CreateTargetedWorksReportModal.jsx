@@ -120,9 +120,9 @@ export const defaultApprovedTargetedWorksReport = {
   date: '2026-10-25T00:00:00.000Z',
   dateFormatted: '25 - 10 - 2026',
   dayName: 'الأحد',
-  sector: 'طريق أوباري - غات',
-  projectName: 'مشروع صيانة وتطوير طريق أوباري - غات',
-  companyName: 'ائتلاف الشركات المنفذة لطريق أوباري غات',
+  sector: 'المسار العام للطريق',
+  projectName: 'مشروع صيانة وتطوير الطريق',
+  companyName: 'إدارة أعمال الطريق',
   sectorDirector: (typeof window !== 'undefined' && localStorage.getItem('system_default_sector_director')) || 'م. صلاح العربي',
   ownerRepresentative: 'م. عبدالرحمن الأنصاري',
   uploadedBy: (typeof window !== 'undefined' && localStorage.getItem('system_default_sector_director')) || 'م. صلاح العربي',
@@ -130,7 +130,7 @@ export const defaultApprovedTargetedWorksReport = {
   status: 'approved',
   targetedSections: initialTargetedWorksSections,
     totalTargetEquipment: 121,
-    notes: 'بيان استهداف الأعمال اليومية والمعدات المطلوبة بموقع طريق أوباري - غات'
+    notes: 'بيان استهداف الأعمال اليومية والمعدات المطلوبة بموقع العمل'
 };
 
 export const CreateTargetedWorksReportModal = ({ 
@@ -153,13 +153,13 @@ export const CreateTargetedWorksReportModal = ({
 
   // Pre-fill with approved document date (Sunday 25/10/2026)
   const defaultDateStr = '2026-10-25';
-  const userSector = currentUser?.sector || 'طريق أوباري - غات';
+  const userSector = currentUser?.sector || 'المسار العام للطريق';
   const isSectorB = userSector.includes('B') || userSector.includes('الثانية');
 
   // Form State
   const [reportDate, setReportDate] = useState(defaultDateStr);
   const [dayName, setDayName] = useState('الأحد');
-  const [sector, setSector] = useState(isSectorB ? 'المرحلة الثانية' : 'طريق أوباري - غات');
+  const [sector, setSector] = useState(isSectorB ? 'المرحلة الثانية' : 'المسار العام للطريق');
   const [reportNumber, setReportNumber] = useState('TARGET-25.10.2026');
 
   // Signatures
@@ -181,7 +181,7 @@ export const CreateTargetedWorksReportModal = ({
     if (reportToEdit) {
       setReportDate(reportToEdit.date ? reportToEdit.date.split('T')[0] : '2026-10-25');
       setDayName(reportToEdit.dayName || 'الأحد');
-      setSector(reportToEdit.sector || 'طريق أوباري - غات');
+      setSector(reportToEdit.sector || 'المسار العام للطريق');
       setReportNumber(reportToEdit.reportNumber || 'TARGET-25.10.2026');
       setSectorDirector(reportToEdit.sectorDirector || (typeof window !== 'undefined' && localStorage.getItem('system_default_sector_director')) || 'م. صلاح العربي');
       setOwnerRepresentative(reportToEdit.ownerRepresentative || 'م. عبدالرحمن الأنصاري');
@@ -201,7 +201,7 @@ export const CreateTargetedWorksReportModal = ({
     } else {
       setReportDate('2026-10-25');
       setDayName('الأحد');
-      setSector('طريق أوباري - غات');
+      setSector('المسار العام للطريق');
       setReportNumber('TARGET-25.10.2026');
       setSectorDirector((typeof window !== 'undefined' && localStorage.getItem('system_default_sector_director')) || 'م. صلاح العربي');
       setOwnerRepresentative('م. عبدالرحمن الأنصاري');
@@ -216,7 +216,7 @@ export const CreateTargetedWorksReportModal = ({
   const handleRestoreApprovedData = () => {
     setReportDate('2026-10-25');
     setDayName('الأحد');
-    setSector('طريق أوباري - غات');
+    setSector('المسار العام للطريق');
     setReportNumber('TARGET-25.10.2026');
     setSectorDirector((typeof window !== 'undefined' && localStorage.getItem('system_default_sector_director')) || 'م. صلاح العربي');
     setOwnerRepresentative('م. عبدالرحمن الأنصاري');
@@ -525,8 +525,8 @@ export const CreateTargetedWorksReportModal = ({
       dayName,
       title: reportTitle,
       sector,
-      projectName: 'مشروع صيانة وتطوير طريق أوباري - غات',
-      companyName: 'ائتلاف الشركات المنفذة لطريق أوباري غات',
+      projectName: 'مشروع صيانة وتطوير الطريق',
+      companyName: 'إدارة أعمال الطريق',
       reportType: 'تقرير الأعمال المستهدفة',
       isTargetedWorksReport: true,
       targetedSections: sections,
@@ -983,7 +983,7 @@ export const CreateTargetedWorksReportModal = ({
               >
                 <option value="المرحلة الأولى">المرحلة الأولى (محطة 000+00 إلى 363+115)</option>
                 <option value="المرحلة الثانية">المرحلة الثانية (محطة 363+115 إلى 280+226)</option>
-                <option value="طريق أوباري - غات">طريق أوباري - غات (المسار العام)</option>
+                <option value="المسار العام للطريق">المسار العام للطريق (360 كم)</option>
               </select>
             </div>
 

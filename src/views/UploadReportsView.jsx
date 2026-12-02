@@ -49,7 +49,7 @@ export const UploadReportsView = ({ onNavigateTab, currentUser, onPrintReport })
       borderColor: '#1e40af',
       badgeText: 'يوجه تلقائياً إلى: قسم متابعة إنجاز الطريق (عرضي) 📋',
       description: 'رفع تقرير الإنجاز المجمع للمرحلتين الأولى والثانية وجداول المتبقي ومخططات الإنجاز',
-      defaultLocation: 'طريق أوباري غات (360 كم)'
+      defaultLocation: 'المسار العام للطريق (360 كم)'
     },
     {
       id: 'targeted',
@@ -419,7 +419,7 @@ export const UploadReportsView = ({ onNavigateTab, currentUser, onPrintReport })
           dateFormatted: reportDate,
           dayName,
           title: `بيان أعمال إنجاز المرحلتين يوم ${dayName} ${reportDate}`,
-          projectName: 'مشروع صيانة طريق أوباري غات',
+          projectName: 'إدارة أعمال الطريق',
           sector,
           reportType: 'تقرير إنجاز المرحلتين',
           isTwoPhaseProgressReport: true,
@@ -460,7 +460,7 @@ export const UploadReportsView = ({ onNavigateTab, currentUser, onPrintReport })
           approvedBy: 'م. عبدالرحمن الأنصاري (مدير المشروع)',
           sectorDirector: uploaderName,
           ownerRepresentative: 'م. عبدالرحمن الأنصاري',
-          notes: notes || 'تقرير إنجاز المرحلتين اليومي المعتمد لطريق أوباري غات (360 كم) — حساب كل بند مستقلاً دون جمع تراكمي بين الطبقات',
+          notes: notes || 'تقرير إنجاز المرحلتين اليومي المعتمد لإدارة أعمال الطريق (360 كم) — حساب كل بند مستقلاً دون جمع تراكمي بين الطبقات',
           imageUrl: attachedFile,
           fileName,
           fileType
@@ -923,7 +923,7 @@ export const UploadReportsView = ({ onNavigateTab, currentUser, onPrintReport })
                 <option value="المرحلة الأولى">المرحلة الأولى (115 كم)</option>
                 <option value="المرحلة الثانية">المرحلة الثانية (110 كم)</option>
                 {(!currentUser?.sector || currentUser.sector === 'all') && (
-                  <option value="المرحلتين معاً">المرحلتين الأولى والثانية - طريق أوباري غات (360 كم)</option>
+                  <option value="المرحلتين معاً">المرحلتين الأولى والثانية - المسار الكامل (360 كم)</option>
                 )}
               </select>
             </div>

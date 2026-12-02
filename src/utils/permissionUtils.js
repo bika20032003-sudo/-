@@ -1,7 +1,7 @@
 /**
  * Permission and Role Utilities for Supervision Agency System
  * (نظام إدارة الصلاحيات وأدوار جهاز الإشراف والمتابعة)
- * مشروع صيانة وتطوير طريق أوباري - غات (360 كم)
+ * إدارة أعمال الطريق - مشروع صيانة وتطوير الطريق (360 كم)
  */
 
 export const isProjectManagerUser = (currentUser) => {

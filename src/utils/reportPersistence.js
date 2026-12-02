@@ -47,7 +47,7 @@ export async function persistReportUniversal(reportPayload, currentUser) {
     enriched.isExecutiveProgressReport = true;
     enriched.reportType = 'الموقف التنفيذي';
     enriched.reportCategory = 'executive';
-    if (!enriched.sector) enriched.sector = 'مشروع صيانة طريق اوباري غات (360 كم)';
+    if (!enriched.sector) enriched.sector = 'المسار العام للطريق (360 كم)';
   } else if (enriched.isTwoPhaseProgressReport || rType.includes('المرحلتين')) {
     enriched.isTwoPhaseProgressReport = true;
     enriched.reportType = 'تقرير إنجاز المرحلتين';

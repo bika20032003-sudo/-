@@ -51,7 +51,7 @@ export const AIAgentView = ({ currentUser, onNavigateTab }) => {
       time: new Date().toLocaleTimeString('ar-LY', { hour: '2-digit', minute: '2-digit' }),
       title: 'مرحباً بك! أنا مساعد مدير المشروع',
       text: `أهلاً بك يا باشمهندس **${currentUser?.name || 'عبدالرحمن الأنصاري'}**.
-أنا **مساعد مدير المشروع** المعتمد لمشروع **صيانة وتطوير طريق أوباري - غات (360 كم)**.
+أنا **مساعد مدير المشروع** المعتمد لنظام **إدارة أعمال الطريق (360 كم)**.
 
 أنا مربوط لحظياً ومباشرة بكافة قواعد بيانات المنظومة:
 • **أرشيف التقارير المعتمدة:** قراءة وبحث فوري في كافة تقارير الطريق والوقود والمرحلتين.
@@ -382,7 +382,7 @@ export const AIAgentView = ({ currentUser, onNavigateTab }) => {
               </span>
             </div>
             <p style={{ margin: '0.25rem 0 0', fontSize: '0.84rem', color: '#cbd5e1' }}>
-              المنصة التنفيذية الذكية لسعادة مدير المشروع م. عبدالرحمن الأنصاري — مشروع صيانة وتطوير طريق أوباري - غات (360 كم)
+              المنصة التنفيذية الذكية لمدير المشروع — إدارة أعمال الطريق (360 كم)
             </p>
           </div>
         </div>
@@ -561,7 +561,7 @@ export const AIAgentView = ({ currentUser, onNavigateTab }) => {
 
         {/* Financial & General Progress Card */}
         <div 
-          onClick={() => handleSendMessage('ما هو الموقف التنفيذي والمالي لمشروع طريق أوباري - غات؟')}
+          onClick={() => handleSendMessage('ما هو الموقف التنفيذي والمالي لأعمال الطريق؟')}
           style={{
             background: '#ffffff',
             borderRadius: '12px',
@@ -1196,7 +1196,7 @@ export const AIAgentView = ({ currentUser, onNavigateTab }) => {
                   const repNum = r.reportNumber || r.id || `#${rIdx + 1}`;
                   const repDate = r.dateFormatted || (r.date ? r.date.split('T')[0] : '—');
                   const eng = r.engineer || r.supervisor || 'مهندس مشرف';
-                  const sec = r.phase || r.sector || (r.isTwoPhaseProgressReport ? 'المرحلتين' : 'طريق أوباري غات');
+                  const sec = r.phase || r.sector || (r.isTwoPhaseProgressReport ? 'المرحلتين' : 'المسار العام للطريق');
                   const isFuel = r.isFuelReport || r.reportType === 'fuel';
 
                   return (

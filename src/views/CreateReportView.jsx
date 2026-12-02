@@ -289,7 +289,7 @@ export const CreateReportView = ({ currentUser, onNavigateTab, onPrintReport }) 
   const handleRestoreApprovedTargeted = () => {
     setReportDate('2026-10-25');
     setDayName('الأحد');
-    setSector('طريق أوباري - غات');
+    setSector('المسار العام للطريق');
     setReportNumber('TARGET-25.10.2026');
     setSectorDirector(currentUser?.name || 'م. عيسى الطاهر');
     setTargetedSections(initialTargetedWorksSections.map(s => ({
@@ -860,7 +860,7 @@ export const CreateReportView = ({ currentUser, onNavigateTab, onPrintReport }) 
             </h1>
             <p style={{ margin: '0.2rem 0 0', fontSize: '0.85rem', color: '#f8fafc' }}>
               {reportCategory === 'executive'
-                ? 'توثيق وتعديل بيانات الموقف التنفيذي الفني والمالي لمشروع صيانة طريق أوباري - غات (360 كم)'
+                ? 'توثيق وتعديل بيانات الموقف التنفيذي الفني والمالي للمشروع (360 كم)'
                 : reportCategory === 'fuel'
                 ? 'توثيق الكميات المصروفة، الوارد والمخزون المتبقي بالخزانات والصهاريج اليومية'
                 : reportCategory === 'targeted'
@@ -1362,7 +1362,7 @@ export const CreateReportView = ({ currentUser, onNavigateTab, onPrintReport }) 
           >
             <option value="المرحلة الأولى">المرحلة الأولى (محطة 000+00 إلى 363+115)</option>
             <option value="المرحلة الثانية">المرحلة الثانية (محطة 363+115 إلى 280+226)</option>
-            <option value="طريق أوباري - غات">طريق أوباري - غات (المسار العام)</option>
+            <option value="المسار العام للطريق">المسار العام للطريق (360 كم)</option>
           </select>
         </div>
 

@@ -423,12 +423,11 @@ export const LoginPage = ({ onLoginSuccess }) => {
             <div className="promo-overlay"/>
 
             <div className="promo-content">
-              {/* Top Brand Pill */}
+              {/* Top Brand Pill (Without Logo) */}
               <div className="promo-top-badge">
-                <img src={`${import.meta.env.BASE_URL}logo-agency.jpg`} alt="شعار جهاز تنفيذ مشروعات المواصلات" className="promo-logo-icon"/>
                 <div className="promo-brand-text">
-                  <h4>جهاز تنفيذ مشروعات المواصلات</h4>
-                  <p>إدارة أعمال الطريق • جهاز الإشراف والمتابعة</p>
+                  <h4>إدارة أعمال الطريق</h4>
+                  <p>جهاز الإشراف والمتابعة الميدانية</p>
                 </div>
               </div>
 
@@ -442,7 +441,7 @@ export const LoginPage = ({ onLoginSuccess }) => {
                 <h1 className="promo-title">
                   إدارة ميدانية وتنفيذية متكاملة.
                   <br />
-                  <span className="highlight">مشروع صيانة طريق أوباري - غات.</span>
+                  <span className="highlight">منظومة إدارة أعمال الطريق (360 كم).</span>
                 </h1>
 
                 <p className="promo-description">
@@ -454,15 +453,11 @@ export const LoginPage = ({ onLoginSuccess }) => {
 
           {/* ================= Right Side: Login Card Form ================= */}
           <div className="login-column">
-            {/* Form Header with Logo */}
+            {/* Form Header (Without Logo) */}
             <div className="form-header">
-              <div className="form-logo-box">
-                <img src={`${import.meta.env.BASE_URL}logo-agency.jpg`} alt="شعار جهاز تنفيذ مشروعات المواصلات" className="form-logo-img"/>
-              </div>
-
               <div className="form-brand">
                 <h2>إدارة أعمال الطريق</h2>
-                <p>جهاز تنفيذ مشروعات المواصلات • تسجيل الدخول</p>
+                <p>جهاز الإشراف والمتابعة • تسجيل الدخول</p>
               </div>
             </div>
 

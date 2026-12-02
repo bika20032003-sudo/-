@@ -390,7 +390,7 @@ export const TargetedWorksView = ({ currentUser, onNavigateTab }) => {
               <option value="all">كافة المراحل / المسارات</option>
               <option value="المرحلة الأولى">المرحلة الأولى</option>
               <option value="المرحلة الثانية">المرحلة الثانية</option>
-              <option value="طريق أوباري - غات">طريق أوباري - غات</option>
+              <option value="المسار العام للطريق">المسار العام للطريق</option>
             </select>
           </div>
         </div>
@@ -493,7 +493,7 @@ export const TargetedWorksView = ({ currentUser, onNavigateTab }) => {
                       fontWeight: 800,
                       fontSize: '0.82rem'
                     }}>
-                      {(report.sector || '').includes('B') || (report.sector || '').includes('الثانية') ? 'المرحلة الثانية' : ((report.sector || '').includes('أوباري') ? 'طريق أوباري - غات' : 'المرحلة الأولى')}
+                      {(report.sector || '').includes('B') || (report.sector || '').includes('الثانية') ? 'المرحلة الثانية' : ((report.sector || '').includes('أوباري') || (report.sector || '').includes('العام') ? 'المسار العام للطريق' : 'المرحلة الأولى')}
                     </span>
                   </td>
 

@@ -94,7 +94,7 @@ export const TwoPhaseDailyReportForm = ({
   const [reportDate, setReportDate] = useState('2026-10-29');
   const [dayName, setDayName] = useState('الخميس');
   const [reportNumber, setReportNumber] = useState('082024_29.10.2026');
-  const [projectName, setProjectName] = useState('مشروع صيانة طريق أوباري غات');
+  const [projectName, setProjectName] = useState('إدارة أعمال الطريق');
   const [reportTitle, setReportTitle] = useState('الأعمال المنجزة للمرحلتين');
 
   // Signatures
@@ -284,7 +284,7 @@ export const TwoPhaseDailyReportForm = ({
       reportType: 'تقرير إنجاز المرحلتين',
       shiftType: 'دوام كامل',
       sector: 'القطاع المشترك (المرحلتين الأولى والثانية)',
-      companyName: 'ائتلاف الشركات المنفذة لطريق أوباري غات',
+      companyName: 'إدارة أعمال الطريق',
       createdByUsername: currentUser?.username,
       authorUsername: currentUser?.username,
       createdByName: currentUser?.name || sectorDirector,
@@ -568,7 +568,7 @@ export const TwoPhaseDailyReportForm = ({
 
     // 1. Phase 1 Sheet
     const p1Data = [
-      ['مشروع صيانة طريق أوباري غات - تقرير الأعمال المنجزة للمرحلتين'],
+      ['إدارة أعمال الطريق - تقرير الأعمال المنجزة للمرحلتين'],
       [`التاريخ: ${reportDate}`, `اليوم: ${dayName}`, `رقم التقرير: ${reportNumber}`],
       [],
       ['المرحلة الأولى - بنود أساسية'],
@@ -637,7 +637,7 @@ export const TwoPhaseDailyReportForm = ({
       reportType: 'تقرير إنجاز المرحلتين',
       shiftType: 'دوام كامل',
       sector: 'القطاع المشترك (المرحلتين الأولى والثانية)',
-      companyName: 'ائتلاف الشركات المنفذة لطريق أوباري غات',
+      companyName: 'إدارة أعمال الطريق',
       createdByUsername: currentUser?.username,
       authorUsername: currentUser?.username,
       createdByName: currentUser?.name || sectorDirector,
@@ -672,7 +672,7 @@ export const TwoPhaseDailyReportForm = ({
       reportType: 'تقرير إنجاز المرحلتين',
       shiftType: 'دوام كامل',
       sector: 'القطاع المشترك (المرحلتين الأولى والثانية)',
-      companyName: 'ائتلاف الشركات المنفذة لطريق أوباري غات',
+      companyName: 'إدارة أعمال الطريق',
       createdByUsername: currentUser?.username,
       authorUsername: currentUser?.username,
       createdByName: currentUser?.name || sectorDirector,
@@ -756,7 +756,7 @@ export const TwoPhaseDailyReportForm = ({
           toRole: targetUser.role,
           type: 'تقرير إنجاز المرحلتين',
           subject: 'إحالة تقرير الأعمال المنجزة للمرحلتين - ' + dayName + ' ' + reportDate,
-          content: forwardNote.trim() || ('نحيل إليكم التقرير اليومي المعتمد للأعمال المنجزة للمرحلتين الأولى والثانية بطريق أوباري غات. إنجاز اليوم: ' + todayMetersVal + ' م.ط، الإجمالي التراكمي: ' + cumMetersVal + ' م.ط.'),
+          content: forwardNote.trim() || ('نحيل إليكم التقرير اليومي المعتمد للأعمال المنجزة للمرحلتين الأولى والثانية. إنجاز اليوم: ' + todayMetersVal + ' م.ط، الإجمالي التراكمي: ' + cumMetersVal + ' م.ط.'),
           reportId: rep.id,
           reportNumber: rep.reportNumber,
           reportData: rep,

@@ -1,5 +1,5 @@
-// بيانات المشروع التشغيلية - جهاز تنفيذ مشروعات المواصلات
-// مشروع صيانة وتطوير طريق أوباري - غات (360 كم) والوقود والمعدات
+// بيانات المشروع التشغيلية - إدارة أعمال الطريق
+// مشروع صيانة وتطوير الطريق (360 كم) والوقود والمعدات
 
 export const initialDailySummary = {
   workingEquipment: { total: 0, phase1: 0, phase2: 0, max: 0 },
@@ -224,7 +224,7 @@ export const initialRoadProgress = [
 
 // Default initial data matching the approved executive progress document (24/10/2026)
 export const initialExecutiveData = {
-  projectName: 'مشروع صيانة طريق اوباري غات بطول 360 كيلومتر',
+  projectName: 'مشروع صيانة وتطوير الطريق بطول 360 كيلومتر',
   reportTitle: 'الموقف التنفيذي.',
   contractValue: 897665675.030,
   currency: 'دينار',

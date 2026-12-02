@@ -786,7 +786,7 @@ class Store {
       dateFormatted: report.dateFormatted || (report.date ? report.date.split('T')[0] : ''),
       dayName: report.dayName || 'السبت',
       title: report.title || 'بيان أعمال إنجاز المرحلتين',
-      projectName: report.projectName || 'مشروع صيانة طريق أوباري غات',
+      projectName: report.projectName || 'مشروع صيانة وتطوير الطريق',
       phase1Items: report.phase1Items || [],
       phase2Items: report.phase2Items || [],
       combinedItems: report.combinedItems || [],
@@ -808,7 +808,7 @@ class Store {
       const filterStr = String(sectorFilter).toUpperCase();
       items = items.filter(i => i.sector && (i.sector.toUpperCase().includes(filterStr) || i.sector.includes(sectorFilter)));
     }
-    const totalRoadLength = 360000; // 360.00 KM (طريق أوباري - غات)
+    const totalRoadLength = 360000; // 360.00 KM
     const totalRoadLengthKm = 360.00;
     const phase1LengthKm = 226.08; // المرحلة الأولى (محطة 000+00 إلى 083+226)
     const phase2LengthKm = 133.92; // المرحلة الثانية (محطة 083+226 إلى 000+360)
@@ -856,7 +856,7 @@ class Store {
 
     return {
       success: true,
-      projectName: 'مشروع صيانة طريق أوباري - غات',
+      projectName: 'مشروع صيانة وتطوير الطريق',
       totalRoadLengthMeters: totalRoadLength,
       totalRoadLengthKm,
       phase1LengthKm,
@@ -932,7 +932,7 @@ class Store {
           priority: 'normal',
           sector: 'all',
           title: 'اعتماد الموقف التنفيذي المالي (70.19%)',
-          message: 'تم اعتماد وتثبيت بيانات الموقف التنفيذي الفني والمالي لمشروع طريق أوباري - غات بإجمالي إنجاز بنود أساسية بقيمة 631,860,792.36 د.ل.',
+          message: 'تم اعتماد وتثبيت بيانات الموقف التنفيذي الفني والمالي لإدارة أعمال الطريق بإجمالي إنجاز بنود أساسية بقيمة 631,860,792.36 د.ل.',
           isRead: true,
           author: 'م. عبدالرحمن الأنصاري (مدير المشروع)',
           actionLink: 'executive-progress',
@@ -1652,8 +1652,8 @@ class Store {
     // Official Report Title & Code
     const reportCode = isAnnual ? `REP-YR-${yearNum}` : `REP-MO-${yearNum}-${String(monthNum).padStart(2, '0')}`;
     const reportTitle = isAnnual 
-      ? `التقرير السنوي الشامل لمشروع صيانة طريق أوباري - غات لعام ${yearNum}`
-      : `التقرير الشهري الموحد لشهر ${monthName} ${yearNum} - مشروع أوباري - غات`;
+      ? `التقرير السنوي الشامل لإدارة أعمال الطريق لعام ${yearNum}`
+      : `التقرير الشهري الموحد لشهر ${monthName} ${yearNum} - إدارة أعمال الطريق`;
 
     // Generated Executive Recommendations
     const executiveNotes = [

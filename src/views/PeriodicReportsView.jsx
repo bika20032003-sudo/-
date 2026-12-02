@@ -528,8 +528,8 @@ export const PeriodicReportsView = ({ currentUser, onNavigateTab, onPrintReport 
 
       // Sheet 1: الملخص التنفيذي
       const summaryData = [
-        ['دولة ليبيا - وزارة المواصلات - جهاز تنفيذ مشروعات المواصلات'],
-        ['مشروع صيانة وتطوير طريق أوباري - غات بطول 360 كم'],
+        ['إدارة أعمال الطريق - مكتب الإشراف والمتابعة'],
+        ['مشروع صيانة وتطوير الطريق بطول 360 كم'],
         [aggregatedReport.title],
         [`كود التقرير: ${aggregatedReport.reportCode}`, `الفترة: من ${startDate} إلى ${endDate}`],
         [],

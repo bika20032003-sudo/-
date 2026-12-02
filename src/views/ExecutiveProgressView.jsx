@@ -164,7 +164,7 @@ export const ExecutiveProgressView = ({ currentUser, onNavigateTab, onPrintRepor
               </span>
             </div>
             <p style={{ margin: '0.35rem 0 0', fontSize: '0.88rem', color: '#cbd5e1' }}>
-              {executiveData.projectName || 'مشروع صيانة طريق اوباري غات بطول 360 كيلومتر'} | قيمة العقد: <strong>{fmt(contractVal)} د.ل</strong>
+              {(executiveData.projectName && !String(executiveData.projectName).includes('أوباري') && !String(executiveData.projectName).includes('اوباري')) ? executiveData.projectName : 'مشروع صيانة وتطوير الطريق بطول 360 كيلومتر'} | قيمة العقد: <strong>{fmt(contractVal)} د.ل</strong>
             </p>
           </div>
         </div>
@@ -422,7 +422,7 @@ export const ExecutiveProgressView = ({ currentUser, onNavigateTab, onPrintRepor
                 مقارنة نسب الإنجاز حسب الأقسام المعتمدة في الموقف التنفيذي
               </h2>
               <span style={{ fontSize: '0.82rem', color: '#64748b' }}>
-                طريق أوباري غات (360 كم)
+                إدارة أعمال الطريق (360 كم)
               </span>
             </div>
 
