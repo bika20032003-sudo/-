@@ -192,25 +192,25 @@ export function deduplicateReportsList(reportsList) {
 
     if (existingIdx !== -1) {
       const existing = unique[existingIdx];
-      
+
       const timeNew = new Date(report.updatedAt || report.createdAt || report.date || 0).getTime() || 0;
       const timeOld = new Date(existing.updatedAt || existing.createdAt || existing.date || 0).getTime() || 0;
 
-      const scoreNew = (report.items?.length || 0) + 
-        (report.combinedItems?.length || 0) + 
-        (report.fuelItems?.length || 0) + 
-        (report.targetedSections?.length || 0) + 
-        (report.basicItems?.length || 0) + 
-        (report.status === 'approved' ? 20 : 0) + 
-        (report.reportNumber ? 5 : 0) + 
+      const scoreNew = (report.items?.length || 0) +
+        (report.combinedItems?.length || 0) +
+        (report.fuelItems?.length || 0) +
+        (report.targetedSections?.length || 0) +
+        (report.basicItems?.length || 0) +
+        (report.status === 'approved' ? 20 : 0) +
+        (report.reportNumber ? 5 : 0) +
         (timeNew >= timeOld ? 50 : 0);
 
-      const scoreOld = (existing.items?.length || 0) + 
-        (existing.combinedItems?.length || 0) + 
-        (existing.fuelItems?.length || 0) + 
-        (existing.targetedSections?.length || 0) + 
-        (existing.basicItems?.length || 0) + 
-        (existing.status === 'approved' ? 20 : 0) + 
+      const scoreOld = (existing.items?.length || 0) +
+        (existing.combinedItems?.length || 0) +
+        (existing.fuelItems?.length || 0) +
+        (existing.targetedSections?.length || 0) +
+        (existing.basicItems?.length || 0) +
+        (existing.status === 'approved' ? 20 : 0) +
         (existing.reportNumber ? 5 : 0);
 
       // Merge: winner takes priority, but preserves non-empty fields from both
@@ -288,7 +288,7 @@ export function sanitizeLocalReportsStorage() {
         if (isMockOrEmptyFuelReport(parsedFuel)) {
           localStorage.removeItem('fuel_daily_report_data');
         }
-      } catch (_) {}
+      } catch (_) { }
     }
 
     const deleted = new Set(JSON.parse(localStorage.getItem('deleted_report_ids') || '[]'));
@@ -323,7 +323,7 @@ export function sanitizeLocalReportsStorage() {
       if (hasRealContent(r)) return true;
       return !mockReportIds.has(rId) && !mockReportIds.has(rNum) && !isMockOrEmptyFuelReport(r);
     });
-    
+
     const clean = deduplicateReportsList(parsed);
     localStorage.setItem('local_reports', JSON.stringify(clean));
     return clean;

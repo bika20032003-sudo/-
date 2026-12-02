@@ -196,7 +196,7 @@ export const UserProfileModal = ({ isOpen, onClose, currentUser, onUpdateUser })
                 الملف الشخصي للمستخدم
               </h3>
               <p style={{ fontSize: '0.78rem', color: '#93c5fd', margin: '0.15rem 0 0' }}>
-                جهاز الإشراف والمتابعة • مشروع صيانة وتطوير طريق أوباري - غات (360 كم)
+                إدارة أعمال الطريق • جهاز الإشراف والمتابعة (360 كم)
               </p>
             </div>
           </div>

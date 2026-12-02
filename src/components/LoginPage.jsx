@@ -428,7 +428,7 @@ export const LoginPage = ({ onLoginSuccess }) => {
                 <img src={`${import.meta.env.BASE_URL}logo-agency.jpg`} alt="شعار جهاز تنفيذ مشروعات المواصلات" className="promo-logo-icon"/>
                 <div className="promo-brand-text">
                   <h4>جهاز تنفيذ مشروعات المواصلات</h4>
-                  <p>منظومة متابعة أعمال الطريق والوقود والآليات</p>
+                  <p>إدارة أعمال الطريق • جهاز الإشراف والمتابعة</p>
                 </div>
               </div>
 
@@ -461,8 +461,8 @@ export const LoginPage = ({ onLoginSuccess }) => {
               </div>
 
               <div className="form-brand">
-                <h2>جهاز تنفيذ مشروعات المواصلات</h2>
-                <p>تسجيل الدخول إلى منظومة المتابعة</p>
+                <h2>إدارة أعمال الطريق</h2>
+                <p>جهاز تنفيذ مشروعات المواصلات • تسجيل الدخول</p>
               </div>
             </div>
 
@@ -557,7 +557,7 @@ export const LoginPage = ({ onLoginSuccess }) => {
                 ) : (
                   <>
                     <LogIn size={18} />
-                    <span>تسجيل الدخول للمنظومة</span>
+                    <span>تسجيل الدخول إلى إدارة أعمال الطريق</span>
                   </>
                 )}
               </button>

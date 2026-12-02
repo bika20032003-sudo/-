@@ -243,7 +243,7 @@ export const Sidebar = ({
               <img src={`${import.meta.env.BASE_URL}logo-agency.jpg`} alt="شعار جهاز تنفيذ مشروعات المواصلات" className="agency-sidebar-logo"/>
             </div>
             <div className="brand-app-title">
-              <h2>جهاز الإشراف والمتابعة</h2>
+              <h2>إدارة أعمال الطريق</h2>
               <h3>مشروع طريق أوباري - غات (360 كم)</h3>
             </div>
           </div>
@@ -366,7 +366,7 @@ export const Sidebar = ({
         <div className="sidebar-app-footer">
           <div className="agency-meta-card">
             <p className="agency-meta-title">جهاز تنفيذ مشروعات المواصلات</p>
-            <p className="agency-meta-sub">منظومة الإشراف والمتابعة الميدانية</p>
+            <p className="agency-meta-sub">إدارة أعمال الطريق • جهاز الإشراف والمتابعة</p>
           </div>
 
           <button className="nav-logout-btn" onClick={onLogout}>

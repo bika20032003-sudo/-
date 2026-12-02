@@ -1170,7 +1170,7 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
                     display: 'inline-block'
                   }}
                 />
-                <div className="emblem-sub">منظومة المتابعة اليومية المعتمدة</div>
+                <div className="emblem-sub">إدارة أعمال الطريق • المتابعة اليومية المعتمدة</div>
               </div>
 
               <div className="header-report-meta">
@@ -2636,7 +2636,7 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
           {/* 7. Footer Meta (Only for legacy operational reports) */}
           {!isStandardNewForm && (
             <div className="official-report-footer">
-              <span>منظومة متابعة أعمال الطريق والوقود والآليات - جهاز تنفيذ مشروعات المواصلات</span>
+              <span>إدارة أعمال الطريق - جهاز تنفيذ مشروعات المواصلات</span>
               <span>طُبع بتاريخ ووقت: {printTimeStr}</span>
               <span>صفحة 1 من 1</span>
             </div>

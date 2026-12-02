@@ -99,7 +99,7 @@ export const MainSystem = ({ onLogout, currentUser, onUpdateUser }) => {
     }, [currentUser, activeTab]);
 
     const tabTitles = {
-        'dashboard': 'لوحة القيادة الموحدة - جهاز الإشراف والمتابعة',
+        'dashboard': 'لوحة القيادة الموحدة - إدارة أعمال الطريق',
         'reports-archive': 'الأرشيف الخاص بي (تقاريري الميدانية)',
         'general-archive': 'الأرشيف العام لكافة تقارير المشروع (الإشراف العام)',
         'periodic-reports': 'التقارير الأسبوعية والشهرية التجميعية لأعمال الطريق',

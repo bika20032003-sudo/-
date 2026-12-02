@@ -190,7 +190,7 @@ fs.writeFileSync(path.join(serverDest, '.env'), serverEnvContent, 'utf8');
 const rootPkg = {
   name: "crusher-supervision-system-hosting",
   version: "2.0.0",
-  description: "نسخة الاستضافة المعتمدة لمنظومة جهاز الإشراف والمتابعة - طريق أوباري غات (360 كم)",
+  description: "نسخة الاستضافة المعتمدة لنظام إدارة أعمال الطريق - طريق أوباري غات (360 كم)",
   main: "server/src/index.js",
   type: "module",
   scripts: {

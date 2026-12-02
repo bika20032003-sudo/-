@@ -300,7 +300,7 @@ export async function exportFullDatabaseBackup() {
     });
 
     const exportPayload = {
-      app: 'منظومة جهاز الإشراف والمتابعة - صيانة طريق أوباري غات (360 كم)',
+      app: 'إدارة أعمال الطريق - جهاز الإشراف والمتابعة - صيانة طريق أوباري غات (360 كم)',
       version: '2.5-enterprise',
       exportTimestamp: new Date().toISOString(),
       exportDateFormatted: new Date().toLocaleString('ar-LY'),
@@ -317,7 +317,7 @@ export async function exportFullDatabaseBackup() {
     const downloadAnchor = document.createElement('a');
     const safeDate = new Date().toISOString().split('T')[0];
     downloadAnchor.setAttribute('href', jsonString);
-    downloadAnchor.setAttribute('download', `نسخة_احتياطية_منظومة_الإشراف_${safeDate}.json`);
+    downloadAnchor.setAttribute('download', `نسخة_احتياطية_ادارة_اعمال_الطريق_${safeDate}.json`);
     document.body.appendChild(downloadAnchor);
     downloadAnchor.click();
     downloadAnchor.remove();

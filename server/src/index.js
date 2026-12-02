@@ -30,7 +30,7 @@ app.use(express.urlencoded({ limit: '50mb', extended: true }));
 app.get('/api/backup/export', (req, res) => {
   res.json({ 
     success: true, 
-    app: 'منظومة جهاز الإشراف والمتابعة - صيانة طريق أوباري غات (360 كم)',
+    app: 'إدارة أعمال الطريق - صيانة طريق أوباري غات (360 كم)',
     timestamp: new Date().toISOString(),
     data: store.data 
   });
