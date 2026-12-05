@@ -4,85 +4,77 @@ import { calculateReadyToWorkPipeline, calculateRemainingItems, parseCleanNumber
 import { fastFetch } from './apiCache.js';
 
 // Unified synchronization utility linking Two-Phase Achievement Report (تقرير إنجاز المرحلتين)
-// directly with the Dashboard (الداشبورد) and the 360 Road Progress View (متابعة إنجاز الطريق 360 كم).
+// directly with the Dashboard (الداشبورد) and Road Progress View (متابعة إنجاز الطريق).
 
 export const initialPhase1ReportItems = [
-  { id: 1, category: 'basic', name: 'طبقة إعادة التدوير (FDR)', previousMeters: '226,083', todayMeters: '0', totalMeters: '226,083', dailyTarget: '800', varianceMeters: '—', notes: 'مكتملة بالكامل بالمرحلة الأولى', color: '#16a34a', shortName: 'إعادة تدوير' },
-  { id: 2, category: 'basic', name: 'رش طبقة التشريب (MCO)', previousMeters: '226,083', todayMeters: '0', totalMeters: '226,083', dailyTarget: '800', varianceMeters: '—', notes: 'مكتملة بالكامل بالمرحلة الأولى', color: '#0284c7', shortName: 'رش تشريب' },
-  { id: 3, category: 'basic', name: 'طبقة الاسفلت المحسن', previousMeters: '226,083', todayMeters: '0', totalMeters: '226,083', dailyTarget: '800', varianceMeters: '—', notes: 'مكتملة بالكامل بالمرحلة الأولى', color: '#0f172a', shortName: 'اسفلت محسن' },
-  { id: 4, category: 'additional', name: 'فرمة اولي بدون اسمنت(FDR)', previousMeters: '226,083', todayMeters: '0', totalMeters: '226,083', dailyTarget: '800', varianceMeters: '—', notes: 'مكتملة بالكامل بالمرحلة الأولى', color: '#22c55e', shortName: 'فرم بدون أسمنت' },
-  { id: 5, category: 'additional', name: 'طبقة أساس حبيبي', previousMeters: '226,083', todayMeters: '0', totalMeters: '226,083', dailyTarget: '800', varianceMeters: '—', notes: 'مكتملة بالكامل بالمرحلة الأولى', color: '#ea580c', shortName: 'أساس حبيبي' },
-  { id: 6, category: 'additional', name: 'الطريق الخدمي', previousMeters: '226,213', todayMeters: '0', totalMeters: '226,213', dailyTarget: '800', varianceMeters: '—', notes: 'مكتملة بالكامل بالمرحلة الأولى', color: '#eab308', shortName: 'طريق خدمي' },
+  { id: 1, category: 'basic', name: 'طبقة إعادة التدوير (FDR)', previousMeters: '', todayMeters: '', totalMeters: '', dailyTarget: '', varianceMeters: '', notes: '', color: '#16a34a', shortName: 'إعادة تدوير' },
+  { id: 2, category: 'basic', name: 'رش طبقة التشريب (MCO)', previousMeters: '', todayMeters: '', totalMeters: '', dailyTarget: '', varianceMeters: '', notes: '', color: '#0284c7', shortName: 'رش تشريب' },
+  { id: 3, category: 'basic', name: 'طبقة الاسفلت المحسن', previousMeters: '', todayMeters: '', totalMeters: '', dailyTarget: '', varianceMeters: '', notes: '', color: '#0f172a', shortName: 'اسفلت محسن' },
+  { id: 4, category: 'additional', name: 'فرمة اولي بدون اسمنت(FDR)', previousMeters: '', todayMeters: '', totalMeters: '', dailyTarget: '', varianceMeters: '', notes: '', color: '#22c55e', shortName: 'فرم بدون أسمنت' },
+  { id: 5, category: 'additional', name: 'طبقة أساس حبيبي', previousMeters: '', todayMeters: '', totalMeters: '', dailyTarget: '', varianceMeters: '', notes: '', color: '#ea580c', shortName: 'أساس حبيبي' },
+  { id: 6, category: 'additional', name: 'الطريق الخدمي', previousMeters: '', todayMeters: '', totalMeters: '', dailyTarget: '', varianceMeters: '', notes: '', color: '#eab308', shortName: 'طريق خدمي' },
 ];
 
 export const initialPhase2ReportItems = [
-  { id: 1, category: 'basic', name: 'طبقة إعادة التدوير (FDR)', previousMeters: '19,200', todayMeters: '1,220', totalMeters: '20,420', dailyTarget: '800', varianceMeters: '420.00', notes: 'إجمالي مقطعي فرم FDR بالأسمنت من التقرير اليومي: 1,220 م.ط (340 م + 880 م)', color: '#16a34a', shortName: 'إعادة تدوير' },
-  { id: 2, category: 'basic', name: 'رش طبقة التشريب (MCO)', previousMeters: '11,370', todayMeters: '1,150', totalMeters: '12,520', dailyTarget: '800', varianceMeters: '350.00', notes: 'منجز معتمد بالتقرير اليومي', color: '#0284c7', shortName: 'رش تشريب' },
-  { id: 3, category: 'basic', name: 'طبقة الاسفلت المحسن', previousMeters: '10,290', todayMeters: '0', totalMeters: '10,290', dailyTarget: '800', varianceMeters: '-800.00', notes: 'منجز معتمد بالتقرير اليومي', color: '#0f172a', shortName: 'اسفلت محسن' },
-  { id: 4, category: 'additional', name: 'فرمة اولي بدون اسمنت(FDR)', previousMeters: '19,320', todayMeters: '300', totalMeters: '19,620', dailyTarget: '800', varianceMeters: '-500.00', notes: 'منجز معتمد بالتقرير اليومي', color: '#22c55e', shortName: 'فرم بدون أسمنت' },
-  { id: 5, category: 'additional', name: 'طبقة أساس حبيبي', previousMeters: '12,030', todayMeters: '600', totalMeters: '12,630', dailyTarget: '800', varianceMeters: '-200.00', notes: 'منجز معتمد بالتقرير اليومي', color: '#ea580c', shortName: 'أساس حبيبي' },
-  { id: 6, category: 'additional', name: 'الطريق الخدمي', previousMeters: '19,320', todayMeters: '0', totalMeters: '19,320', dailyTarget: '800', varianceMeters: '-800.00', notes: 'منجز معتمد بالتقرير اليومي', color: '#eab308', shortName: 'طريق خدمي' },
+  { id: 1, category: 'basic', name: 'طبقة إعادة التدوير (FDR)', previousMeters: '', todayMeters: '', totalMeters: '', dailyTarget: '', varianceMeters: '', notes: '', color: '#16a34a', shortName: 'إعادة تدوير' },
+  { id: 2, category: 'basic', name: 'رش طبقة التشريب (MCO)', previousMeters: '', todayMeters: '', totalMeters: '', dailyTarget: '', varianceMeters: '', notes: '', color: '#0284c7', shortName: 'رش تشريب' },
+  { id: 3, category: 'basic', name: 'طبقة الاسفلت المحسن', previousMeters: '', todayMeters: '', totalMeters: '', dailyTarget: '', varianceMeters: '', notes: '', color: '#0f172a', shortName: 'اسفلت محسن' },
+  { id: 4, category: 'additional', name: 'فرمة اولي بدون اسمنت(FDR)', previousMeters: '', todayMeters: '', totalMeters: '', dailyTarget: '', varianceMeters: '', notes: '', color: '#22c55e', shortName: 'فرم بدون أسمنت' },
+  { id: 5, category: 'additional', name: 'طبقة أساس حبيبي', previousMeters: '', todayMeters: '', totalMeters: '', dailyTarget: '', varianceMeters: '', notes: '', color: '#ea580c', shortName: 'أساس حبيبي' },
+  { id: 6, category: 'additional', name: 'الطريق الخدمي', previousMeters: '', todayMeters: '', totalMeters: '', dailyTarget: '', varianceMeters: '', notes: '', color: '#eab308', shortName: 'طريق خدمي' },
 ];
 
 export const initialCombinedCustomFields = [
-  { id: 1, readyToWorkMeters: '20.00', notes: 'الجاهز للعمل بالبند (منفذ فرمة اولي وغير منفذ فرمة تانية)' },
-  { id: 2, readyToWorkMeters: '110.00', notes: 'الجاهز للعمل بالبند (منفذ اساس وغير مرشوش mc)' },
-  { id: 3, readyToWorkMeters: '2,230.00', notes: 'الجاهز للعمل بالبند (مرشوش mc وغير منفذ اسفلت)' },
+  { id: 1, readyToWorkMeters: '', notes: '' },
+  { id: 2, readyToWorkMeters: '', notes: '' },
+  { id: 3, readyToWorkMeters: '', notes: '' },
   { id: 4, readyToWorkMeters: '', notes: '' },
-  { id: 5, readyToWorkMeters: '6,670.00', notes: 'الجاهز للعمل بالبند (منفذ فرمة ثانية وغير منفذ اساس)' },
+  { id: 5, readyToWorkMeters: '', notes: '' },
   { id: 6, readyToWorkMeters: '', notes: '' },
 ];
 
 export const initialRemainingReportItems = [
-  { id: 1, group: 'A', name: 'المتبقي من الفرمة الأولى', phase1: '130.00', phase2: '114,467.00', total: '114,597.00', notes: 'جزء العبارة المنهارة' },
-  { id: 2, group: 'A', name: 'المتبقي من الفرمة الثانية', phase1: '130.00', phase2: '114,487.00', total: '114,617.00', notes: 'جزء العبارة المنهارة' },
-  { id: 3, group: 'A', name: 'المتبقي من الأساس', phase1: '130.00', phase2: '121,157.00', total: '121,287.00', notes: '' },
-  { id: 4, group: 'B', name: 'المتبقي من طبقة التشريب', phase1: '130.00', phase2: '121,267.00', total: '121,397.00', notes: '' },
-  { id: 5, group: 'B', name: 'المتبقي من الاسفلت', phase1: '130.00', phase2: '123,497.00', total: '123,627.00', notes: '' },
-  { id: 6, group: 'B', name: 'طول الطريق الخدمي العامل', phase1: '', phase2: '', total: '9,030.00', notes: 'كيلومتر' },
+  { id: 1, group: 'A', name: 'المتبقي من الفرمة الأولى', phase1: '', phase2: '', total: '', notes: '' },
+  { id: 2, group: 'A', name: 'المتبقي من الفرمة الثانية', phase1: '', phase2: '', total: '', notes: '' },
+  { id: 3, group: 'A', name: 'المتبقي من الأساس', phase1: '', phase2: '', total: '', notes: '' },
+  { id: 4, group: 'B', name: 'المتبقي من طبقة التشريب', phase1: '', phase2: '', total: '', notes: '' },
+  { id: 5, group: 'B', name: 'المتبقي من الاسفلت', phase1: '', phase2: '', total: '', notes: '' },
+  { id: 6, group: 'B', name: 'طول الطريق الخدمي العامل', phase1: '', phase2: '', total: '', notes: '' },
 ];
 
 export function getCertifiedBaselineTwoPhaseReport() {
   return {
-    id: 'two-phase-certified-2026-10-24',
-    reportNumber: '082024_29.10.2026',
-    date: '2026-10-29T00:00:00.000Z',
-    dateFormatted: '2026-10-29',
-    dayName: 'الخميس',
-    title: 'بيان أعمال إنجاز المرحلتين يوم الخميس 2026-10-29',
-    projectName: 'إدارة أعمال الطريق (360 كم)',
+    id: null,
+    reportNumber: '',
+    date: '',
+    dateFormatted: '',
+    dayName: '',
+    title: 'تقرير إنجاز المرحلتين',
+    projectName: 'إدارة أعمال الطريق',
     reportType: 'تقرير إنجاز المرحلتين',
     shiftType: 'دوام كامل',
-    sector: 'المسار الكلي الموحد (360 كم)',
+    sector: 'المرحلتين الأولى والثانية',
     companyName: 'إدارة أعمال الطريق',
-    uploadedBy: 'م. صلاح العربي',
-    sectorDirector: 'م. صلاح العربي',
-    ownerRepresentative: 'م. عبدالرحمن الأنصاري',
+    uploadedBy: 'مهندس مشرف',
+    sectorDirector: 'مهندس مشرف (المرحلة الأولى)',
+    ownerRepresentative: 'مدير المشروع',
     status: 'approved',
-    approvedBy: 'مدير عام المشروع',
-    notes: 'تقرير الأعمال المنجزة للمرحلتين — حساب كل بند مستقلاً دون جمع تراكمي بين الطبقات',
+    approvedBy: 'مدير المشروع',
+    notes: '',
     isTwoPhaseProgressReport: true,
     phase1Items: initialPhase1ReportItems.map(i => ({ ...i })),
     phase2Items: initialPhase2ReportItems.map(i => ({ ...i })),
-    combinedItems: initialPhase1ReportItems.map((p1, idx) => {
-      const p2 = initialPhase2ReportItems[idx] || {};
-      const custom = initialCombinedCustomFields[idx] || {};
-      const todayP1 = parseFloat(p1.todayMeters) || 0;
-      const todayP2 = parseFloat(p2.todayMeters) || 0;
-      const totalP1 = parseFloat(p1.totalMeters) || 0;
-      const totalP2 = parseFloat(p2.totalMeters) || 0;
-      return {
-        id: p1.id,
-        category: p1.category,
-        name: p1.name,
-        shortName: p1.shortName,
-        color: p1.color,
-        todayMeters: String(todayP1 + todayP2),
-        totalMeters: String(totalP1 + totalP2),
-        readyToWorkMeters: custom.readyToWorkMeters || '',
-        notes: custom.notes || ''
-      };
-    }),
+    combinedItems: initialPhase1ReportItems.map((p1, idx) => ({
+      id: p1.id,
+      category: p1.category,
+      name: p1.name,
+      shortName: p1.shortName,
+      color: p1.color,
+      todayMeters: '',
+      totalMeters: '',
+      readyToWorkMeters: '',
+      notes: ''
+    })),
     remainingItems: initialRemainingReportItems.map(i => ({ ...i }))
   };
 }
@@ -132,7 +124,7 @@ export function getStoredTwoPhaseReport() {
           previousMeters: formatTwoPhaseNumber(item.previousMeters),
           todayMeters: item.todayMeters !== undefined && item.todayMeters !== null && item.todayMeters !== '' ? (item.todayMeters === '0' || item.todayMeters === 0 ? '0' : formatTwoPhaseNumber(item.todayMeters)) : '',
           totalMeters: formatTwoPhaseNumber(item.totalMeters),
-          dailyTarget: formatTwoPhaseNumber(item.dailyTarget || 800),
+          dailyTarget: item.dailyTarget ? formatTwoPhaseNumber(item.dailyTarget) : '',
           varianceMeters: formatTwoPhaseNumber(item.varianceMeters),
           category: item.category || (idx < 3 ? 'basic' : 'additional')
         })),
@@ -142,7 +134,7 @@ export function getStoredTwoPhaseReport() {
           previousMeters: formatTwoPhaseNumber(item.previousMeters),
           todayMeters: item.todayMeters !== undefined && item.todayMeters !== null && item.todayMeters !== '' ? (item.todayMeters === '0' || item.todayMeters === 0 ? '0' : formatTwoPhaseNumber(item.todayMeters)) : '',
           totalMeters: formatTwoPhaseNumber(item.totalMeters),
-          dailyTarget: formatTwoPhaseNumber(item.dailyTarget || 800),
+          dailyTarget: item.dailyTarget ? formatTwoPhaseNumber(item.dailyTarget) : '',
           varianceMeters: formatTwoPhaseNumber(item.varianceMeters),
           category: item.category || (idx < 3 ? 'basic' : 'additional')
         })),
@@ -292,36 +284,41 @@ export function calculateTwoPhaseRoadMetrics(report) {
   };
 
   // 1. FDR (id 1: طبقة إعادة التدوير بالأسمنت)
-  const fdrP1 = getItemTotal(p1, 1, 226083);
-  const fdrP2 = getItemTotal(p2, 1, 19300);
+  const fdrP1 = getItemTotal(p1, 1, 0);
+  const fdrP2 = getItemTotal(p2, 1, 0);
   const fdrTotal = fdrP1 + fdrP2;
-  const fdrPct = parseFloat(((fdrTotal / 360000) * 100).toFixed(1));
-  const fdrSecA = Math.min(100, parseFloat(((fdrP1 / 226083) * 100).toFixed(1)));
-  const fdrSecB = parseFloat(((fdrP2 / 133917) * 100).toFixed(1));
 
   // 2. Aggregate Base (id 5: طبقة أساس حبيبي)
-  const aggP1 = getItemTotal(p1, 5, 226083);
-  const aggP2 = getItemTotal(p2, 5, 12630);
+  const aggP1 = getItemTotal(p1, 5, 0);
+  const aggP2 = getItemTotal(p2, 5, 0);
   const aggTotal = aggP1 + aggP2;
-  const aggPct = parseFloat(((aggTotal / 360000) * 100).toFixed(1));
-  const aggSecA = Math.min(100, parseFloat(((aggP1 / 226083) * 100).toFixed(1)));
-  const aggSecB = parseFloat(((aggP2 / 133917) * 100).toFixed(1));
 
   // 3. MCO (id 2: رش طبقة التشريب)
-  const mcoP1 = getItemTotal(p1, 2, 226083);
-  const mcoP2 = getItemTotal(p2, 2, 12520);
+  const mcoP1 = getItemTotal(p1, 2, 0);
+  const mcoP2 = getItemTotal(p2, 2, 0);
   const mcoTotal = mcoP1 + mcoP2;
-  const mcoPct = parseFloat(((mcoTotal / 360000) * 100).toFixed(1));
-  const mcoSecA = Math.min(100, parseFloat(((mcoP1 / 226083) * 100).toFixed(1)));
-  const mcoSecB = parseFloat(((mcoP2 / 133917) * 100).toFixed(1));
 
   // 4. Asphalt (id 3: طبقة الاسفلت المحسن)
-  const asphP1 = getItemTotal(p1, 3, 226083);
-  const asphP2 = getItemTotal(p2, 3, 10290);
+  const asphP1 = getItemTotal(p1, 3, 0);
+  const asphP2 = getItemTotal(p2, 3, 0);
   const asphTotal = asphP1 + asphP2;
-  const asphPct = parseFloat(((asphTotal / 360000) * 100).toFixed(1));
-  const asphSecA = Math.min(100, parseFloat(((asphP1 / 226083) * 100).toFixed(1)));
-  const asphSecB = parseFloat(((asphP2 / 133917) * 100).toFixed(1));
+
+  const maxLayerTotal = Math.max(fdrTotal, aggTotal, mcoTotal, asphTotal);
+  const fdrPct = maxLayerTotal > 0 ? Math.min(100, parseFloat(((fdrTotal / maxLayerTotal) * 100).toFixed(1))) : 0;
+  const aggPct = maxLayerTotal > 0 ? Math.min(100, parseFloat(((aggTotal / maxLayerTotal) * 100).toFixed(1))) : 0;
+  const mcoPct = maxLayerTotal > 0 ? Math.min(100, parseFloat(((mcoTotal / maxLayerTotal) * 100).toFixed(1))) : 0;
+  const asphPct = maxLayerTotal > 0 ? Math.min(100, parseFloat(((asphTotal / maxLayerTotal) * 100).toFixed(1))) : 0;
+
+  const maxP1 = Math.max(fdrP1, aggP1, mcoP1, asphP1);
+  const maxP2 = Math.max(fdrP2, aggP2, mcoP2, asphP2);
+  const fdrSecA = maxP1 > 0 ? parseFloat(((fdrP1 / maxP1) * 100).toFixed(1)) : 0;
+  const fdrSecB = maxP2 > 0 ? parseFloat(((fdrP2 / maxP2) * 100).toFixed(1)) : 0;
+  const aggSecA = maxP1 > 0 ? parseFloat(((aggP1 / maxP1) * 100).toFixed(1)) : 0;
+  const aggSecB = maxP2 > 0 ? parseFloat(((aggP2 / maxP2) * 100).toFixed(1)) : 0;
+  const mcoSecA = maxP1 > 0 ? parseFloat(((mcoP1 / maxP1) * 100).toFixed(1)) : 0;
+  const mcoSecB = maxP2 > 0 ? parseFloat(((mcoP2 / maxP2) * 100).toFixed(1)) : 0;
+  const asphSecA = maxP1 > 0 ? parseFloat(((asphP1 / maxP1) * 100).toFixed(1)) : 0;
+  const asphSecB = maxP2 > 0 ? parseFloat(((asphP2 / maxP2) * 100).toFixed(1)) : 0;
 
   // Today sums
   let p1TodaySum = 0;
@@ -330,31 +327,26 @@ export function calculateTwoPhaseRoadMetrics(report) {
   p2.forEach((_, idx) => { p2TodaySum += parseCleanNumber(p2[idx]?.todayMeters, 0); });
   const todaySum = p1TodaySum + p2TodaySum;
 
-  // Dedicated Phase 1 Metrics (226.08 KM)
-  const phase1LengthKm = 226.08;
   const avgP1Meters = (fdrP1 + aggP1 + mcoP1 + asphP1) / 4;
   const phase1ExecutedKm = parseFloat((avgP1Meters / 1000).toFixed(2));
-  const phase1RemainingKm = Math.max(0, parseFloat((phase1LengthKm - phase1ExecutedKm).toFixed(2)));
-  const phase1Percentage = Math.min(100, parseFloat(((phase1ExecutedKm / phase1LengthKm) * 100).toFixed(1)));
+  const phase1RemainingKm = 0;
+  const phase1Percentage = maxP1 > 0 ? parseFloat(((avgP1Meters / maxP1) * 100).toFixed(1)) : 0;
 
-  // Dedicated Phase 2 Metrics (133.92 KM)
-  const phase2LengthKm = 133.92;
   const avgP2Meters = (fdrP2 + aggP2 + mcoP2 + asphP2) / 4;
   const phase2ExecutedKm = parseFloat((avgP2Meters / 1000).toFixed(2));
-  const phase2RemainingKm = Math.max(0, parseFloat((phase2LengthKm - phase2ExecutedKm).toFixed(2)));
-  const phase2Percentage = parseFloat(((phase2ExecutedKm / phase2LengthKm) * 100).toFixed(1));
+  const phase2RemainingKm = 0;
+  const phase2Percentage = maxP2 > 0 ? parseFloat(((avgP2Meters / maxP2) * 100).toFixed(1)) : 0;
 
-  // Combined Executed km (226.08 + 13.69 = 239.77 KM)
-  const totalRoadLengthKm = 360.00;
+  const totalRoadLengthKm = 0;
   const totalExecutedKm = parseFloat((phase1ExecutedKm + phase2ExecutedKm).toFixed(2));
-  const remainingKm = Math.max(0, parseFloat((totalRoadLengthKm - totalExecutedKm).toFixed(2)));
-  const overallPercentage = parseFloat(((totalExecutedKm / totalRoadLengthKm) * 100).toFixed(1));
+  const remainingKm = 0;
+  const overallPercentage = maxLayerTotal > 0 ? parseFloat((((fdrPct + aggPct + mcoPct + asphPct) / 4)).toFixed(1)) : 0;
 
   const sectorAPercentage = phase1Percentage;
   const sectorBPercentage = phase2Percentage;
 
   return {
-    totalRoadLengthKm: 360.00,
+    totalRoadLengthKm,
     overallPercentage,
     sectorAPercentage,
     sectorBPercentage,
@@ -363,7 +355,7 @@ export function calculateTwoPhaseRoadMetrics(report) {
     totalTodayMeters: todaySum,
     phase1: {
       name: 'المرحلة الأولى',
-      lengthKm: phase1LengthKm,
+      lengthKm: 0,
       executedKm: phase1ExecutedKm,
       remainingKm: phase1RemainingKm,
       percentage: phase1Percentage,
@@ -372,11 +364,11 @@ export function calculateTwoPhaseRoadMetrics(report) {
       aggMeters: aggP1,
       mcoMeters: mcoP1,
       asphMeters: asphP1,
-      isCompleted: phase1RemainingKm === 0 || phase1Percentage >= 99.9
+      isCompleted: false
     },
     phase2: {
       name: 'المرحلة الثانية',
-      lengthKm: phase2LengthKm,
+      lengthKm: 0,
       executedKm: phase2ExecutedKm,
       remainingKm: phase2RemainingKm,
       percentage: phase2Percentage,
@@ -413,12 +405,12 @@ export function generateRoadProgressItems(report) {
   const items = [];
 
   const itemConfigs = [
-    { name: 'طبقة إعادة التدوير (FDR)', category: 'بنود أساسية', defTarget: 800, p1DefTotal: 226083, p2DefTotal: 16240, p2DefToday: 1220 },
-    { name: 'رش طبقة التشريب (MCO)', category: 'بنود أساسية', defTarget: 800, p1DefTotal: 226083, p2DefTotal: 10410, p2DefToday: 460 },
-    { name: 'طبقة الاسفلت المحسن', category: 'بنود أساسية', defTarget: 800, p1DefTotal: 226083, p2DefTotal: 8140, p2DefToday: 1140 },
-    { name: 'فرمة اولي بدون اسمنت(FDR)', category: 'بنود إضافية', defTarget: 800, p1DefTotal: 226083, p2DefTotal: 16210, p2DefToday: 500 },
-    { name: 'طبقة أساس حبيبي', category: 'بنود إضافية', defTarget: 800, p1DefTotal: 226083, p2DefTotal: 10410, p2DefToday: 500 },
-    { name: 'الطريق الخدمي', category: 'بنود إضافية', defTarget: 800, p1DefTotal: 226218, p2DefTotal: 15230, p2DefToday: 0 }
+    { name: 'طبقة إعادة التدوير (FDR)', category: 'بنود أساسية', defTarget: 0, p1DefTotal: 0, p2DefTotal: 0, p2DefToday: 0 },
+    { name: 'رش طبقة التشريب (MCO)', category: 'بنود أساسية', defTarget: 0, p1DefTotal: 0, p2DefTotal: 0, p2DefToday: 0 },
+    { name: 'طبقة الاسفلت المحسن', category: 'بنود أساسية', defTarget: 0, p1DefTotal: 0, p2DefTotal: 0, p2DefToday: 0 },
+    { name: 'فرمة اولي بدون اسمنت(FDR)', category: 'بنود إضافية', defTarget: 0, p1DefTotal: 0, p2DefTotal: 0, p2DefToday: 0 },
+    { name: 'طبقة أساس حبيبي', category: 'بنود إضافية', defTarget: 0, p1DefTotal: 0, p2DefTotal: 0, p2DefToday: 0 },
+    { name: 'الطريق الخدمي', category: 'بنود إضافية', defTarget: 0, p1DefTotal: 0, p2DefTotal: 0, p2DefToday: 0 }
   ];
 
   // Phase 1 (id: 1..6)
@@ -440,7 +432,7 @@ export function generateRoadProgressItems(report) {
       dailyTarget: target,
       varianceMeters: today > 0 ? (today - target) : 0,
       readyLength: parseCleanNumber(c.readyToWorkMeters, 0),
-      notes: raw.notes || 'مكتملة بالكامل بالمرحلة الأولى'
+      notes: raw.notes || ''
     });
   });
 
@@ -461,9 +453,9 @@ export function generateRoadProgressItems(report) {
       previousMeters: prev,
       totalMeters: total,
       dailyTarget: target,
-      varianceMeters: today - target,
+      varianceMeters: today > 0 ? (today - target) : 0,
       readyLength: parseCleanNumber(c.readyToWorkMeters, 0),
-      notes: raw.notes || 'منجز معتمد بالتقرير اليومي'
+      notes: raw.notes || ''
     });
   });
 

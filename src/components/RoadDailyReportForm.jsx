@@ -26,119 +26,31 @@ const toCleanLatin = (val) => {
 
 // Default initial data matching the approved road daily works document (Saturday 24/10/2026)
 export const initialRoadDailyData = {
-  id: 'road-daily-2026-10-24',
-  projectName: 'مشروع صيانة وتطوير الطريق',
+  id: null,
+  projectName: 'إدارة أعمال الطريق',
   sector: 'المسار العام للطريق',
-  reportTitle: 'تقرير أعمال يوم السبت 24 - 10 - 2026',
-  reportDate: '2026-10-24',
-  dateFormatted: '2026-10-24',
-  date: '2026-10-24T00:00:00.000Z',
-  dayName: 'السبت',
-  reportNumber: 'ROAD-REP-24.10.2026',
+  reportTitle: 'تقرير أعمال الطريق اليومي',
+  reportDate: '',
+  dateFormatted: '',
+  date: '',
+  dayName: '',
+  reportNumber: '',
   reportType: 'تقرير أعمال الطريق اليومي',
   reportCategory: 'road',
   isRoadProgressReport: true,
-  sectorDirector: (typeof window !== 'undefined' && localStorage.getItem('system_default_sector_director')) || 'م. صلاح العربي',
+  sectorDirector: (typeof window !== 'undefined' && localStorage.getItem('system_default_sector_director')) || 'مهندس مشرف (المرحلة الأولى)',
   ownerRepresentative: '',
   items: [
     {
       id: 1,
       itemNumber: '1',
-      item: 'أعمال فرم FDR بدون أسمنت',
-      stationFrom: '242+200',
-      stationTo: '242+500',
-      length: '300.00',
-      area: '3,300.00',
-      notes: '—',
-      noteHighlight: false
-    },
-    {
-      id: 2,
-      itemNumber: '2',
-      item: 'أعمال فرم FDR بالأسمنت',
-      stationFrom: '241+200',
-      stationTo: '241+540',
-      length: '340.00',
-      area: '3,196.00',
-      notes: 'بطول 1220 متر',
-      noteHighlight: false
-    },
-    {
-      id: 3,
-      itemNumber: '2',
-      item: 'أعمال فرم FDR بالأسمنت',
-      stationFrom: '241+620',
-      stationTo: '242+500',
-      length: '880.00',
-      area: '8,272.00',
-      notes: 'بطول 1220 متر',
-      noteHighlight: false
-    },
-    {
-      id: 4,
-      itemNumber: '3',
-      item: 'اعمال معالجه FDR بالمياه',
-      stationFrom: '241+200',
-      stationTo: '242+500',
-      length: '1,220.00',
-      area: '11,468.00',
-      notes: '—',
-      noteHighlight: false
-    },
-    {
-      id: 5,
-      itemNumber: '4',
-      item: 'تسليم طبقة الأساس',
-      stationFrom: '236+400',
-      stationTo: '236+700',
-      length: '300.00',
-      area: '2,820.00',
-      notes: 'معمل ومساحه',
-      noteHighlight: true
-    },
-    {
-      id: 6,
-      itemNumber: '5',
-      item: 'تشغيل طبقة الأساس',
-      stationFrom: '236+700',
-      stationTo: '237+900',
-      length: '1,200.00',
-      area: '10,944.00',
-      notes: '—',
-      noteHighlight: false
-    },
-    {
-      id: 7,
-      itemNumber: '6',
-      item: 'أعمال طبقة اسفلت 6 سم',
-      stationFrom: '233+280',
-      stationTo: '234+420',
-      length: '1,140.00',
-      area: '10,260.00',
-      notes: '—',
-      noteHighlight: false
-    },
-    {
-      id: 8,
-      itemNumber: '7',
-      item: 'أعمال رش مادة بـ MCO على طبقة الأساس',
-      stationFrom: '236+240',
-      stationTo: '236+700',
-      length: '460.00',
-      area: '4,195.20',
-      notes: '—',
-      noteHighlight: false
-    },
-    {
-      id: 9,
-      itemNumber: '8',
-      item: 'أعمال الطريق الخدمي',
-      stationFrom: '231+350',
-      stationTo: '250+000',
-      length: '18,650.00',
+      item: '',
+      stationFrom: '',
+      stationTo: '',
+      length: '',
       area: '',
-      notes: 'جاري العمل',
-      noteHighlight: true
+      notes: '',
+      noteHighlight: false
     }
   ]
 };
@@ -477,7 +389,7 @@ export const RoadDailyReportForm = ({
       const ws = XLSX.utils.aoa_to_sheet(dataRows);
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, 'تقرير أعمال الطريق');
-      XLSX.writeFile(wb, `تقرير_أعمال_الطريق_${reportData.reportDate || '2026-10-24'}.xlsx`);
+      XLSX.writeFile(wb, `تقرير_أعمال_الطريق_${reportData.reportDate || 'جديد'}.xlsx`);
     } catch (err) {
       console.error('Error exporting to Excel:', err);
     }
@@ -485,20 +397,20 @@ export const RoadDailyReportForm = ({
 
   // Prepare full printable report object
   const getFullPrintableReport = () => {
-    const dynamicId = reportData.id || ('road-daily-' + (reportData.reportDate || '2026-10-24').replace(/-/g, '') + '-' + Date.now());
-    const dynamicNum = reportData.reportNumber || 'ROAD-REP-24.10.2026';
+    const dynamicId = reportData.id || ('road-daily-' + (reportData.reportDate || Date.now()) + '-' + Date.now());
+    const dynamicNum = reportData.reportNumber || '';
     return {
       id: dynamicId,
-      title: reportData.reportTitle || `تقرير أعمال يوم ${reportData.dayName} ${reportData.reportDate}`,
+      title: reportData.reportTitle || `تقرير أعمال يوم ${reportData.dayName || ''} ${reportData.reportDate || ''}`.trim(),
       reportType: 'تقرير أعمال الطريق اليومي',
       reportCategory: 'road',
       reportNumber: dynamicNum,
       date: reportData.reportDate ? new Date(reportData.reportDate).toISOString() : new Date().toISOString(),
-      dayName: reportData.dayName || 'السبت',
+      dayName: reportData.dayName || '',
       dateFormatted: reportData.reportDate,
       sector: reportData.sector || 'المسار العام للطريق',
       companyName: 'إدارة أعمال الطريق',
-      sectorDirector: reportData.sectorDirector || currentUser?.name || 'م. صلاح العربي',
+      sectorDirector: reportData.sectorDirector || currentUser?.name || 'مهندس مشرف (المرحلة الأولى)',
       ownerRepresentative: reportData.ownerRepresentative || '................................',
       itemSummaries: calculatedTotals.itemSummaries,
       items: (currentData.items || []).map((it, idx) => ({
@@ -513,7 +425,7 @@ export const RoadDailyReportForm = ({
         noteHighlight: it.noteHighlight
       })),
       status: 'approved',
-      uploadedBy: reportData.sectorDirector || currentUser?.name || 'م. صلاح العربي',
+      uploadedBy: reportData.sectorDirector || currentUser?.name || 'مهندس مشرف (المرحلة الأولى)',
       approvedBy: reportData.ownerRepresentative || 'ممثل الجهة المالكة'
     };
   };
@@ -627,9 +539,9 @@ export const RoadDailyReportForm = ({
         createdByUsername: currentUser?.username,
         authorUsername: currentUser?.username,
         createdByName: currentUser?.name || reportData.sectorDirector,
-        uploadedBy: currentUser?.name || reportData.sectorDirector || 'م. صلاح العربي',
-        engineer: currentUser?.name || reportData.sectorDirector || 'م. صلاح العربي',
-        notes: `تقرير أعمال الطريق اليومي المعتمد ليوم ${reportData.dayName} ${reportData.reportDate} - عدد البنود: ${reportData.items?.length || 0} بنود منفذة`,
+        uploadedBy: currentUser?.name || reportData.sectorDirector || 'مهندس مشرف (المرحلة الأولى)',
+        engineer: currentUser?.name || reportData.sectorDirector || 'مهندس مشرف (المرحلة الأولى)',
+        notes: `تقرير أعمال الطريق اليومي المعتمد ليوم ${reportData.dayName || ''} ${reportData.reportDate || ''} - عدد البنود: ${reportData.items?.length || 0}`,
         createdAt: reportData.createdAt || new Date().toISOString(),
         updatedAt: new Date().toISOString()
       };
@@ -643,9 +555,7 @@ export const RoadDailyReportForm = ({
         if (delRaw) {
           const dels = JSON.parse(delRaw).filter(d => 
             String(d) !== String(printableObj.id) && 
-            String(d) !== String(printableObj.reportNumber) &&
-            String(d) !== 'road-daily-2026-10-24' &&
-            String(d) !== 'ROAD-REP-24.10.2026'
+            String(d) !== String(printableObj.reportNumber)
           );
           localStorage.setItem('deleted_report_ids', JSON.stringify(dels));
         }
@@ -887,29 +797,6 @@ export const RoadDailyReportForm = ({
                 }}
               >
                 اليوم
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setReportData(prev => ({
-                    ...prev,
-                    reportDate: '2026-10-24',
-                    dayName: 'السبت',
-                    reportTitle: 'تقرير أعمال يوم السبت 24 - 10 - 2026'
-                  }));
-                }}
-                style={{
-                  padding: '0.2rem 0.5rem',
-                  borderRadius: '5px',
-                  background: reportData.reportDate === '2026-10-24' ? '#0284c7' : '#e0f2fe',
-                  border: '1px solid #bae6fd',
-                  fontSize: '0.74rem',
-                  fontWeight: 800,
-                  color: reportData.reportDate === '2026-10-24' ? '#fff' : '#0369a1',
-                  cursor: 'pointer'
-                }}
-              >
-                السبت 24-10 (معتمد) 📌
               </button>
             </div>
           </div>

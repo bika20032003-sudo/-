@@ -34,44 +34,44 @@ export const parseTwoPhaseNumber = (val, defaultVal = 0) => {
   return parseCleanNumber(val, defaultVal);
 };
 
-// Official Certified Items for Phase 1 (Matching Official Document 24/10/2026)
+// Empty template items for Phase 1
 export const initialPhase1ReportItems = [
-  { id: 1, category: 'basic', name: 'طبقة إعادة التدوير (FDR)', previousMeters: '226,083', todayMeters: '0', totalMeters: '226,083', dailyTarget: '800', varianceMeters: '—', notes: 'مكتملة بالكامل بالمرحلة الأولى', color: '#16a34a', shortName: 'إعادة تدوير' },
-  { id: 2, category: 'basic', name: 'رش طبقة التشريب (MCO)', previousMeters: '226,083', todayMeters: '0', totalMeters: '226,083', dailyTarget: '800', varianceMeters: '—', notes: 'مكتملة بالكامل بالمرحلة الأولى', color: '#0284c7', shortName: 'رش تشريب' },
-  { id: 3, category: 'basic', name: 'طبقة الاسفلت المحسن', previousMeters: '226,083', todayMeters: '0', totalMeters: '226,083', dailyTarget: '800', varianceMeters: '—', notes: 'مكتملة بالكامل بالمرحلة الأولى', color: '#0f172a', shortName: 'اسفلت محسن' },
-  { id: 4, category: 'additional', name: 'فرمة اولي بدون اسمنت(FDR)', previousMeters: '226,083', todayMeters: '0', totalMeters: '226,083', dailyTarget: '800', varianceMeters: '—', notes: 'مكتملة بالكامل بالمرحلة الأولى', color: '#22c55e', shortName: 'فرم بدون أسمنت' },
-  { id: 5, category: 'additional', name: 'طبقة أساس حبيبي', previousMeters: '226,083', todayMeters: '0', totalMeters: '226,083', dailyTarget: '800', varianceMeters: '—', notes: 'مكتملة بالكامل بالمرحلة الأولى', color: '#ea580c', shortName: 'أساس حبيبي' },
-  { id: 6, category: 'additional', name: 'الطريق الخدمي', previousMeters: '226,213', todayMeters: '0', totalMeters: '226,213', dailyTarget: '800', varianceMeters: '—', notes: 'مكتملة بالكامل بالمرحلة الأولى', color: '#eab308', shortName: 'طريق خدمي' },
+  { id: 1, category: 'basic', name: 'طبقة إعادة التدوير (FDR)', previousMeters: '', todayMeters: '', totalMeters: '', dailyTarget: '', varianceMeters: '', notes: '', color: '#16a34a', shortName: 'إعادة تدوير' },
+  { id: 2, category: 'basic', name: 'رش طبقة التشريب (MCO)', previousMeters: '', todayMeters: '', totalMeters: '', dailyTarget: '', varianceMeters: '', notes: '', color: '#0284c7', shortName: 'رش تشريب' },
+  { id: 3, category: 'basic', name: 'طبقة الاسفلت المحسن', previousMeters: '', todayMeters: '', totalMeters: '', dailyTarget: '', varianceMeters: '', notes: '', color: '#0f172a', shortName: 'اسفلت محسن' },
+  { id: 4, category: 'additional', name: 'فرمة اولي بدون اسمنت(FDR)', previousMeters: '', todayMeters: '', totalMeters: '', dailyTarget: '', varianceMeters: '', notes: '', color: '#22c55e', shortName: 'فرم بدون أسمنت' },
+  { id: 5, category: 'additional', name: 'طبقة أساس حبيبي', previousMeters: '', todayMeters: '', totalMeters: '', dailyTarget: '', varianceMeters: '', notes: '', color: '#ea580c', shortName: 'أساس حبيبي' },
+  { id: 6, category: 'additional', name: 'الطريق الخدمي', previousMeters: '', todayMeters: '', totalMeters: '', dailyTarget: '', varianceMeters: '', notes: '', color: '#eab308', shortName: 'طريق خدمي' },
 ];
 
-// Official Certified Items for Phase 2 (Matching Official Document 24/10/2026)
+// Empty template items for Phase 2
 export const initialPhase2ReportItems = [
-  { id: 1, category: 'basic', name: 'طبقة إعادة التدوير (FDR)', previousMeters: '19,200', todayMeters: '1,220', totalMeters: '20,420', dailyTarget: '800', varianceMeters: '420.00', notes: 'إجمالي مقطعي فرم FDR بالأسمنت من التقرير اليومي: 1,220 م.ط (340 م + 880 م)', color: '#16a34a', shortName: 'إعادة تدوير' },
-  { id: 2, category: 'basic', name: 'رش طبقة التشريب (MCO)', previousMeters: '11,370', todayMeters: '1,150', totalMeters: '12,520', dailyTarget: '800', varianceMeters: '350.00', notes: 'منجز معتمد بالتقرير اليومي', color: '#0284c7', shortName: 'رش تشريب' },
-  { id: 3, category: 'basic', name: 'طبقة الاسفلت المحسن', previousMeters: '10,290', todayMeters: '0', totalMeters: '10,290', dailyTarget: '800', varianceMeters: '-800.00', notes: 'منجز معتمد بالتقرير اليومي', color: '#0f172a', shortName: 'اسفلت محسن' },
-  { id: 4, category: 'additional', name: 'فرمة اولي بدون اسمنت(FDR)', previousMeters: '19,320', todayMeters: '300', totalMeters: '19,620', dailyTarget: '800', varianceMeters: '-500.00', notes: 'منجز معتمد بالتقرير اليومي', color: '#22c55e', shortName: 'فرم بدون أسمنت' },
-  { id: 5, category: 'additional', name: 'طبقة أساس حبيبي', previousMeters: '12,030', todayMeters: '600', totalMeters: '12,630', dailyTarget: '800', varianceMeters: '-200.00', notes: 'منجز معتمد بالتقرير اليومي', color: '#ea580c', shortName: 'أساس حبيبي' },
-  { id: 6, category: 'additional', name: 'الطريق الخدمي', previousMeters: '19,320', todayMeters: '0', totalMeters: '19,320', dailyTarget: '800', varianceMeters: '-800.00', notes: 'منجز معتمد بالتقرير اليومي', color: '#eab308', shortName: 'طريق خدمي' },
+  { id: 1, category: 'basic', name: 'طبقة إعادة التدوير (FDR)', previousMeters: '', todayMeters: '', totalMeters: '', dailyTarget: '', varianceMeters: '', notes: '', color: '#16a34a', shortName: 'إعادة تدوير' },
+  { id: 2, category: 'basic', name: 'رش طبقة التشريب (MCO)', previousMeters: '', todayMeters: '', totalMeters: '', dailyTarget: '', varianceMeters: '', notes: '', color: '#0284c7', shortName: 'رش تشريب' },
+  { id: 3, category: 'basic', name: 'طبقة الاسفلت المحسن', previousMeters: '', todayMeters: '', totalMeters: '', dailyTarget: '', varianceMeters: '', notes: '', color: '#0f172a', shortName: 'اسفلت محسن' },
+  { id: 4, category: 'additional', name: 'فرمة اولي بدون اسمنت(FDR)', previousMeters: '', todayMeters: '', totalMeters: '', dailyTarget: '', varianceMeters: '', notes: '', color: '#22c55e', shortName: 'فرم بدون أسمنت' },
+  { id: 5, category: 'additional', name: 'طبقة أساس حبيبي', previousMeters: '', todayMeters: '', totalMeters: '', dailyTarget: '', varianceMeters: '', notes: '', color: '#ea580c', shortName: 'أساس حبيبي' },
+  { id: 6, category: 'additional', name: 'الطريق الخدمي', previousMeters: '', todayMeters: '', totalMeters: '', dailyTarget: '', varianceMeters: '', notes: '', color: '#eab308', shortName: 'طريق خدمي' },
 ];
 
-// Official Custom Fields for Combined Table ("الجاهز للعمل في البند" والملاحظات)
+// Empty Custom Fields for Combined Table
 export const initialCombinedCustomFields = [
-  { id: 1, readyToWorkMeters: '20.00', notes: 'الجاهز للعمل بالبند (منفذ فرمة اولي وغير منفذ فرمة تانية)' },
-  { id: 2, readyToWorkMeters: '110.00', notes: 'الجاهز للعمل بالبند (منفذ اساس وغير مرشوش mc)' },
-  { id: 3, readyToWorkMeters: '2,230.00', notes: 'الجاهز للعمل بالبند (مرشوش mc وغير منفذ اسفلت)' },
+  { id: 1, readyToWorkMeters: '', notes: '' },
+  { id: 2, readyToWorkMeters: '', notes: '' },
+  { id: 3, readyToWorkMeters: '', notes: '' },
   { id: 4, readyToWorkMeters: '', notes: '' },
-  { id: 5, readyToWorkMeters: '6,670.00', notes: 'الجاهز للعمل بالبند (منفذ فرمة ثانية وغير منفذ اساس)' },
+  { id: 5, readyToWorkMeters: '', notes: '' },
   { id: 6, readyToWorkMeters: '', notes: '' },
 ];
 
-// Official Certified Remaining Items (Matching Official Document 24/10/2026)
+// Empty template Remaining Items
 export const initialRemainingReportItems = [
-  { id: 1, group: 'A', name: 'المتبقي من الفرمة الأولى', phase1: '130.00', phase2: '114,467.00', total: '114,597.00', notes: 'جزء العبارة المنهارة' },
-  { id: 2, group: 'A', name: 'المتبقي من الفرمة الثانية', phase1: '130.00', phase2: '114,487.00', total: '114,617.00', notes: 'جزء العبارة المنهارة' },
-  { id: 3, group: 'A', name: 'المتبقي من الأساس', phase1: '130.00', phase2: '121,157.00', total: '121,287.00', notes: '' },
-  { id: 4, group: 'B', name: 'المتبقي من طبقة التشريب', phase1: '130.00', phase2: '121,267.00', total: '121,397.00', notes: '' },
-  { id: 5, group: 'B', name: 'المتبقي من الاسفلت', phase1: '130.00', phase2: '123,497.00', total: '123,627.00', notes: '' },
-  { id: 6, group: 'B', name: 'طول الطريق الخدمي العامل', phase1: '', phase2: '', total: '9,030.00', notes: 'كيلومتر' },
+  { id: 1, group: 'A', name: 'المتبقي من الفرمة الأولى', phase1: '', phase2: '', total: '', notes: '' },
+  { id: 2, group: 'A', name: 'المتبقي من الفرمة الثانية', phase1: '', phase2: '', total: '', notes: '' },
+  { id: 3, group: 'A', name: 'المتبقي من الأساس', phase1: '', phase2: '', total: '', notes: '' },
+  { id: 4, group: 'B', name: 'المتبقي من طبقة التشريب', phase1: '', phase2: '', total: '', notes: '' },
+  { id: 5, group: 'B', name: 'المتبقي من الاسفلت', phase1: '', phase2: '', total: '', notes: '' },
+  { id: 6, group: 'B', name: 'طول الطريق الخدمي العامل', phase1: '', phase2: '', total: '', notes: '' },
 ];
 
 export const createDefaultPhaseItems = () => initialPhase1ReportItems.map(item => ({ ...item }));
@@ -90,19 +90,19 @@ export const TwoPhaseDailyReportForm = ({
     return days[date.getDay()] || 'السبت';
   };
 
-  // Basic Header Info - Defaulting to Official Certified Document (Saturday 24/10/2026)
-  const [reportDate, setReportDate] = useState('2026-10-29');
-  const [dayName, setDayName] = useState('الخميس');
-  const [reportNumber, setReportNumber] = useState('082024_29.10.2026');
+  // Basic Header Info - Starts Empty
+  const [reportDate, setReportDate] = useState('');
+  const [dayName, setDayName] = useState('');
+  const [reportNumber, setReportNumber] = useState('');
   const [projectName, setProjectName] = useState('إدارة أعمال الطريق');
   const [reportTitle, setReportTitle] = useState('الأعمال المنجزة للمرحلتين');
 
   // Signatures
   const [sectorDirector, setSectorDirector] = useState(
-    (typeof window !== 'undefined' && localStorage.getItem('system_default_sector_director')) || 'م. صلاح العربي'
+    (typeof window !== 'undefined' && localStorage.getItem('system_default_sector_director')) || 'مهندس مشرف (المرحلة الأولى)'
   );
   const [ownerRepresentative, setOwnerRepresentative] = useState(
-    (typeof window !== 'undefined' && localStorage.getItem('system_default_owner_representative')) || 'م. عبدالرحمن الأنصاري'
+    (typeof window !== 'undefined' && localStorage.getItem('system_default_owner_representative')) || 'مدير المشروع'
   );
 
   const handleUpdateSectorDirector = (val) => {
@@ -153,7 +153,7 @@ export const TwoPhaseDailyReportForm = ({
         previousMeters: formatTwoPhaseNumber(it.previousMeters),
         todayMeters: it.todayMeters !== undefined && it.todayMeters !== null && it.todayMeters !== '' ? (it.todayMeters === '0' || it.todayMeters === 0 ? '0' : formatTwoPhaseNumber(it.todayMeters)) : '',
         totalMeters: formatTwoPhaseNumber(it.totalMeters),
-        dailyTarget: formatTwoPhaseNumber(it.dailyTarget || 800),
+        dailyTarget: it.dailyTarget ? formatTwoPhaseNumber(it.dailyTarget) : '',
         varianceMeters: formatTwoPhaseNumber(it.varianceMeters)
       })));
       if (Array.isArray(rep.phase2Items)) {
@@ -162,7 +162,7 @@ export const TwoPhaseDailyReportForm = ({
           previousMeters: formatTwoPhaseNumber(it.previousMeters),
           todayMeters: it.todayMeters !== undefined && it.todayMeters !== null && it.todayMeters !== '' ? (it.todayMeters === '0' || it.todayMeters === 0 ? '0' : formatTwoPhaseNumber(it.todayMeters)) : '',
           totalMeters: formatTwoPhaseNumber(it.totalMeters),
-          dailyTarget: formatTwoPhaseNumber(it.dailyTarget || 800),
+          dailyTarget: it.dailyTarget ? formatTwoPhaseNumber(it.dailyTarget) : '',
           varianceMeters: formatTwoPhaseNumber(it.varianceMeters)
         })));
       }
@@ -444,18 +444,18 @@ export const TwoPhaseDailyReportForm = ({
   };
 
   const handleRestoreCertifiedData = () => {
-    setReportDate('2026-10-24');
-    setDayName('السبت');
-    setReportNumber('082024_24.10.2026');
-    setSectorDirector('م. صلاح العربي');
-    setOwnerRepresentative('م. عبدالرحمن الأنصاري');
+    setReportDate('');
+    setDayName('');
+    setReportNumber('');
+    setSectorDirector('مهندس مشرف (المرحلة الأولى)');
+    setOwnerRepresentative('مدير المشروع');
     setPhase1Items(initialPhase1ReportItems.map(i => ({ ...i })));
     setPhase2Items(initialPhase2ReportItems.map(i => ({ ...i })));
     setCombinedCustom(initialCombinedCustomFields.map(i => ({ ...i })));
     setRemainingItems(initialRemainingReportItems.map(i => ({ ...i })));
     setStatusMessage({
       type: 'success',
-      text: 'تمت استعادة كافة البيانات المعتمدة لتقرير المرحلتين (يوم السبت 24/10/2026) بنجاح!'
+      text: 'تم تفريغ وتجهيز نموذج تقرير المرحلتين لإدخال بيانات جديدة.'
     });
   };
 
@@ -495,7 +495,7 @@ export const TwoPhaseDailyReportForm = ({
             previousMeters: formatTwoPhaseNumber(it.previousMeters),
             todayMeters: it.todayMeters !== undefined && it.todayMeters !== null && it.todayMeters !== '' ? (it.todayMeters === '0' || it.todayMeters === 0 ? '0' : formatTwoPhaseNumber(it.todayMeters)) : '',
             totalMeters: formatTwoPhaseNumber(it.totalMeters),
-            dailyTarget: formatTwoPhaseNumber(it.dailyTarget || 800),
+            dailyTarget: it.dailyTarget ? formatTwoPhaseNumber(it.dailyTarget) : '',
             varianceMeters: formatTwoPhaseNumber(it.varianceMeters)
           })));
         }
@@ -785,7 +785,7 @@ export const TwoPhaseDailyReportForm = ({
 
       setShowForwardModal(false);
       const recipientText = forwardRecipient === 'all' 
-        ? 'كافة أعضاء جهاز الإشراف (م. عبدالرحمن الأنصاري، م. عبدالسلام ابريكاو، م. صالح حماد، م. صلاح العربي، م. عيسى الطاهر)' 
+        ? 'كافة أعضاء جهاز الإشراف (مدير المشروع، رئيس جهاز الإشراف، مسؤول الجودة، مهندسو المرحلتين)' 
         : targets[0].name;
 
       setStatusMessage({ 
@@ -1739,29 +1739,6 @@ export const TwoPhaseDailyReportForm = ({
 
           <button
             type="button"
-            onClick={handleRestoreCertifiedData}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.45rem',
-              padding: '0.55rem 0.95rem',
-              borderRadius: '8px',
-              border: '1.5px solid #16a34a',
-              background: '#f0fdf4',
-              color: '#15803d',
-              fontSize: '0.82rem',
-              fontWeight: 800,
-              cursor: 'pointer',
-              boxShadow: '0 2px 6px rgba(22, 163, 74, 0.15)'
-            }}
-            title="استعادة كافة الأرقام الرسمية المعتمدة ليوم السبت 24/10/2026"
-          >
-            <CheckCircle2 size={16} color="#16a34a" />
-            <span>استعادة البيانات المعتمدة (24/10/2026)</span>
-          </button>
-
-          <button
-            type="button"
             onClick={handleResetForm}
             style={{
               display: 'flex',
@@ -2119,15 +2096,15 @@ export const TwoPhaseDailyReportForm = ({
             <div style={{ display: 'flex', gap: '3px' }}>
               <button 
                 type="button" 
-                onClick={() => handleUpdateSectorDirector('م. صلاح العربي')}
-                style={{ fontSize: '0.68rem', padding: '1px 5px', borderRadius: '4px', border: '1px solid #cbd5e1', background: sectorDirector === 'م. صلاح العربي' ? '#dbeafe' : '#fff', color: '#1e40af', cursor: 'pointer', fontWeight: 700 }}
+                onClick={() => handleUpdateSectorDirector('مهندس مشرف (المرحلة الأولى)')}
+                style={{ fontSize: '0.68rem', padding: '1px 5px', borderRadius: '4px', border: '1px solid #cbd5e1', background: sectorDirector === 'مهندس مشرف (المرحلة الأولى)' ? '#dbeafe' : '#fff', color: '#1e40af', cursor: 'pointer', fontWeight: 700 }}
               >
                 المرحلة 1
               </button>
               <button 
                 type="button" 
-                onClick={() => handleUpdateSectorDirector('م. عيسى الطاهر')}
-                style={{ fontSize: '0.68rem', padding: '1px 5px', borderRadius: '4px', border: '1px solid #cbd5e1', background: sectorDirector === 'م. عيسى الطاهر' ? '#dbeafe' : '#fff', color: '#0e7490', cursor: 'pointer', fontWeight: 700 }}
+                onClick={() => handleUpdateSectorDirector('مهندس مشرف (المرحلة الثانية)')}
+                style={{ fontSize: '0.68rem', padding: '1px 5px', borderRadius: '4px', border: '1px solid #cbd5e1', background: sectorDirector === 'مهندس مشرف (المرحلة الثانية)' ? '#dbeafe' : '#fff', color: '#0e7490', cursor: 'pointer', fontWeight: 700 }}
               >
                 المرحلة 2
               </button>
@@ -2156,17 +2133,17 @@ export const TwoPhaseDailyReportForm = ({
             <div style={{ display: 'flex', gap: '3px' }}>
               <button 
                 type="button" 
-                onClick={() => handleUpdateOwnerRepresentative('م. عبدالرحمن الأنصاري')}
-                style={{ fontSize: '0.68rem', padding: '1px 5px', borderRadius: '4px', border: '1px solid #cbd5e1', background: ownerRepresentative === 'م. عبدالرحمن الأنصاري' ? '#dcfce7' : '#fff', color: '#166534', cursor: 'pointer', fontWeight: 700 }}
+                onClick={() => handleUpdateOwnerRepresentative('مدير المشروع')}
+                style={{ fontSize: '0.68rem', padding: '1px 5px', borderRadius: '4px', border: '1px solid #cbd5e1', background: ownerRepresentative === 'مدير المشروع' ? '#dcfce7' : '#fff', color: '#166534', cursor: 'pointer', fontWeight: 700 }}
               >
-                الأنصاري
+                مدير المشروع
               </button>
               <button 
                 type="button" 
-                onClick={() => handleUpdateOwnerRepresentative('م. عبدالسلام ابريكاو')}
-                style={{ fontSize: '0.68rem', padding: '1px 5px', borderRadius: '4px', border: '1px solid #cbd5e1', background: ownerRepresentative === 'م. عبدالسلام ابريكاو' ? '#ede9fe' : '#fff', color: '#5b21b6', cursor: 'pointer', fontWeight: 700 }}
+                onClick={() => handleUpdateOwnerRepresentative('رئيس جهاز الإشراف')}
+                style={{ fontSize: '0.68rem', padding: '1px 5px', borderRadius: '4px', border: '1px solid #cbd5e1', background: ownerRepresentative === 'رئيس جهاز الإشراف' ? '#ede9fe' : '#fff', color: '#5b21b6', cursor: 'pointer', fontWeight: 700 }}
               >
-                ابريكاو
+                رئيس الجهاز
               </button>
             </div>
           </div>
@@ -2505,12 +2482,12 @@ export const TwoPhaseDailyReportForm = ({
                   fontSize: '0.88rem'
                 }}
               >
-                <option value="all">📢 إرسال لكافة أعضاء جهاز الإشراف (الكل - 5 مهندسين)</option>
-                <option value="project_manager">م. عبدالرحمن الأنصاري (مدير المشروع)</option>
-                <option value="abrikaw">م. عبدالسلام ابريكاو (رئيس جهاز الإشراف)</option>
-                <option value="saleh_quality">م. صالح حماد (مسؤول الجودة)</option>
-                <option value="salah_alarabi">م. صلاح العربي (مهندس مشرف - المرحلة الأولى)</option>
-                <option value="issa_altahir">م. عيسى الطاهر (مهندس مشرف - المرحلة الثانية)</option>
+                <option value="all">📢 إرسال لكافة أعضاء جهاز الإشراف (الكل)</option>
+                <option value="project_manager">مدير المشروع</option>
+                <option value="abrikaw">رئيس جهاز الإشراف</option>
+                <option value="saleh_quality">مسؤول الجودة</option>
+                <option value="salah_alarabi">مهندس مشرف (المرحلة الأولى)</option>
+                <option value="issa_altahir">مهندس مشرف (المرحلة الثانية)</option>
               </select>
             </div>
 

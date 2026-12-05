@@ -1,85 +1,17 @@
 /**
  * سجل المهام الإشرافية والتكليفات الميدانية لمدير المشروع
- * إدارة أعمال الطريق (360 كم)
+ * إدارة أعمال الطريق
  */
 
-export const DEFAULT_SUPERVISORY_TASKS = [
-  {
-    id: 'task-1',
-    title: 'استلام طبقة الأساس الحبيبي بالمحطة 236+400 إلى 236+700',
-    assignedToUsername: 'abrikaw',
-    assignedToName: 'م. الصالحين بريكاو',
-    assignedToRole: 'مشرف قطاع أ (المرحلة الأولى)',
-    sector: 'المرحلة الأولى (المحطة 236)',
-    priority: 'urgent',
-    priorityLabel: 'عاجل وفوري',
-    status: 'pending',
-    statusLabel: 'قيد المتابعة',
-    dueDate: '2026-11-08',
-    details: 'إجراء اختبارات الكثافة الميدانية والمعملية وسماكة الطبقة واعتماد المحضر الميداني قبل السماح ببدء رش مادة MC0.',
-    createdAt: '2026-11-06T10:00:00.000Z',
-    createdBy: 'م. عبدالرحمن الأنصاري (مدير المشروع)'
-  },
-  {
-    id: 'task-2',
-    title: 'تأمين وصول شحنة وقود إلى خزان الموقع 107 وخزان 240 لتغذية معدات المرحلة الثانية',
-    assignedToUsername: 'salah_alarabi',
-    assignedToName: 'م. صلاح العربي',
-    assignedToRole: 'مشرف المرحلة الأولى',
-    sector: 'نقطة 107 ونقطة 240',
-    priority: 'urgent',
-    priorityLabel: 'عاجل جداً',
-    status: 'pending',
-    statusLabel: 'قيد المتابعة',
-    dueDate: '2026-11-07',
-    details: 'متابعة تفريغ شحنة الديزل في الصهاريج الميدانية لتأمين استمرار تشغيل ماكينات FDR وآليات الرصف.',
-    createdAt: '2026-11-06T11:30:00.000Z',
-    createdBy: 'م. عبدالرحمن الأنصاري (مدير المشروع)'
-  },
-  {
-    id: 'task-3',
-    title: 'معاينة الوادي وإعداد المذكرة الفنية للعبارة المنهارة (المحطة 165+000)',
-    assignedToUsername: 'saleh_quality',
-    assignedToName: 'م. صالح بن يحي',
-    assignedToRole: 'مهندس ضبط الجودة والمختبر',
-    sector: 'المرحلة الأولى (المحطة 165)',
-    priority: 'high',
-    priorityLabel: 'أولوية عالية',
-    status: 'pending',
-    statusLabel: 'قيد المتابعة',
-    dueDate: '2026-11-09',
-    details: 'فحص التربة والأعمال الخرسانية وتحديد الأبعاد الهيدروليكية للعبارة الصندوقية لإنهاء قطاع الـ 130 م.ط واستكمال نسبة إنجاز المرحلة 100%.',
-    createdAt: '2026-11-05T14:00:00.000Z',
-    createdBy: 'م. عبدالرحمن الأنصاري (مدير المشروع)'
-  },
-  {
-    id: 'task-4',
-    title: 'تجهيز فرقة الرصف لطرح طبقة الأسفلت 6 سم بالقطاع الجاهز (2,230 م.ط)',
-    assignedToUsername: 'issa_altahir',
-    assignedToName: 'م. عيسى الطاهر',
-    assignedToRole: 'مشرف محطة الخلط والموقع',
-    sector: 'المرحلة الثانية',
-    priority: 'high',
-    priorityLabel: 'أولوية عالية',
-    status: 'pending',
-    statusLabel: 'قيد المتابعة',
-    dueDate: '2026-11-10',
-    details: 'القطاع مرشوش بطبقة MC0 ومكتمل النظافة. يرجى معاينة جاهزية الخلاطة المركزية والفرادات والمداحل لبدء الطرح وضبط درجات الحرارة.',
-    createdAt: '2026-11-05T09:15:00.000Z',
-    createdBy: 'م. عبدالرحمن الأنصاري (مدير المشروع)'
-  }
-];
+export const DEFAULT_SUPERVISORY_TASKS = [];
 
 export function getSupervisoryTasks() {
   if (typeof window === 'undefined') return DEFAULT_SUPERVISORY_TASKS;
   try {
     const raw = localStorage.getItem('system_supervisory_tasks');
-    if (!raw) {
-      localStorage.setItem('system_supervisory_tasks', JSON.stringify(DEFAULT_SUPERVISORY_TASKS));
-      return DEFAULT_SUPERVISORY_TASKS;
-    }
+    if (!raw) return DEFAULT_SUPERVISORY_TASKS;
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) && parsed.length > 0 ? parsed : DEFAULT_SUPERVISORY_TASKS;
+    return Array.isArray(parsed) ? parsed : DEFAULT_SUPERVISORY_TASKS;
   } catch (_) {
     return DEFAULT_SUPERVISORY_TASKS;
   }
@@ -93,9 +25,9 @@ export function saveSupervisoryTask(taskData, currentUser) {
       id: 'task-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
       title: (taskData.title || '').trim(),
       assignedToUsername: taskData.assignedToUsername || 'abrikaw',
-      assignedToName: taskData.assignedToName || 'م. الصالحين بريكاو',
-      assignedToRole: taskData.assignedToRole || 'مشرف قطاع أ',
-      sector: taskData.sector || 'المسار العام للطريق (360 كم)',
+      assignedToName: taskData.assignedToName || 'رئيس جهاز الإشراف',
+      assignedToRole: taskData.assignedToRole || 'عضو جهاز الإشراف',
+      sector: taskData.sector || 'المسار العام للطريق',
       priority: taskData.priority || 'high',
       priorityLabel: taskData.priority === 'urgent' ? 'عاجل وفوري' : (taskData.priority === 'normal' ? 'متابعة دورية' : 'أولوية عالية'),
       status: 'pending',
@@ -103,7 +35,7 @@ export function saveSupervisoryTask(taskData, currentUser) {
       dueDate: taskData.dueDate || new Date(Date.now() + 86400000 * 2).toISOString().split('T')[0],
       details: taskData.details ? taskData.details.trim() : '',
       createdAt: new Date().toISOString(),
-      createdBy: currentUser?.name ? `${currentUser.name} (${currentUser.title || 'مدير المشروع'})` : 'م. عبدالرحمن الأنصاري (مدير المشروع)'
+      createdBy: currentUser?.name ? `${currentUser.name} (${currentUser.title || 'مدير المشروع'})` : 'مدير المشروع'
     };
 
     const updated = [newTask, ...currentTasks];
@@ -115,14 +47,14 @@ export function saveSupervisoryTask(taskData, currentUser) {
       const officialDispatchMsg = {
         id: 'msg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
         fromUsername: currentUser?.username || 'project_manager',
-        fromName: currentUser?.name || 'م. عبدالرحمن الأنصاري (مدير المشروع)',
+        fromName: currentUser?.name || 'مدير المشروع',
         fromRole: 'مدير المشروع - جهاز الإشراف والمتابعة',
         toUsername: newTask.assignedToUsername,
         toName: newTask.assignedToName,
         toRole: newTask.assignedToRole,
         type: 'توجيه فني وملاحظات ميدانية',
         subject: `تكليف بمهمة إشرافية: ${newTask.title}`,
-        content: `سعادة المهندس / ${newTask.assignedToName} المحترم،\n\nنود إحاطتكم بتكليفكم رسمياً بالمهمة الإشرافية الميدانية التالية:\n\n• عنوان المهمة: ${newTask.title}\n• الموقع / المحطة: ${newTask.sector}\n• مستوى الأولوية: ${newTask.priorityLabel}\n• تاريخ الإنجاز المستهدف: ${newTask.dueDate}\n\nنص التوجيهات والتفاصيل الفنية:\n${newTask.details || 'يرجى المتابعة الميدانية الدقيقة وموافاتنا بتقرير الإنجاز.'}\n\nمع فائق الاحترام والتقدير،\nمدير المشروع ومساعد مدير المشروع.`,
+        content: `المهندس / ${newTask.assignedToName} المحترم،\n\nنود إحاطتكم بتكليفكم رسمياً بالمهمة الإشرافية الميدانية التالية:\n\n• عنوان المهمة: ${newTask.title}\n• الموقع / المحطة: ${newTask.sector}\n• مستوى الأولوية: ${newTask.priorityLabel}\n• تاريخ الإنجاز المستهدف: ${newTask.dueDate}\n\nنص التوجيهات والتفاصيل الفنية:\n${newTask.details || 'يرجى المتابعة الميدانية الدقيقة وموافاتنا بتقرير الإنجاز.'}\n\nمع فائق الاحترام والتقدير،\nمدير المشروع ومساعد مدير المشروع.`,
         createdAt: new Date().toISOString(),
         isRead: false,
         readBy: [],

@@ -14,11 +14,11 @@ import { getAllSupervisors, canonicalizeUsername, getSupervisorInfo } from '../u
 
 export const OFFICIAL_ENGINEERS_FILTER_LIST = [
   { id: 'all', name: 'كافة مهندسي المشروع (تقرير عام شامل)' },
-  { id: 'salah_alarabi', name: 'م. صلاح العربي (المرحلة الأولى)' },
-  { id: 'issa_altahir', name: 'م. عيسى الطاهر (المرحلة الثانية)' },
-  { id: 'abrikaw', name: 'م. عبدالسلام ابريكاو (رئيس جهاز الإشراف)' },
-  { id: 'saleh_quality', name: 'م. صالح حماد (مسؤول الجودة)' },
-  { id: 'project_manager', name: 'م. عبدالرحمن الأنصاري (مدير المشروع)' }
+  { id: 'salah_alarabi', name: 'مهندس مشرف (المرحلة الأولى)' },
+  { id: 'issa_altahir', name: 'مهندس مشرف (المرحلة الثانية)' },
+  { id: 'abrikaw', name: 'رئيس جهاز الإشراف' },
+  { id: 'saleh_quality', name: 'مسؤول الجودة' },
+  { id: 'project_manager', name: 'مدير المشروع' }
 ];
 
 // Clean text and force standard Latin digits (0-9)
@@ -277,7 +277,7 @@ export const PeriodicReportsView = ({ currentUser, onNavigateTab, onPrintReport 
             sector: 'المرحلة الأولى والثانية',
             description: 'أعمال رصف وتأهيل طبقات مسار الطريق',
             meters: dayMeters,
-            supervisor: rep.approvedBy || rep.sectorDirector || 'م. صلاح العربي / م. عيسى الطاهر',
+            supervisor: rep.approvedBy || rep.sectorDirector || 'مهندس مشرف (المرحلة الأولى / الثانية)',
             rawReport: rep
           });
         }
@@ -477,7 +477,7 @@ export const PeriodicReportsView = ({ currentUser, onNavigateTab, onPrintReport 
         dateFormatted: endDate,
         startDate,
         endDate,
-        sector: sectorFilter === 'all' ? 'كافة المسار (360 كم)' : sectorFilter === 'phase1' ? 'المرحلة الأولى' : 'المرحلة الثانية',
+        sector: sectorFilter === 'all' ? 'كافة المسار' : sectorFilter === 'phase1' ? 'المرحلة الأولى' : 'المرحلة الثانية',
         totalMeters: aggregatedReport.totalPeriodMeters,
         totalArea: aggregatedReport.totalPeriodArea,
         totalVolume: aggregatedReport.totalPeriodVolume,
@@ -491,8 +491,8 @@ export const PeriodicReportsView = ({ currentUser, onNavigateTab, onPrintReport 
         createdByName: currentUser?.name || 'مهندس جهاز الإشراف',
         engineer: currentUser?.name || 'مهندس جهاز الإشراف',
         uploadedBy: currentUser?.name || 'مهندس جهاز الإشراف',
-        approvedBy: 'م. عبدالرحمن الأنصاري (مدير المشروع)',
-        headOfSupervision: 'م. عبدالسلام ابريكاو (رئيس جهاز الإشراف)',
+        approvedBy: 'مدير المشروع',
+        headOfSupervision: 'رئيس جهاز الإشراف',
         createdAt: new Date().toISOString()
       };
 
@@ -529,7 +529,7 @@ export const PeriodicReportsView = ({ currentUser, onNavigateTab, onPrintReport 
       // Sheet 1: الملخص التنفيذي
       const summaryData = [
         ['إدارة أعمال الطريق - مكتب الإشراف والمتابعة'],
-        ['مشروع صيانة وتطوير الطريق بطول 360 كم'],
+        ['تقرير دوري لأعمال الطريق'],
         [aggregatedReport.title],
         [`كود التقرير: ${aggregatedReport.reportCode}`, `الفترة: من ${startDate} إلى ${endDate}`],
         [],
@@ -538,8 +538,8 @@ export const PeriodicReportsView = ({ currentUser, onNavigateTab, onPrintReport 
         ['القيمة المالية التقديرية المنفذة', aggregatedReport.totalFinancialValue, 'دينار ليبي (د.ل)', 'وفق الفئات التعاقدية الرسمية'],
         ['عدد أيام العمل الفعلية بالفترة', aggregatedReport.daysWorked, 'يوم عمل', 'الأيام المسجل بها تقارير'],
         ['متوسط الإنجاز اليومي', aggregatedReport.avgDailyMeters, 'م.ط / يوم', 'معدل تقدم الأعمال اليومية'],
-        ['إنجاز المرحلة الأولى (226 كم)', aggregatedReport.phase1PeriodMeters, 'م.ط', 'مكتملة 100%'],
-        ['إنجاز المرحلة الثانية (134 كم)', aggregatedReport.phase2PeriodMeters, 'م.ط', 'أعمال جارية']
+        ['إنجاز المرحلة الأولى', aggregatedReport.phase1PeriodMeters, 'م.ط', 'حسب التقارير المسجلة'],
+        ['إنجاز المرحلة الثانية', aggregatedReport.phase2PeriodMeters, 'م.ط', 'حسب التقارير المسجلة']
       ];
       const wsSummary = XLSX.utils.aoa_to_sheet(summaryData);
       XLSX.utils.book_append_sheet(wb, wsSummary, 'الملخص التنفيذي');
@@ -606,7 +606,7 @@ export const PeriodicReportsView = ({ currentUser, onNavigateTab, onPrintReport 
       dateFormatted: endDate,
       startDate,
       endDate,
-      sector: sectorFilter === 'all' ? 'كافة المسار (360 كم)' : sectorFilter === 'phase1' ? 'المرحلة الأولى' : 'المرحلة الثانية',
+      sector: sectorFilter === 'all' ? 'كافة المسار' : sectorFilter === 'phase1' ? 'المرحلة الأولى' : 'المرحلة الثانية',
       totalMeters: aggregatedReport.totalPeriodMeters,
       totalArea: aggregatedReport.totalPeriodArea,
       totalVolume: aggregatedReport.totalPeriodVolume,
@@ -616,9 +616,9 @@ export const PeriodicReportsView = ({ currentUser, onNavigateTab, onPrintReport 
       layers: aggregatedReport.layers,
       dailyBreakdown: aggregatedReport.dailyBreakdown,
       uploadedBy: currentUser?.name || 'مهندس جهاز الإشراف',
-      approvedBy: 'م. عبدالرحمن الأنصاري (مدير المشروع)',
-      headOfSupervision: 'م. عبدالسلام ابريكاو (رئيس جهاز الإشراف)',
-      sectorDirector: 'م. صلاح العربي / م. عيسى الطاهر'
+      approvedBy: 'مدير المشروع',
+      headOfSupervision: 'رئيس جهاز الإشراف',
+      sectorDirector: 'مهندس مشرف (المرحلة الأولى / الثانية)'
     };
     onPrintReport(printPayload);
   };
@@ -808,7 +808,7 @@ export const PeriodicReportsView = ({ currentUser, onNavigateTab, onPrintReport 
             <p style={{ margin: 0, fontSize: '0.86rem', color: '#cbd5e1' }}>
               {filterEngineer !== 'all' 
                 ? `تجميع دوري مخصص لتقارير المهندس: (${OFFICIAL_ENGINEERS_FILTER_LIST.find(e => e.id === filterEngineer)?.name || ''})` 
-                : 'تجميع آلي فوري لبيانات تقارير أعمال الطريق اليومية المنفذة بمسار الـ 360 كم واحتساب الأطوال والمساحات والموقف المالي'
+                : 'تجميع آلي فوري لبيانات تقارير أعمال الطريق اليومية المنفذة واحتساب الأطوال والمساحات والموقف المالي'
               }
             </p>
           </div>
@@ -1056,9 +1056,9 @@ export const PeriodicReportsView = ({ currentUser, onNavigateTab, onPrintReport 
                   fontWeight: 700
                 }}
               >
-                <option value="all">كافة المسار والمرحلتين (360 كم)</option>
-                <option value="phase1">المرحلة الأولى (226.08 كم)</option>
-                <option value="phase2">المرحلة الثانية (133.92 كم)</option>
+                <option value="all">كافة المسار والمرحلتين</option>
+                <option value="phase1">المرحلة الأولى</option>
+                <option value="phase2">المرحلة الثانية</option>
               </select>
             </div>
 

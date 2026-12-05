@@ -12,83 +12,12 @@ import { calculateStationLength } from '../utils/engineeringFormulas.js';
 import { persistReportUniversal } from '../utils/reportPersistence.js';
 import { getAllSupervisors, canonicalizeUsername, getSupervisorInfo } from '../utils/supervisionTeam.js';
 
-// Approved Targeted Works Data from official document (Sunday 25/10/2026)
-export const initialTargetedWorksSections = [
-  {
-    id: 'fdr',
-    title: 'أعمال تشغيل FDR',
-    startTimeNote: 'بدء أعمال الفرم الساعه 05:00 صباحاً',
-    workItems: [
-      { id: 1, item: 'أعمال فرم بدون أسمنت', stationFrom: '242+500', stationTo: '243+500', length: '1000.00', notes: '—' },
-      { id: 2, item: 'أعمال فرم بالأسمنت', stationFrom: '242+500', stationTo: '243+000', length: '500.00', notes: '—' }
-    ],
-    equipmentTitle: 'المعدات والإعداد المطلوبه لفرم FDR',
-    equipmentItems: [
-      { id: 1, name: 'ماكينه FDR', count: '3', notes: '—' },
-      { id: 2, name: 'جريدار', count: '2', notes: '—' },
-      { id: 3, name: 'هراس حافر غنم', count: '3', notes: '—' },
-      { id: 4, name: 'هراس تربه', count: '3', notes: '—' },
-      { id: 5, name: 'تانك مياه', count: '7', notes: 'معالجه + فرم بدون اسمنت + فرم بالاسمنت' },
-      { id: 6, name: 'لودر', count: '1', notes: '—' },
-      { id: 7, name: 'قلابات', count: '1', notes: '—' },
-      { id: 8, name: 'مانيتو', count: '1', notes: 'معالجه' },
-      { id: 9, name: 'جرار زراعي', count: '1', notes: '—' },
-      { id: 10, name: 'عدد 2 طاقم مساحة', count: '6', notes: '—' },
-      { id: 11, name: 'طاقم عمال للتفتيح والتشوين', count: '23', notes: '—' }
-    ]
-  },
-  {
-    id: 'base_course',
-    title: 'أعمال طبقة الأساس',
-    startTimeNote: 'بدء أعمال طبقة الأساس الساعه 06:00 صباحاً',
-    workItems: [
-      { id: 1, item: 'تسليم طبقة الأساس', stationFrom: '236+700', stationTo: '237+500', length: '800.00', notes: '—' },
-      { id: 2, item: 'تشغيل طبقة الأساس', stationFrom: '237+500', stationTo: '237+900', length: '400.00', notes: '—' },
-      { id: 3, item: 'أعمال رش بـ MCO على الأساس', stationFrom: '236+700', stationTo: '237+500', length: '800.00', notes: '—' },
-      { id: 4, item: 'أعمال الطريق الخدمي', stationFrom: '231+350', stationTo: '250+000', length: '18650.00', notes: '—' }
-    ],
-    equipmentTitle: 'المعدات والإعداد المطلوبه لطبقة الأساس والطريق الخدمي',
-    equipmentItems: [
-      { id: 1, name: 'جريدار', count: '5', notes: '—' },
-      { id: 2, name: 'هراس تربه', count: '6', notes: 'عدد 2 هراس ورديه ليل' },
-      { id: 3, name: 'تانك مياه', count: '6', notes: 'طريق الخدمه + مشون السن كم 224/ كم 228' },
-      { id: 4, name: 'لودر', count: '2', notes: 'عدد 1 لودر يعمل 24 ساعه' },
-      { id: 5, name: 'قلابات', count: '4', notes: '—' },
-      { id: 6, name: 'عدد 5 طاقم مساحة', count: '10', notes: '—' },
-      { id: 7, name: 'مانيتو', count: '1', notes: '—' }
-    ]
-  },
-  {
-    id: 'asphalt',
-    title: 'أعمال طبقة الاسفلت 6 سم محسن',
-    startTimeNote: 'بدء عمل خلاطة الاسفلت الساعه 06:00 صباحاً',
-    workItems: [
-      { id: 1, item: 'طبقة الاسفلت المحسن 6 سم', stationFrom: '234+420', stationTo: '235+520', length: '1100.00', notes: '—' }
-    ],
-    equipmentTitle: 'المعدات والإعداد المطلوبه لإسفلت',
-    equipmentItems: [
-      { id: 1, name: 'خلاط اسفلت', count: '1', notes: '—' },
-      { id: 2, name: 'فنشر اسفلت', count: '2', notes: '—' },
-      { id: 3, name: 'رولة اسفلت حديد', count: '2', notes: '—' },
-      { id: 4, name: 'رولة اسفلت كاوتش', count: '2', notes: '—' },
-      { id: 5, name: 'رولة اسفلت صغيرة', count: '1', notes: '—' },
-      { id: 6, name: 'بوب كات', count: '1', notes: '—' },
-      { id: 7, name: 'تانك مياه', count: '1', notes: '—' },
-      { id: 8, name: 'كمبروسر', count: '1', notes: '—' },
-      { id: 9, name: 'لودر', count: '1', notes: '—' },
-      { id: 10, name: 'شاحنات', count: '11', notes: '—' },
-      { id: 11, name: 'مهندس تنفيذ', count: '1', notes: '—' },
-      { id: 12, name: 'مشرف تنفيذ', count: '2', notes: '—' },
-      { id: 13, name: 'طاقم عمال كراك وشواك', count: '10', notes: '—' }
-    ]
-  }
-];
-
+// Empty initial sections for Targeted Works (starts completely empty)
 export const emptyTargetedWorksSections = [
   {
     id: 'fdr',
     title: 'أعمال تشغيل FDR',
-    startTimeNote: 'بدء أعمال الفرم الساعه 05:00 صباحاً',
+    startTimeNote: 'بدء أعمال الفرم',
     workItems: [{ id: 1, item: '', stationFrom: '', stationTo: '', length: '', notes: '' }],
     equipmentTitle: 'المعدات والإعداد المطلوبه لفرم FDR',
     equipmentItems: [{ id: 1, name: '', count: '', notes: '' }]
@@ -96,7 +25,7 @@ export const emptyTargetedWorksSections = [
   {
     id: 'base_course',
     title: 'أعمال طبقة الأساس',
-    startTimeNote: 'بدء أعمال طبقة الأساس الساعه 06:00 صباحاً',
+    startTimeNote: 'بدء أعمال طبقة الأساس',
     workItems: [{ id: 1, item: '', stationFrom: '', stationTo: '', length: '', notes: '' }],
     equipmentTitle: 'المعدات والإعداد المطلوبه لطبقة الأساس والطريق الخدمي',
     equipmentItems: [{ id: 1, name: '', count: '', notes: '' }]
@@ -104,34 +33,20 @@ export const emptyTargetedWorksSections = [
   {
     id: 'asphalt',
     title: 'أعمال طبقة الاسفلت 6 سم محسن',
-    startTimeNote: 'بدء عمل خلاطة الاسفلت الساعه 06:00 صباحاً',
+    startTimeNote: 'بدء عمل خلاطة الاسفلت',
     workItems: [{ id: 1, item: '', stationFrom: '', stationTo: '', length: '', notes: '' }],
     equipmentTitle: 'المعدات والإعداد المطلوبه لإسفلت',
     equipmentItems: [{ id: 1, name: '', count: '', notes: '' }]
   }
 ];
 
-export const defaultApprovedTargetedWorksReport = {
-  id: 'target-rep-25-10-2026',
-  reportNumber: 'TARGET-25.10.2026',
-  title: 'بيان أعمال يوم الأحد 25 - 10 - 2026',
-  reportType: 'تقرير الأعمال المستهدفة',
-  isTargetedWorksReport: true,
-  date: '2026-10-25T00:00:00.000Z',
-  dateFormatted: '25 - 10 - 2026',
-  dayName: 'الأحد',
-  sector: 'المسار العام للطريق',
-  projectName: 'مشروع صيانة وتطوير الطريق',
-  companyName: 'إدارة أعمال الطريق',
-  sectorDirector: (typeof window !== 'undefined' && localStorage.getItem('system_default_sector_director')) || 'م. صلاح العربي',
-  ownerRepresentative: 'م. عبدالرحمن الأنصاري',
-  uploadedBy: (typeof window !== 'undefined' && localStorage.getItem('system_default_sector_director')) || 'م. صلاح العربي',
-  approvedBy: 'م. عبدالرحمن الأنصاري',
-  status: 'approved',
-  targetedSections: initialTargetedWorksSections,
-    totalTargetEquipment: 121,
-    notes: 'بيان استهداف الأعمال اليومية والمعدات المطلوبة بموقع العمل'
-};
+export const initialTargetedWorksSections = emptyTargetedWorksSections.map(s => ({
+  ...s,
+  workItems: s.workItems.map(w => ({ ...w })),
+  equipmentItems: s.equipmentItems.map(e => ({ ...e }))
+}));
+
+export const defaultApprovedTargetedWorksReport = null;
 
 export const CreateTargetedWorksReportModal = ({ 
   isOpen, 
@@ -151,24 +66,24 @@ export const CreateTargetedWorksReportModal = ({
     return days[date.getDay()] || 'الأحد';
   };
 
-  // Pre-fill with approved document date (Sunday 25/10/2026)
-  const defaultDateStr = '2026-10-25';
+  // Start completely empty by default
+  const defaultDateStr = '';
   const userSector = currentUser?.sector || 'المسار العام للطريق';
   const isSectorB = userSector.includes('B') || userSector.includes('الثانية');
 
   // Form State
   const [reportDate, setReportDate] = useState(defaultDateStr);
-  const [dayName, setDayName] = useState('الأحد');
+  const [dayName, setDayName] = useState('');
   const [sector, setSector] = useState(isSectorB ? 'المرحلة الثانية' : 'المسار العام للطريق');
-  const [reportNumber, setReportNumber] = useState('TARGET-25.10.2026');
+  const [reportNumber, setReportNumber] = useState('');
 
   // Signatures
-  const [sectorDirector, setSectorDirector] = useState((typeof window !== 'undefined' && localStorage.getItem('system_default_sector_director')) || 'م. صلاح العربي');
-  const [ownerRepresentative, setOwnerRepresentative] = useState('م. عبدالرحمن الأنصاري');
+  const [sectorDirector, setSectorDirector] = useState((typeof window !== 'undefined' && localStorage.getItem('system_default_sector_director')) || 'مهندس مشرف (المرحلة الأولى)');
+  const [ownerRepresentative, setOwnerRepresentative] = useState('مدير المشروع');
 
-  // Form Sections & Fields initialized with the approved document data
+  // Form Sections & Fields initialized empty
   const [sections, setSections] = useState(() => 
-    initialTargetedWorksSections.map(s => ({
+    emptyTargetedWorksSections.map(s => ({
       ...s,
       workItems: s.workItems.map(w => ({ ...w })),
       equipmentItems: s.equipmentItems.map(e => ({ ...e }))
@@ -179,12 +94,12 @@ export const CreateTargetedWorksReportModal = ({
   useEffect(() => {
     if (!isOpen) return;
     if (reportToEdit) {
-      setReportDate(reportToEdit.date ? reportToEdit.date.split('T')[0] : '2026-10-25');
-      setDayName(reportToEdit.dayName || 'الأحد');
+      setReportDate(reportToEdit.date ? reportToEdit.date.split('T')[0] : '');
+      setDayName(reportToEdit.dayName || '');
       setSector(reportToEdit.sector || 'المسار العام للطريق');
-      setReportNumber(reportToEdit.reportNumber || 'TARGET-25.10.2026');
-      setSectorDirector(reportToEdit.sectorDirector || (typeof window !== 'undefined' && localStorage.getItem('system_default_sector_director')) || 'م. صلاح العربي');
-      setOwnerRepresentative(reportToEdit.ownerRepresentative || 'م. عبدالرحمن الأنصاري');
+      setReportNumber(reportToEdit.reportNumber || '');
+      setSectorDirector(reportToEdit.sectorDirector || (typeof window !== 'undefined' && localStorage.getItem('system_default_sector_director')) || 'مهندس مشرف (المرحلة الأولى)');
+      setOwnerRepresentative(reportToEdit.ownerRepresentative || 'مدير المشروع');
       if (Array.isArray(reportToEdit.targetedSections) && reportToEdit.targetedSections.length > 0) {
         setSections(reportToEdit.targetedSections.map(s => ({
           ...s,
@@ -192,20 +107,20 @@ export const CreateTargetedWorksReportModal = ({
           equipmentItems: (s.equipmentItems || []).map(e => ({ ...e }))
         })));
       } else {
-        setSections(initialTargetedWorksSections.map(s => ({
+        setSections(emptyTargetedWorksSections.map(s => ({
           ...s,
           workItems: s.workItems.map(w => ({ ...w })),
           equipmentItems: s.equipmentItems.map(e => ({ ...e }))
         })));
       }
     } else {
-      setReportDate('2026-10-25');
-      setDayName('الأحد');
+      setReportDate('');
+      setDayName('');
       setSector('المسار العام للطريق');
-      setReportNumber('TARGET-25.10.2026');
-      setSectorDirector((typeof window !== 'undefined' && localStorage.getItem('system_default_sector_director')) || 'م. صلاح العربي');
-      setOwnerRepresentative('م. عبدالرحمن الأنصاري');
-      setSections(initialTargetedWorksSections.map(s => ({
+      setReportNumber('');
+      setSectorDirector((typeof window !== 'undefined' && localStorage.getItem('system_default_sector_director')) || 'مهندس مشرف (المرحلة الأولى)');
+      setOwnerRepresentative('مدير المشروع');
+      setSections(emptyTargetedWorksSections.map(s => ({
         ...s,
         workItems: s.workItems.map(w => ({ ...w })),
         equipmentItems: s.equipmentItems.map(e => ({ ...e }))
@@ -214,20 +129,20 @@ export const CreateTargetedWorksReportModal = ({
   }, [isOpen, reportToEdit]);
 
   const handleRestoreApprovedData = () => {
-    setReportDate('2026-10-25');
-    setDayName('الأحد');
+    setReportDate('');
+    setDayName('');
     setSector('المسار العام للطريق');
-    setReportNumber('TARGET-25.10.2026');
-    setSectorDirector((typeof window !== 'undefined' && localStorage.getItem('system_default_sector_director')) || 'م. صلاح العربي');
-    setOwnerRepresentative('م. عبدالرحمن الأنصاري');
-    setSections(initialTargetedWorksSections.map(s => ({
+    setReportNumber('');
+    setSectorDirector((typeof window !== 'undefined' && localStorage.getItem('system_default_sector_director')) || 'مهندس مشرف (المرحلة الأولى)');
+    setOwnerRepresentative('مدير المشروع');
+    setSections(emptyTargetedWorksSections.map(s => ({
       ...s,
       workItems: s.workItems.map(w => ({ ...w })),
       equipmentItems: s.equipmentItems.map(e => ({ ...e }))
     })));
     setStatusMessage({
       type: 'success',
-      text: 'تمت استعادة كافة البيانات المعتمدة لتقرير الأعمال المستهدفة ليوم الأحد 25-10-2026 بنجاح!'
+      text: 'تم تفريغ الحقول وتجهيز نموذج الأعمال المستهدفة لإدخال بيانات جديدة!'
     });
   };
 
@@ -894,24 +809,6 @@ export const CreateTargetedWorksReportModal = ({
                 <button
                   type="button"
                   onClick={() => {
-                    handleDateChange('2026-10-25');
-                  }}
-                  style={{
-                    padding: '0.2rem 0.5rem',
-                    borderRadius: '5px',
-                    background: reportDate === '2026-10-25' ? '#0284c7' : '#e0f2fe',
-                    border: '1px solid #bae6fd',
-                    fontSize: '0.74rem',
-                    fontWeight: 800,
-                    color: reportDate === '2026-10-25' ? '#fff' : '#0369a1',
-                    cursor: 'pointer'
-                  }}
-                >
-                  الأحد 25-10 (معتمد) 📌
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
                     const today = new Date().toISOString().split('T')[0];
                     handleDateChange(today);
                   }}
@@ -968,7 +865,7 @@ export const CreateTargetedWorksReportModal = ({
                 onChange={(e) => {
                   setSector(e.target.value);
                   const isB = e.target.value.includes('B') || e.target.value.includes('الثانية');
-                  setSectorDirector(isB ? 'م. عيسى الطاهر' : 'م. صلاح العربي');
+                  setSectorDirector(isB ? 'مهندس مشرف (المرحلة الثانية)' : 'مهندس مشرف (المرحلة الأولى)');
                   setReportNumber(`TARGET-${isB ? 'PHASE-2' : 'PHASE-1'}-${Date.now().toString().slice(-4)}`);
                 }}
                 style={{
@@ -983,7 +880,7 @@ export const CreateTargetedWorksReportModal = ({
               >
                 <option value="المرحلة الأولى">المرحلة الأولى (محطة 000+00 إلى 363+115)</option>
                 <option value="المرحلة الثانية">المرحلة الثانية (محطة 363+115 إلى 280+226)</option>
-                <option value="المسار العام للطريق">المسار العام للطريق (360 كم)</option>
+                <option value="المسار العام للطريق">المسار العام للطريق</option>
               </select>
             </div>
 

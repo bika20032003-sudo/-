@@ -50,14 +50,14 @@ export const AIAgentView = ({ currentUser, onNavigateTab }) => {
       sender: 'agent',
       time: new Date().toLocaleTimeString('ar-LY', { hour: '2-digit', minute: '2-digit' }),
       title: 'مرحباً بك! أنا مساعد مدير المشروع',
-      text: `أهلاً بك يا باشمهندس **${currentUser?.name || 'عبدالرحمن الأنصاري'}**.
-أنا **مساعد مدير المشروع** المعتمد لنظام **إدارة أعمال الطريق (360 كم)**.
+      text: `أهلاً بك يا باشمهندس **${currentUser?.name || 'مدير المشروع'}**.
+أنا **مساعد مدير المشروع** المعتمد لنظام **إدارة أعمال الطريق**.
 
 أنا مربوط لحظياً ومباشرة بكافة قواعد بيانات المنظومة:
 • **أرشيف التقارير المعتمدة:** قراءة وبحث فوري في كافة تقارير الطريق والوقود والمرحلتين.
 • **البريد والمراسلات:** متابعة التوجيهات، المراسلات الواردة، والإحالات الرسمية.
-• **الموقف التنفيذي والمالي:** متابعة نسبة الإنجاز (%71.11)، أطوال الرصف، وجاهزية التتابع الإنشائي.
-• **إدارة الوقود والآليات:** مراقبة أرصدة صهاريج نقطة 107 ونقطة 240 وجاهزية الـ 25 آلية.
+• **الموقف التنفيذي والمالي:** متابعة نسب الإنجاز، أطوال الرصف، وجاهزية التتابع الإنشائي.
+• **إدارة الوقود والآليات:** مراقبة أرصدة صهاريج المواقع وحالة وجاهزية المعدات.
 
 يمكنك الضغط على أي كبسولة استعلام سريعة أدناه، أو كتابة أي سؤال، أو إرفاق مستندات وجداول Excel لتحليلها فورياً!`,
       suggestions: [
@@ -232,7 +232,7 @@ export const AIAgentView = ({ currentUser, onNavigateTab }) => {
           sender: 'agent',
           time: new Date().toLocaleTimeString('ar-LY', { hour: '2-digit', minute: '2-digit' }),
           title: 'جلسة جديدة - مساعد مدير المشروع',
-          text: `أهلاً بك مجدداً يا باشمهندس **${currentUser?.name || 'عبدالرحمن الأنصاري'}**. 
+          text: `أهلاً بك مجدداً يا باشمهندس **${currentUser?.name || 'مدير المشروع'}**. 
 أنا جاهز لأي استفسارات تنفيذية، فحص أرشيف التقارير، متابعة المراسلات، أو رصد الأعمال الميدانية.`,
           suggestions: [
             '📰 الموجز التنفيذي لمدير المشروع',
@@ -382,7 +382,7 @@ export const AIAgentView = ({ currentUser, onNavigateTab }) => {
               </span>
             </div>
             <p style={{ margin: '0.25rem 0 0', fontSize: '0.84rem', color: '#cbd5e1' }}>
-              المنصة التنفيذية الذكية لمدير المشروع — إدارة أعمال الطريق (360 كم)
+              المنصة التنفيذية الذكية لمدير المشروع — إدارة أعمال الطريق
             </p>
           </div>
         </div>
@@ -604,14 +604,14 @@ export const AIAgentView = ({ currentUser, onNavigateTab }) => {
           title="اضغط لاستعلام مساعد مدير المشروع عن تقدم الطريق"
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.25rem' }}>
-            <span style={{ fontSize: '0.76rem', fontWeight: 800, color: '#64748b' }}>أعمال الطريق (360 كم)</span>
+            <span style={{ fontSize: '0.76rem', fontWeight: 800, color: '#64748b' }}>أعمال الطريق</span>
             <Milestone size={17} color="#ea580c" />
           </div>
           <div style={{ fontSize: '1.25rem', fontWeight: 900, color: '#ea580c' }}>
-            2,230 م.ط
+            {fmt(liveContext.latestPhase2AsphaltMeters || 0, 0)} م.ط
           </div>
           <span style={{ fontSize: '0.72rem', color: '#c2410c', fontWeight: 800 }}>
-            جاهز لطرح الأسفلت فورياً
+            متابعة طبقات الطريق
           </span>
         </div>
 
@@ -823,7 +823,7 @@ export const AIAgentView = ({ currentUser, onNavigateTab }) => {
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                         {isUser ? (
                           <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#e0f2fe' }}>
-                            مدير المشروع ({currentUser?.name || 'م. عبدالرحمن الأنصاري'})
+                            مدير المشروع ({currentUser?.name || 'مدير المشروع'})
                           </span>
                         ) : (
                           <>

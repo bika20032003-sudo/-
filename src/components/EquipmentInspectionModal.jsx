@@ -17,25 +17,16 @@ export const EquipmentInspectionModal = ({ isOpen, onClose, onSave, currentUser 
     inspectionNumber: `EQP-INSP-${Date.now().toString().slice(-6)}`,
     date: todayStr,
     dayName: dayName,
-    location: 'مسار الطريق الرئيسي (360 كم) • المرحلة الأولى والثانية',
-    contractor: 'الشركة العامة للطرق والجسور / ائتلاف الشركات المنفذة',
-    inspectorName: currentUser?.name || 'م. مهندس الآليات والمعدات',
+    location: 'مسار الطريق الرئيسي • المرحلة الأولى والثانية',
+    contractor: '',
+    inspectorName: currentUser?.name || 'مسؤول المعدات والآليات الميداني',
     inspectorRole: currentUser?.title || currentUser?.role || 'مسؤول المعدات والآليات الميداني',
-    weather: 'صحو ومعتدل (ملائم للتشغيل والإنتاج)',
-    notes: 'تمت المعاينة والفحص الميداني لكافة الآليات والمعدات في مواقع العمل، والتأكد من الجاهزية التشغيلية وسجلات الصيانة اليومية ومناسيب الوقود.'
+    weather: '',
+    notes: ''
   });
 
   const [equipmentRows, setEquipmentRows] = useState([
-    { id: 1, name: 'ماكينة إعادة التدوير على البارد (FDR-01)', code: 'FDR-01', operator: 'محمود التاورغي', sector: 'المرحلة الأولى (كم 236)', status: 'operational', meterHours: '1,240', fuelLevel: '85%', notes: 'جاهزة للوردية الصباحية ودك الأساس' },
-    { id: 2, name: 'ماكينة إعادة التدوير على البارد (FDR-02)', code: 'FDR-02', operator: 'عبدالسلام الزروق', sector: 'المرحلة الثانية (كم 242)', status: 'operational', meterHours: '980', fuelLevel: '90%', notes: 'جاهزة وتعمل بكفاءة عالية' },
-    { id: 3, name: 'جريدر تسوية وضبط مناسيب (CAT 140K)', code: 'GRD-01', operator: 'علي الصويعي', sector: 'المرحلة الأولى (كم 236)', status: 'operational', meterHours: '3,420', fuelLevel: '75%', notes: 'تسوية وضبط ميول طبقة الأساس' },
-    { id: 4, name: 'جريدر تسوية وضبط مناسيب (Komatsu 705)', code: 'GRD-02', operator: 'عمر المهدوي', sector: 'المرحلة الثانية (كم 241)', status: 'operational', meterHours: '2,890', fuelLevel: '80%', notes: 'ضبط المناسيب والميول الهندسية' },
-    { id: 5, name: 'هراس حافر غنم دك عميق (Hamm 3411)', code: 'ROL-01', operator: 'محمد الطاهر', sector: 'المرحلة الأولى (كم 236)', status: 'operational', meterHours: '1,850', fuelLevel: '70%', notes: 'دك أولي لطبقة الفرمة والأساس' },
-    { id: 6, name: 'هراس تربة ناعم (Bomag BW213)', code: 'ROL-02', operator: 'إبراهيم غيث', sector: 'المرحلة الأولى (كم 236)', status: 'operational', meterHours: '2,100', fuelLevel: '85%', notes: 'دمك وتثبيت نهائي للسطح' },
-    { id: 7, name: 'شاحنة صهريج مياه Mercedes (30 طن)', code: 'WTR-01', operator: 'فرج المقرحي', sector: 'المرحلة الأولى (كم 236)', status: 'operational', meterHours: '4,210', fuelLevel: '95%', notes: 'رش وترطيب وتغذية ماكينة FDR' },
-    { id: 8, name: 'لودر تشوين ومناولة (CAT 950)', code: 'LDR-01', operator: 'يوسف العريبي', sector: 'المرحلة الأولى (كم 107)', status: 'operational', meterHours: '3,150', fuelLevel: '65%', notes: 'مناولة الركام وتشوين مواد الأساس' },
-    { id: 9, name: 'شاحنة قلاب نقل ركام (Mercedes Actros)', code: 'TRK-01', operator: 'جمعة السنوسي', sector: 'المرحلة الأولى (كم 236)', status: 'operational', meterHours: '5,120', fuelLevel: '80%', notes: 'نقل وتوزيع السن والركام الميداني' },
-    { id: 10, name: 'ماسينزا رش أسفلت وتوزيع MC0', code: 'MSN-01', operator: 'رمضان الفيتوري', sector: 'المرحلة الأولى (كم 236)', status: 'maintenance', meterHours: '1,430', fuelLevel: '50%', notes: 'صيانة دورية للمضخة ورؤوس الرش' }
+    { id: 1, name: '', code: '', operator: '', sector: 'المسار العام للطريق', status: 'operational', meterHours: '', fuelLevel: '', notes: '' }
   ]);
 
   const [savedSuccess, setSavedSuccess] = useState(false);
@@ -79,7 +70,7 @@ export const EquipmentInspectionModal = ({ isOpen, onClose, onSave, currentUser 
     try {
       const dataRows = [
         ['إدارة أعمال الطريق - مكتب الإشراف والمتابعة الميدانية'],
-        ['مشروع صيانة وتطوير الطريق (360 كم)'],
+        ['إدارة أعمال الطريق'],
         ['كشف وسجل حصر وفحص المعدات والآليات الميدانية الرسمي (المعتمد)'],
         [],
         [`رقم الكشف المرجعي: ${inspectionData.inspectionNumber}`, `التاريخ: ${inspectionData.date}`, `اليوم: ${inspectionData.dayName}`],
@@ -249,7 +240,7 @@ export const EquipmentInspectionModal = ({ isOpen, onClose, onSave, currentUser 
                   فورم كشف حصر وفحص المعدات والآليات الميدانية الرسمي
                 </h2>
                 <span style={{ fontSize: '0.8rem', color: '#cbd5e1' }}>
-                  إدارة أعمال الطريق • مشروع صيانة وتطوير الطريق (360 كم)
+                  إدارة أعمال الطريق • المتابعة الميدانية للمعدات
                 </span>
               </div>
             </div>
@@ -361,8 +352,8 @@ export const EquipmentInspectionModal = ({ isOpen, onClose, onSave, currentUser 
               <div style={{ textAlign: 'left', direction: 'ltr', fontSize: '0.86rem', fontWeight: 800, color: '#000000' }}>
                 <div><strong>Manifest No:</strong> {inspectionData.inspectionNumber}</div>
                 <div><strong>Date:</strong> {inspectionData.date} ({inspectionData.dayName})</div>
-                <div><strong>Project:</strong> Road Project (360 km)</div>
-                <div style={{ color: '#16a34a' }}><strong>Status:</strong> Certified Active Fleet</div>
+                <div><strong>Project:</strong> Road Works Management</div>
+                <div style={{ color: '#16a34a' }}><strong>Status:</strong> Fleet Manifest</div>
               </div>
             </div>
 
@@ -380,7 +371,7 @@ export const EquipmentInspectionModal = ({ isOpen, onClose, onSave, currentUser 
                 كشف وسجل حصر وفحص المعدات والآليات الميدانية الرسمي
               </h1>
               <p style={{ margin: '0.3rem 0 0', fontSize: '0.92rem', fontWeight: 800 }}>
-                مشروع صيانة وتطوير الطريق بطول 360 كم (المرحلة الأولى: 226.08 كم • المرحلة الثانية: 133.92 كم)
+                إدارة أعمال الطريق • المرحلة الأولى والمرحلة الثانية
               </p>
             </div>
 

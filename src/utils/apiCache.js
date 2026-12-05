@@ -443,8 +443,8 @@ export function getFallbackData(url) {
         sharshoorStockBalance: 0,
         totalRoadMeters: repRoadSum,
         projectCompletedKm: parseFloat((repRoadSum / 1000).toFixed(2)),
-        projectTotalKm: 360.00,
-        projectOverallPercentage: parseFloat(((repRoadSum / (360.00 * 1000)) * 100).toFixed(1)),
+        projectTotalKm: 0,
+        projectOverallPercentage: 0,
         fleetReadinessRate: 0,
         totalOperatingHours: 0,
         activeMachines: 0,
@@ -469,36 +469,30 @@ export function getFallbackData(url) {
       sectorComparison: {
         sectorA: {
           name: 'المرحلة الأولى',
-          productionTons: Math.round(totalProd * 0.58) + secAProd,
-          fuelLiters: Math.round(totalFuel * 0.57) + secAFuel,
-          roadMeters: Math.round(totalRoadMeters * 0.54) + secARoad,
-          activeEquipment: 20,
-          completionRate: 96.2,
+          productionTons: secAProd,
+          fuelLiters: secAFuel,
+          roadMeters: secARoad,
+          activeEquipment: 0,
+          completionRate: 0,
           reportsCount: secAReports.length
         },
         sectorB: {
           name: 'المرحلة الثانية',
-          productionTons: Math.round(totalProd * 0.42) + secBProd,
-          fuelLiters: Math.round(totalFuel * 0.43) + secBFuel,
-          roadMeters: Math.round(totalRoadMeters * 0.46) + secBRoad,
-          activeEquipment: 18,
-          completionRate: 93.8,
+          productionTons: secBProd,
+          fuelLiters: secBFuel,
+          roadMeters: secBRoad,
+          activeEquipment: 0,
+          completionRate: 0,
           reportsCount: secBReports.length
         }
       },
-      executiveNotes: [
-        hasRealReports 
-          ? `تم تجميع التقرير وتثبيته استناداً إلى ${matchingReports.length} تقريراً يومياً معتمداً من مهندسي المواقع الميدانيين.`
-          : `التقرير مستند حالياً إلى المعدلات المعيارية المعتمدة للمشروع لحين استلام التقارير اليومية للفترة.`,
-        `تحقيق استقرار إنتاجي بمعدل إنجاز بلغ ${prodAchievementRate}% من المستهدف المعتمد للفترة.`,
-        `كفاءة استهلاك الوقود بلغت ${fuelPerTon} لتر/طن من الركام المنتج، وهو ضمن الحدود المعيارية المعتمدة للجهاز.`,
-        `معدل الجاهزية التشغيلية للأسطول سجل 88.5% مع انتظام أعمال الصيانة الميدانية.`,
-        `التوصية: تعزيز وتيرة توريد المواد والوقود لتسريع وتيرة الطبقة السطحية المتبقية.`
-      ],
+      executiveNotes: hasRealReports
+        ? [`تم تجميع التقرير وتثبيته استناداً إلى ${matchingReports.length} تقريراً يومياً من مهندسي المواقع.`]
+        : ['لا توجد تقارير مسجلة حالياً لهذه الفترة.'],
       signatories: {
-        siteEngineer: 'م. محمد المهدي (مدير القطاع الميداني)',
-        sectorManager: 'م. أحمد التواتي (مدير القطاعات)',
-        projectDirector: 'المهندس عبدالرحمن الأنصاري (مدير المشروع - جهاز الإشراف)'
+        siteEngineer: 'مدير القطاع الميداني',
+        sectorManager: 'رئيس جهاز الإشراف',
+        projectDirector: 'مدير المشروع'
       }
     };
   }
@@ -579,7 +573,7 @@ export function getFallbackData(url) {
         id: 1,
         title: 'خطة تشغيل المعدات والآليات المعتمدة - الغد',
         status: 'approved',
-        approvedBy: 'م. عبدالرحمن الأنصاري (مدير المشروع)',
+        approvedBy: 'مدير المشروع',
         approvedAt: new Date().toISOString(),
         items: initialTomorrowPlan || []
       },
@@ -633,16 +627,16 @@ export function getFallbackData(url) {
     const sharshoorToday = Math.round(prodToday * 0.6);
     const sharshoorDispatched = Math.round(sharshoorToday * 0.85);
 
-    const avg7DaysProd = sectorFilter ? (sectorFilter.includes('A') ? 850 : 620) : 1470;
-    const avg7DaysFuel = sectorFilter ? (sectorFilter.includes('A') ? 2200 : 1800) : 4000;
+    const avg7DaysProd = 0;
+    const avg7DaysFuel = 0;
 
-    const prodVariance = avg7DaysProd > 0 ? parseFloat((((prodToday - avg7DaysProd) / avg7DaysProd) * 100).toFixed(1)) : 0;
-    const fuelVariance = avg7DaysFuel > 0 ? parseFloat((((fuelToday - avg7DaysFuel) / avg7DaysFuel) * 100).toFixed(1)) : 0;
+    const prodVariance = 0;
+    const fuelVariance = 0;
 
     const hasOperations = prodToday > 0 || fuelToday > 0 || targetDateReports.length > 0;
-    const opCrushersCount = hasOperations ? (sectorFilter ? 1 : 2) : 0;
-    const crusherOpHours = opCrushersCount * 8;
-    const productivityPerHour = crusherOpHours > 0 ? Math.round(prodToday / crusherOpHours) : (prodToday > 0 ? Math.round(prodToday / 8) : 0);
+    const opCrushersCount = 0;
+    const crusherOpHours = 0;
+    const productivityPerHour = 0;
 
     const warnings = [];
     if (!hasOperations) {
@@ -654,9 +648,9 @@ export function getFallbackData(url) {
       });
     } else if (fuelToday > 0) {
       warnings.push({
-        type: fuelVariance > 10 ? 'danger' : fuelVariance > 0 ? 'warning' : 'info',
-        title: fuelVariance > 0 ? `استهلاك الوقود أعلى من المتوسط بـ ${fuelVariance}%` : 'استهلاك الوقود مستقر وضمن الخطة',
-        message: `تم صرف ${fuelToday.toLocaleString()} لتر في (${targetDateStr}) مقارنة بمتوسط ${avg7DaysFuel.toLocaleString()} لتر.`,
+        type: 'info',
+        title: 'بيانات استهلاك الوقود المسجلة',
+        message: `تم صرف ${fuelToday.toLocaleString()} لتر في (${targetDateStr}).`,
         suggestedAction: 'متابعة تقارير كميات الوقود وجداول التزويد للصهاريج الميدانية.'
       });
     }
@@ -666,21 +660,21 @@ export function getFallbackData(url) {
       analysisDate: targetDateStr,
       sector: sectorFilter || 'all',
       operational: {
-        totalEquipment: sectorFilter ? (sectorFilter.includes('A') ? 15 : 10) : 25,
-        workingEquipment: sectorFilter ? (sectorFilter.includes('A') ? 15 : 10) : 25,
+        totalEquipment: 0,
+        workingEquipment: 0,
         stoppedEquipment: 0,
         standbyEquipment: 0,
-        totalOperatingHours: sectorFilter ? 52 : 105,
-        estimatedStoppedHours: 16,
-        readinessRate: 88
+        totalOperatingHours: 0,
+        estimatedStoppedHours: 0,
+        readinessRate: 0
       },
       fuel: {
         dispensedToday: fuelToday,
         avg7Days: avg7DaysFuel,
         variancePercentage: fuelVariance,
-        isHigherThanAverage: fuelVariance > 0,
-        fuelBalance: sectorFilter ? (sectorFilter.includes('A') ? 28500 : 24000) : 52500,
-        totalReceived: sectorFilter ? 30000 : 60000
+        isHigherThanAverage: false,
+        fuelBalance: 0,
+        totalReceived: 0
       },
       crushers: {
         productionToday: prodToday,
@@ -693,13 +687,10 @@ export function getFallbackData(url) {
       sharshoor: {
         producedToday: sharshoorToday,
         dispatchedToday: sharshoorDispatched,
-        currentBalance: sectorFilter ? (sectorFilter.includes('A') ? 12500 : 8850) : 21350
+        currentBalance: 0
       },
       warnings,
-      issues: [
-        { id: 1, title: 'تذبذب ضغط مضخة وقود ماكينة FDR بالمرحلة الثانية', status: 'pending', severity: 'medium', sector: 'المرحلة الثانية' },
-        { id: 2, title: 'تأخر توريد طبقة الأساس الحبيبي بالمحطة 78', status: 'resolved', severity: 'high', sector: 'المرحلة الأولى' }
-      ],
+      issues: [],
       reportsCount: targetDateReports.length
     };
   }
@@ -707,12 +698,12 @@ export function getFallbackData(url) {
     return {
       success: true,
       users: [
-        { id: 1, name: 'م. حساب التطوير', username: 'admin', email: 'dev@mot.gov.ly', role: 'حساب التطوير', title: 'حساب التطوير والإشراف البرمجي الكامل', sector: 'all', createdAt: '2026-01-10' },
-        { id: 2, name: 'م. عبدالسلام ابريكاو', username: 'abrikaw', email: 'abrikaw@mot.gov.ly', role: 'رئيس جهاز الإشراف', title: 'رئيس جهاز الإشراف والمتابعة', sector: 'all', createdAt: '2026-01-15' },
-        { id: 3, name: 'م. صالح حماد', username: 'saleh_quality', email: 'hammad.quality@mot.gov.ly', role: 'مسؤول الجودة', title: 'مسؤول ضبط ومراقبة الجودة الفنية', sector: 'all', createdAt: '2026-01-18' },
-        { id: 4, name: 'م. صلاح العربي', username: 'salah_alarabi', email: 'alarabi.phase1@mot.gov.ly', role: 'مهندس مشرف (المرحلة الأولى)', title: 'مهندس مشرف - المرحلة الأولى', sector: 'المرحلة الأولى', createdAt: '2026-01-20' },
-        { id: 5, name: 'م. عيسى الطاهر', username: 'issa_altahir', email: 'altahir.phase2@mot.gov.ly', role: 'مهندس مشرف (المرحلة الثانية)', title: 'مهندس مشرف - المرحلة الثانية', sector: 'المرحلة الثانية', createdAt: '2026-01-25' },
-        { id: 6, name: 'م. عبدالرحمن الأنصاري', username: 'project_manager', email: 'alansari@mot.gov.ly', role: 'مدير المشروع', title: 'مدير المشروع (جهاز الإشراف)', sector: 'all', createdAt: '2026-01-28' }
+        { id: 1, name: 'حساب التطوير', username: 'admin', email: 'dev@portal.local', role: 'حساب التطوير', title: 'حساب التطوير والإشراف البرمجي الكامل', sector: 'all', createdAt: '2026-01-10' },
+        { id: 2, name: 'رئيس جهاز الإشراف', username: 'abrikaw', email: 'abrikaw@portal.local', role: 'رئيس جهاز الإشراف', title: 'رئيس جهاز الإشراف والمتابعة', sector: 'all', createdAt: '2026-01-15' },
+        { id: 3, name: 'مسؤول الجودة', username: 'saleh_quality', email: 'quality@portal.local', role: 'مسؤول الجودة', title: 'مسؤول ضبط ومراقبة الجودة الفنية', sector: 'all', createdAt: '2026-01-18' },
+        { id: 4, name: 'مهندس مشرف (المرحلة الأولى)', username: 'salah_alarabi', email: 'phase1@portal.local', role: 'مهندس مشرف (المرحلة الأولى)', title: 'مهندس مشرف - المرحلة الأولى', sector: 'المرحلة الأولى', createdAt: '2026-01-20' },
+        { id: 5, name: 'مهندس مشرف (المرحلة الثانية)', username: 'issa_altahir', email: 'phase2@portal.local', role: 'مهندس مشرف (المرحلة الثانية)', title: 'مهندس مشرف - المرحلة الثانية', sector: 'المرحلة الثانية', createdAt: '2026-01-25' },
+        { id: 6, name: 'مدير المشروع', username: 'project_manager', email: 'pm@portal.local', role: 'مدير المشروع', title: 'مدير المشروع (جهاز الإشراف)', sector: 'all', createdAt: '2026-01-28' }
       ]
     };
   }

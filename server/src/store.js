@@ -808,10 +808,10 @@ class Store {
       const filterStr = String(sectorFilter).toUpperCase();
       items = items.filter(i => i.sector && (i.sector.toUpperCase().includes(filterStr) || i.sector.includes(sectorFilter)));
     }
-    const totalRoadLength = 360000; // 360.00 KM
-    const totalRoadLengthKm = 360.00;
-    const phase1LengthKm = 226.08; // المرحلة الأولى (محطة 000+00 إلى 083+226)
-    const phase2LengthKm = 133.92; // المرحلة الثانية (محطة 083+226 إلى 000+360)
+    const totalRoadLength = 0;
+    const totalRoadLengthKm = 0;
+    const phase1LengthKm = 0;
+    const phase2LengthKm = 0;
 
     const allItems = this.data.roadProgress || [];
     const secAItems = allItems.filter(i => i.sector && i.sector.includes('الأولى'));
@@ -835,22 +835,22 @@ class Store {
       ? parseFloat(this.data.latestTwoPhaseReport.twoPhaseTotals.todayMeters) 
       : allItems.reduce((acc, curr) => acc + (curr.todayMeters || 0), 0);
 
-    const secAFdr = secAItems.find(i => i.itemName && i.itemName.includes('إعادة التدوير'))?.totalMeters || 226083;
-    const secAAsph = secAItems.find(i => i.itemName && i.itemName.includes('الاسفلت'))?.totalMeters || 226083;
-    const secAAgg = secAItems.find(i => i.itemName && i.itemName.includes('أساس حبيبي'))?.totalMeters || 226083;
-    const secAMco = secAItems.find(i => i.itemName && i.itemName.includes('التشريب'))?.totalMeters || 226083;
+    const secAFdr = secAItems.find(i => i.itemName && i.itemName.includes('إعادة التدوير'))?.totalMeters || 0;
+    const secAAsph = secAItems.find(i => i.itemName && i.itemName.includes('الاسفلت'))?.totalMeters || 0;
+    const secAAgg = secAItems.find(i => i.itemName && i.itemName.includes('أساس حبيبي'))?.totalMeters || 0;
+    const secAMco = secAItems.find(i => i.itemName && i.itemName.includes('التشريب'))?.totalMeters || 0;
     const secAAvgMeters = (secAFdr + secAAsph + secAAgg + secAMco) / 4;
-    const sectorAPercentage = Math.min(100, parseFloat(((secAAvgMeters / (phase1LengthKm * 1000)) * 100).toFixed(1)));
+    const sectorAPercentage = phase1LengthKm > 0 ? Math.min(100, parseFloat(((secAAvgMeters / (phase1LengthKm * 1000)) * 100).toFixed(1))) : 0;
 
-    const secBFdr = secBItems.find(i => i.itemName && i.itemName.includes('إعادة التدوير'))?.totalMeters || 16240;
-    const secBAsph = secBItems.find(i => i.itemName && i.itemName.includes('الاسفلت'))?.totalMeters || 8160;
-    const secBAgg = secBItems.find(i => i.itemName && i.itemName.includes('أساس حبيبي'))?.totalMeters || 10410;
-    const secBMco = secBItems.find(i => i.itemName && i.itemName.includes('التشريب'))?.totalMeters || 10410;
+    const secBFdr = secBItems.find(i => i.itemName && i.itemName.includes('إعادة التدوير'))?.totalMeters || 0;
+    const secBAsph = secBItems.find(i => i.itemName && i.itemName.includes('الاسفلت'))?.totalMeters || 0;
+    const secBAgg = secBItems.find(i => i.itemName && i.itemName.includes('أساس حبيبي'))?.totalMeters || 0;
+    const secBMco = secBItems.find(i => i.itemName && i.itemName.includes('التشريب'))?.totalMeters || 0;
     const secBAvgMeters = (secBFdr + secBAsph + secBAgg + secBMco) / 4;
-    const sectorBPercentage = Math.min(100, parseFloat(((secBAvgMeters / (phase2LengthKm * 1000)) * 100).toFixed(1)));
+    const sectorBPercentage = phase2LengthKm > 0 ? Math.min(100, parseFloat(((secBAvgMeters / (phase2LengthKm * 1000)) * 100).toFixed(1))) : 0;
 
     const overallAvgMeters = secAAvgMeters + secBAvgMeters;
-    const overallPercentage = Math.min(100, parseFloat(((overallAvgMeters / totalRoadLength) * 100).toFixed(1)));
+    const overallPercentage = totalRoadLength > 0 ? Math.min(100, parseFloat(((overallAvgMeters / totalRoadLength) * 100).toFixed(1))) : 0;
     const totalExecutedKm = parseFloat((overallAvgMeters / 1000).toFixed(2));
     const remainingKm = parseFloat(Math.max(0, totalRoadLengthKm - totalExecutedKm).toFixed(2));
 
@@ -897,77 +897,10 @@ class Store {
 
   // --- Alerts ---
   getAlerts() {
-    if (!Array.isArray(this.data.alerts) || this.data.alerts.length === 0) {
-      this.data.alerts = [
-        {
-          id: 101,
-          type: 'danger',
-          category: 'equipment',
-          priority: 'urgent',
-          sector: 'المرحلة الأولى',
-          title: 'عطل وتوقف كاشطة أسفلت (Wirtgen W200)',
-          message: 'توقف مؤقت لآلية الكشط رقم 04 بالكيلومتر 42+300 في مسار المرحلة الأولى نتيجة عطل هيدروليكي طارئ. فريق الصيانة الميدانية في الموقع.',
-          isRead: false,
-          author: 'م. صلاح العربي (مشرف المرحلة الأولى)',
-          actionLink: 'equipment',
-          timestamp: 'منذ 25 دقيقة'
-        },
-        {
-          id: 102,
-          type: 'warning',
-          category: 'fuel',
-          priority: 'high',
-          sector: 'المرحلة الثانية',
-          title: 'تنبيه انخفاض منسوب الوقود (ديزل)',
-          message: 'رصيد خزان محطة التزويد الميدانية بالمرحلة الثانية وصل إلى 8,500 لتر. يرجى التنسيق العاجل مع مكتب التوريد لصرف شحنة وقود تعويضية.',
-          isRead: false,
-          author: 'منظومة مراقبة الخزانات',
-          actionLink: 'fuel',
-          timestamp: 'منذ ساعتين'
-        },
-        {
-          id: 103,
-          type: 'info',
-          category: 'executive',
-          priority: 'normal',
-          sector: 'all',
-          title: 'اعتماد الموقف التنفيذي المالي (70.19%)',
-          message: 'تم اعتماد وتثبيت بيانات الموقف التنفيذي الفني والمالي لإدارة أعمال الطريق بإجمالي إنجاز بنود أساسية بقيمة 631,860,792.36 د.ل.',
-          isRead: true,
-          author: 'م. عبدالرحمن الأنصاري (مدير المشروع)',
-          actionLink: 'executive-progress',
-          timestamp: 'اليوم - 09:30 ص'
-        },
-        {
-          id: 104,
-          type: 'warning',
-          category: 'quality',
-          priority: 'medium',
-          sector: 'all',
-          title: 'فحص عينات دمك FDR - الكيلومتر 75',
-          message: 'المختبر الميداني: نتائج فحص الكثافة الحقلية لطبقة الأساس المعدل FDR بالكيلومتر 75 متوافقة بنسبة 98.4% وفق المعايير القياسية المعتمدة.',
-          isRead: false,
-          author: 'م. صالح حماد (مسؤول الجودة)',
-          actionLink: 'road-progress',
-          timestamp: 'اليوم - 11:15 ص'
-        },
-        {
-          id: 105,
-          type: 'info',
-          category: 'production',
-          priority: 'normal',
-          sector: 'المرحلة الأولى',
-          title: 'إنتاج كسارة المرحلة الأولى',
-          message: 'بلغ إنتاج كسارة المرحلة الأولى اليومي من ركام طبقة الأساس الحبيبي والشرشور 1,420 طن بجاهزية تشغيلية 100%.',
-          isRead: true,
-          author: 'مكتب المتابعة الميداني',
-          actionLink: 'dashboard',
-          timestamp: 'أمس - 16:45 م'
-        }
-      ];
-      this.scheduleSave();
+    if (!Array.isArray(this.data.alerts)) {
+      this.data.alerts = [];
     }
-    return this.data.alerts || [];
+    return this.data.alerts;
   }
 
   addAlert(alert) {
@@ -1528,12 +1461,12 @@ class Store {
     const mcoMeters = Math.round(totalPeriodRoadMeters * 0.20);
     const asphaltMeters = Math.round(totalPeriodRoadMeters * 0.10);
 
-    // Overall Road Progress - Real cumulative data (360.00 km total)
-    const totalProjectKm = 360.00;
+    // Overall Road Progress
+    const totalProjectKm = 0;
     const fdrLayers = (this.data.roadProgress || []).filter(i => (i.itemName || '') === 'طبقة إعادة التدوير (FDR)');
-    const fdrCompletedMeters = fdrLayers.reduce((acc, curr) => acc + (Number(curr.totalMeters) || 0), 0) || 242323;
-    const projectCompletedKm = fdrCompletedMeters > 0 ? parseFloat((fdrCompletedMeters / 1000).toFixed(2)) : 242.32;
-    const projectOverallPercentage = parseFloat(((projectCompletedKm / totalProjectKm) * 100).toFixed(1));
+    const fdrCompletedMeters = fdrLayers.reduce((acc, curr) => acc + (Number(curr.totalMeters) || 0), 0);
+    const projectCompletedKm = fdrCompletedMeters > 0 ? parseFloat((fdrCompletedMeters / 1000).toFixed(2)) : 0;
+    const projectOverallPercentage = totalProjectKm > 0 ? parseFloat(((projectCompletedKm / totalProjectKm) * 100).toFixed(1)) : 0;
 
     // Equipment statistics from equipment store (handling items with count or individual records)
     const currentEqList = (sector && sector !== 'all') ? this.getEquipment(sector) : eqList;
@@ -1541,13 +1474,7 @@ class Store {
     let activeMachines = currentEqList.reduce((acc, e) => acc + (Number(e.operationalCount) || (e.status === 'stopped' || e.status === 'maintenance' ? 0 : Number(e.count) || 1)), 0);
     let maintenanceMachines = Math.max(0, totalMachines - activeMachines);
     let totalOperatingHours = currentEqList.reduce((acc, curr) => acc + (Number(curr.dailyHours || 8) * (Number(curr.count) || 1)), 0);
-    if (totalMachines === 0) {
-      totalMachines = 25;
-      activeMachines = 25;
-      maintenanceMachines = 0;
-      totalOperatingHours = 200;
-    }
-    const fleetReadinessRate = totalMachines > 0 ? parseFloat(((activeMachines / totalMachines) * 100).toFixed(1)) : 100.0;
+    const fleetReadinessRate = totalMachines > 0 ? parseFloat(((activeMachines / totalMachines) * 100).toFixed(1)) : 0;
 
     if (totalMachines === 0 && matchingReports.length > 0) {
       // If no equipment registered in equipment store, check if reports contain equipment data
@@ -1736,9 +1663,9 @@ class Store {
       sectorComparison,
       executiveNotes,
       signatories: {
-        siteEngineer: 'م. صلاح العربي (مهندس مشرف - المرحلة الأولى)',
-        sectorManager: 'م. عبدالسلام ابريكاو (رئيس جهاز الإشراف)',
-        projectDirector: 'م. عبدالرحمن الأنصاري (مدير المشروع)'
+        siteEngineer: 'مهندس مشرف (المرحلة الأولى)',
+        sectorManager: 'رئيس جهاز الإشراف',
+        projectDirector: 'مدير المشروع'
       }
     };
   }

@@ -78,8 +78,8 @@ export const CreateReportView = ({ currentUser, onNavigateTab, onPrintReport }) 
   const [reportNumber, setReportNumber] = useState(`REP-${isSectorB ? 'PHASE-2' : 'PHASE-1'}-${Date.now().toString().slice(-4)}`);
 
   // Signatures for Road Report
-  const defaultDirector = (typeof window !== 'undefined' && localStorage.getItem('system_default_sector_director')) || (isSectorB ? 'م. عيسى الطاهر' : 'م. صلاح العربي');
-  const defaultOwner = (typeof window !== 'undefined' && localStorage.getItem('system_default_owner_representative')) || 'م. عبدالرحمن الأنصاري';
+  const defaultDirector = (typeof window !== 'undefined' && localStorage.getItem('system_default_sector_director')) || (isSectorB ? 'مهندس مشرف (المرحلة الثانية)' : 'مهندس مشرف (المرحلة الأولى)');
+  const defaultOwner = (typeof window !== 'undefined' && localStorage.getItem('system_default_owner_representative')) || 'مدير المشروع';
   const [sectorDirector, setSectorDirector] = useState('');
   const [ownerRepresentative, setOwnerRepresentative] = useState('');
 
@@ -172,9 +172,9 @@ export const CreateReportView = ({ currentUser, onNavigateTab, onPrintReport }) 
     const prefix = reportCategory === 'fuel' ? 'FUEL' : 'REP';
     setReportNumber(`${prefix}-${code}-${Date.now().toString().slice(-4)}`);
     if (newSector.includes('B') || newSector.includes('الثانية')) {
-      setSectorDirector('م. عيسى الطاهر');
+      setSectorDirector('مهندس مشرف (المرحلة الثانية)');
     } else {
-      setSectorDirector('م. صلاح العربي');
+      setSectorDirector('مهندس مشرف (المرحلة الأولى)');
     }
   };
 
@@ -287,11 +287,11 @@ export const CreateReportView = ({ currentUser, onNavigateTab, onPrintReport }) 
   };
 
   const handleRestoreApprovedTargeted = () => {
-    setReportDate('2026-10-25');
-    setDayName('الأحد');
+    setReportDate('');
+    setDayName('');
     setSector('المسار العام للطريق');
-    setReportNumber('TARGET-25.10.2026');
-    setSectorDirector(currentUser?.name || 'م. عيسى الطاهر');
+    setReportNumber('');
+    setSectorDirector(currentUser?.name || 'مهندس مشرف (المرحلة الثانية)');
     setTargetedSections(initialTargetedWorksSections.map(s => ({
       ...s,
       workItems: s.workItems.map(w => ({ ...w })),
@@ -299,7 +299,7 @@ export const CreateReportView = ({ currentUser, onNavigateTab, onPrintReport }) 
     })));
     setStatusMessage({
       type: 'success',
-      text: 'تمت استعادة كافة البيانات المعتمدة لتقرير الأعمال المستهدفة ليوم الأحد 25-10-2026 بنجاح!'
+      text: 'تم تفريغ الحقول وتجهيز نموذج الأعمال المستهدفة لإدخال بيانات جديدة!'
     });
   };
 
@@ -560,7 +560,7 @@ export const CreateReportView = ({ currentUser, onNavigateTab, onPrintReport }) 
         createdByName: currentUser?.name || 'جهاز الإشراف والمتابعة',
         uploadedBy: currentUser?.name || 'جهاز الإشراف والمتابعة',
         status: 'approved',
-        approvedBy: 'م. عبدالرحمن الأنصاري (مدير المشروع)',
+        approvedBy: 'مدير المشروع',
         fuelItems: validFuel.map((r, idx) => ({
           index: idx + 1,
           location: r.location.trim(),
@@ -693,7 +693,7 @@ export const CreateReportView = ({ currentUser, onNavigateTab, onPrintReport }) 
         }
         setStatusMessage({ 
           type: 'success', 
-          text: `تم حفظ التقرير وإرساله رسمياً لكافة أعضاء جهاز الإشراف (م. عبدالرحمن الأنصاري، م. عبدالسلام ابريكاو، م. صالح حماد، م. صلاح العربي، م. عيسى الطاهر) بنجاح!` 
+          text: `تم حفظ التقرير وإرساله رسمياً لكافة أعضاء جهاز الإشراف بنجاح!` 
         });
       }
     } catch (error) {
@@ -722,8 +722,8 @@ export const CreateReportView = ({ currentUser, onNavigateTab, onPrintReport }) 
         reportType: reportCategory === 'fuel' ? 'تقرير وقود يومي' : (reportCategory === 'targeted' ? 'تقرير الأعمال المستهدفة' : 'تقرير أعمال الطريق اليومي'),
         date: new Date().toISOString(),
         sector: sector || (reportCategory === 'fuel' ? 'محطات وصهاريج الوقود' : (isSecB ? 'المرحلة الثانية' : 'المرحلة الأولى')),
-        sectorDirector: sectorDirector || 'م. صلاح العربي',
-        ownerRepresentative: ownerRepresentative || 'م. عبدالرحمن الأنصاري'
+        sectorDirector: sectorDirector || 'مهندس مشرف (المرحلة الأولى)',
+        ownerRepresentative: ownerRepresentative || 'مدير المشروع'
       };
     }
     setIsForwarding(true);
@@ -778,7 +778,7 @@ export const CreateReportView = ({ currentUser, onNavigateTab, onPrintReport }) 
 
       setShowForwardModal(false);
       const recipientText = isAll 
-        ? 'كافة أعضاء جهاز الإشراف (م. عبدالرحمن الأنصاري، م. عبدالسلام ابريكاو، م. صالح حماد، م. صلاح العربي، م. عيسى الطاهر)' 
+        ? 'كافة أعضاء جهاز الإشراف (مدير المشروع، رئيس جهاز الإشراف، مسؤول الجودة، مهندسو المرحلتين)' 
         : recipients[0].name;
 
       setStatusMessage({ 
@@ -849,7 +849,7 @@ export const CreateReportView = ({ currentUser, onNavigateTab, onPrintReport }) 
           <div>
             <h1 style={{ margin: 0, fontSize: '1.35rem', fontWeight: 900, color: '#ffffff' }}>
               {reportCategory === 'executive'
-                ? 'استمارة تقرير الموقف التنفيذي (360 كم)'
+                ? 'استمارة تقرير الموقف التنفيذي'
                 : reportCategory === 'fuel' 
                 ? 'إنشاء تقرير كميات الوقود اليومية' 
                 : reportCategory === 'targeted'
@@ -860,7 +860,7 @@ export const CreateReportView = ({ currentUser, onNavigateTab, onPrintReport }) 
             </h1>
             <p style={{ margin: '0.2rem 0 0', fontSize: '0.85rem', color: '#f8fafc' }}>
               {reportCategory === 'executive'
-                ? 'توثيق وتعديل بيانات الموقف التنفيذي الفني والمالي للمشروع (360 كم)'
+                ? 'توثيق وتعديل بيانات الموقف التنفيذي الفني والمالي'
                 : reportCategory === 'fuel'
                 ? 'توثيق الكميات المصروفة، الوارد والمخزون المتبقي بالخزانات والصهاريج اليومية'
                 : reportCategory === 'targeted'
@@ -1061,7 +1061,7 @@ export const CreateReportView = ({ currentUser, onNavigateTab, onPrintReport }) 
           }}
         >
           <Award size={17} />
-          <span>الموقف التنفيذي (360 كم)</span>
+          <span>الموقف التنفيذي</span>
         </button>
       </div>
 
@@ -1362,7 +1362,7 @@ export const CreateReportView = ({ currentUser, onNavigateTab, onPrintReport }) 
           >
             <option value="المرحلة الأولى">المرحلة الأولى (محطة 000+00 إلى 363+115)</option>
             <option value="المرحلة الثانية">المرحلة الثانية (محطة 363+115 إلى 280+226)</option>
-            <option value="المسار العام للطريق">المسار العام للطريق (360 كم)</option>
+            <option value="المسار العام للطريق">المسار العام للطريق</option>
           </select>
         </div>
 
@@ -1395,15 +1395,15 @@ export const CreateReportView = ({ currentUser, onNavigateTab, onPrintReport }) 
             <div style={{ display: 'flex', gap: '3px' }}>
               <button 
                 type="button" 
-                onClick={() => { setSectorDirector('م. صلاح العربي'); if (typeof window !== 'undefined') localStorage.setItem('system_default_sector_director', 'م. صلاح العربي'); }}
-                style={{ fontSize: '0.68rem', padding: '1px 5px', borderRadius: '4px', border: '1px solid #cbd5e1', background: sectorDirector === 'م. صلاح العربي' ? '#dbeafe' : '#fff', color: '#1e40af', cursor: 'pointer', fontWeight: 700 }}
+                onClick={() => { setSectorDirector('مهندس مشرف (المرحلة الأولى)'); if (typeof window !== 'undefined') localStorage.setItem('system_default_sector_director', 'مهندس مشرف (المرحلة الأولى)'); }}
+                style={{ fontSize: '0.68rem', padding: '1px 5px', borderRadius: '4px', border: '1px solid #cbd5e1', background: sectorDirector === 'مهندس مشرف (المرحلة الأولى)' ? '#dbeafe' : '#fff', color: '#1e40af', cursor: 'pointer', fontWeight: 700 }}
               >
                 المرحلة 1
               </button>
               <button 
                 type="button" 
-                onClick={() => { setSectorDirector('م. عيسى الطاهر'); if (typeof window !== 'undefined') localStorage.setItem('system_default_sector_director', 'م. عيسى الطاهر'); }}
-                style={{ fontSize: '0.68rem', padding: '1px 5px', borderRadius: '4px', border: '1px solid #cbd5e1', background: sectorDirector === 'م. عيسى الطاهر' ? '#dbeafe' : '#fff', color: '#0e7490', cursor: 'pointer', fontWeight: 700 }}
+                onClick={() => { setSectorDirector('مهندس مشرف (المرحلة الثانية)'); if (typeof window !== 'undefined') localStorage.setItem('system_default_sector_director', 'مهندس مشرف (المرحلة الثانية)'); }}
+                style={{ fontSize: '0.68rem', padding: '1px 5px', borderRadius: '4px', border: '1px solid #cbd5e1', background: sectorDirector === 'مهندس مشرف (المرحلة الثانية)' ? '#dbeafe' : '#fff', color: '#0e7490', cursor: 'pointer', fontWeight: 700 }}
               >
                 المرحلة 2
               </button>
@@ -1416,7 +1416,7 @@ export const CreateReportView = ({ currentUser, onNavigateTab, onPrintReport }) 
               setSectorDirector(e.target.value);
               if (typeof window !== 'undefined') localStorage.setItem('system_default_sector_director', e.target.value);
             }}
-            placeholder="اسم مدير القطاع"
+            placeholder="صفة مدير القطاع"
             style={{
               width: '100%',
               padding: '0.65rem 0.85rem',
@@ -1437,17 +1437,17 @@ export const CreateReportView = ({ currentUser, onNavigateTab, onPrintReport }) 
             <div style={{ display: 'flex', gap: '3px' }}>
               <button 
                 type="button" 
-                onClick={() => { setOwnerRepresentative('م. عبدالرحمن الأنصاري'); if (typeof window !== 'undefined') localStorage.setItem('system_default_owner_representative', 'م. عبدالرحمن الأنصاري'); }}
-                style={{ fontSize: '0.68rem', padding: '1px 5px', borderRadius: '4px', border: '1px solid #cbd5e1', background: ownerRepresentative === 'م. عبدالرحمن الأنصاري' ? '#dcfce7' : '#fff', color: '#166534', cursor: 'pointer', fontWeight: 700 }}
+                onClick={() => { setOwnerRepresentative('مدير المشروع'); if (typeof window !== 'undefined') localStorage.setItem('system_default_owner_representative', 'مدير المشروع'); }}
+                style={{ fontSize: '0.68rem', padding: '1px 5px', borderRadius: '4px', border: '1px solid #cbd5e1', background: ownerRepresentative === 'مدير المشروع' ? '#dcfce7' : '#fff', color: '#166534', cursor: 'pointer', fontWeight: 700 }}
               >
-                الأنصاري
+                مدير المشروع
               </button>
               <button 
                 type="button" 
-                onClick={() => { setOwnerRepresentative('م. عبدالسلام ابريكاو'); if (typeof window !== 'undefined') localStorage.setItem('system_default_owner_representative', 'م. عبدالسلام ابريكاو'); }}
-                style={{ fontSize: '0.68rem', padding: '1px 5px', borderRadius: '4px', border: '1px solid #cbd5e1', background: ownerRepresentative === 'م. عبدالسلام ابريكاو' ? '#ede9fe' : '#fff', color: '#5b21b6', cursor: 'pointer', fontWeight: 700 }}
+                onClick={() => { setOwnerRepresentative('رئيس جهاز الإشراف'); if (typeof window !== 'undefined') localStorage.setItem('system_default_owner_representative', 'رئيس جهاز الإشراف'); }}
+                style={{ fontSize: '0.68rem', padding: '1px 5px', borderRadius: '4px', border: '1px solid #cbd5e1', background: ownerRepresentative === 'رئيس جهاز الإشراف' ? '#ede9fe' : '#fff', color: '#5b21b6', cursor: 'pointer', fontWeight: 700 }}
               >
-                ابريكاو
+                رئيس الجهاز
               </button>
             </div>
           </div>
@@ -1458,7 +1458,7 @@ export const CreateReportView = ({ currentUser, onNavigateTab, onPrintReport }) 
               setOwnerRepresentative(e.target.value);
               if (typeof window !== 'undefined') localStorage.setItem('system_default_owner_representative', e.target.value);
             }}
-            placeholder="اسم ممثل الجهة المالكة"
+            placeholder="صفة ممثل الجهة المالكة"
             style={{
               width: '100%',
               padding: '0.65rem 0.85rem',

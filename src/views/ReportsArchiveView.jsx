@@ -17,11 +17,11 @@ import { getAllSupervisors, canonicalizeUsername, getSupervisorInfo } from '../u
 
 const OFFICIAL_ENGINEERS_FILTER_LIST = [
   { id: 'all', name: 'كافة المهندسين والمشرفين (عرض شامل)', role: 'الكل' },
-  { id: 'salah_alarabi', name: 'م. صلاح العربي', role: 'مشرف المرحلة الأولى' },
-  { id: 'issa_altahir', name: 'م. عيسى الطاهر', role: 'مشرف المرحلة الثانية' },
-  { id: 'abrikaw', name: 'م. عبدالسلام ابريكاو', role: 'رئيس جهاز الإشراف' },
-  { id: 'saleh_quality', name: 'م. صالح حماد', role: 'مسؤول الجودة' },
-  { id: 'project_manager', name: 'م. عبدالرحمن الأنصاري', role: 'مدير المشروع' }
+  { id: 'salah_alarabi', name: 'مهندس مشرف (المرحلة الأولى)', role: 'مشرف المرحلة الأولى' },
+  { id: 'issa_altahir', name: 'مهندس مشرف (المرحلة الثانية)', role: 'مشرف المرحلة الثانية' },
+  { id: 'abrikaw', name: 'رئيس جهاز الإشراف', role: 'رئيس جهاز الإشراف' },
+  { id: 'saleh_quality', name: 'مسؤول الجودة', role: 'مسؤول الجودة' },
+  { id: 'project_manager', name: 'مدير المشروع', role: 'مدير المشروع' }
 ];
 
 const getOfficialForwardList = () => [
@@ -30,7 +30,7 @@ const getOfficialForwardList = () => [
 ];
 
 export const ReportsArchiveView = ({ currentUser, onNavigateTab, initialMode = 'personal' }) => {
-  // Check authorization for General Archive (مدير المشروع + م. صالح فقط)
+  // Check authorization for General Archive (مدير المشروع ومسؤول الجودة فقط)
   const canAccessGeneral = canAccessGeneralArchive(currentUser);
 
   // Archive Mode: 'general' (الأرشيف العام لكافة التقارير) | 'personal' (أرشيف تقاريري الخاصة)
@@ -951,7 +951,7 @@ export const ReportsArchiveView = ({ currentUser, onNavigateTab, initialMode = '
             style={{ padding: '0.55rem 0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.84rem', fontWeight: 700 }}
           >
             <option value="all">كافة التقارير</option>
-            <option value="الموقف التنفيذي">الموقف التنفيذي (360 كم) 🏛️</option>
+            <option value="الموقف التنفيذي">الموقف التنفيذي 🏛️</option>
             {canAccessTwoPhaseReport(currentUser) && (
               <option value="تقرير إنجاز المرحلتين">تقرير إنجاز المرحلتين 📊</option>
             )}
@@ -1156,8 +1156,8 @@ export const ReportsArchiveView = ({ currentUser, onNavigateTab, initialMode = '
                       <td style={{ padding: '0.9rem 1.1rem' }}>
                         {(r.isExecutiveProgressReport || r.reportType === 'الموقف التنفيذي' || r.reportCategory === 'executive' || String(r.title || '').includes('تنفيذي')) ? (
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', fontSize: '0.78rem' }}>
-                            <strong style={{ color: '#0284c7' }}>إنجاز مالي: {r.overallFinancialPercentage || (r.calculations?.basicPercentage) || '71.11'}%</strong>
-                            <span style={{ color: '#475569', fontSize: '0.72rem' }}>منفذ: {Number(r.totalExecutedValue || r.calculations?.grandExecutedSum || 638329685.45).toLocaleString()} د.ل</span>
+                            <strong style={{ color: '#0284c7' }}>إنجاز مالي: {r.overallFinancialPercentage ?? (r.calculations?.basicPercentage) ?? 0}%</strong>
+                            <span style={{ color: '#475569', fontSize: '0.72rem' }}>منفذ: {Number(r.totalExecutedValue || r.calculations?.grandExecutedSum || 0).toLocaleString()} د.ل</span>
                           </div>
                         ) : Array.isArray(r.items) && r.items.length > 0 ? (
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', fontSize: '0.78rem' }}>

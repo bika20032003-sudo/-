@@ -167,7 +167,7 @@ export const CreateFuelReportModal = ({ isOpen, onClose, currentUser, onReportCr
       uploadedBy: currentUser?.name || 'جهاز الإشراف والمتابعة',
       engineer: currentUser?.name || 'جهاز الإشراف والمتابعة',
       status: 'approved',
-      approvedBy: 'م. عبدالرحمن الأنصاري (مدير المشروع)',
+      approvedBy: 'مدير المشروع',
       fuelItems: validRows.map((r, idx) => ({
         index: idx + 1,
         location: r.location.trim(),

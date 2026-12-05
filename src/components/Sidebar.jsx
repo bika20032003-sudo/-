@@ -9,12 +9,12 @@ import { fastFetch } from '../utils/apiCache.js';
 import { canAccessGeneralArchive, canAccessPeriodicReports } from '../utils/permissionUtils.js';
 
 /**
- * Role-aware sidebar with customized menus:
- * 1. م. عبدالرحمن الأنصاري: مدير المشروع
- * 2. م. عبدالسلام ابريكاو: رئيس جهاز الإشراف
- * 3. م. صالح حماد: مسؤول الجودة
- * 4. م. صلاح العربي: مهندس مشرف (المرحلة الأولى)
- * 5. م. عيسى الطاهر: مهندس مشرف (المرحلة الثانية)
+ * Role-aware sidebar with customized menus (Role Titles Only):
+ * 1. مدير المشروع
+ * 2. رئيس جهاز الإشراف
+ * 3. مسؤول الجودة
+ * 4. مهندس مشرف (المرحلة الأولى)
+ * 5. مهندس مشرف (المرحلة الثانية)
  */
 export const Sidebar = ({ 
   activeTab, 
@@ -78,7 +78,7 @@ export const Sidebar = ({
                 label: 'حساب التطوير', 
                 color: '#10b981', 
                 bg: 'rgba(16, 185, 129, 0.15)', 
-                name: currentUser?.name || 'م. حساب التطوير' 
+                name: 'حساب التطوير' 
             };
         }
         if (isProjectManager) {
@@ -86,7 +86,7 @@ export const Sidebar = ({
                 label: 'مدير المشروع', 
                 color: '#3b82f6', 
                 bg: 'rgba(59, 130, 246, 0.15)', 
-                name: currentUser?.name || 'م. عبدالرحمن الأنصاري' 
+                name: 'مدير المشروع' 
             };
         }
         if (isHeadOfSupervision) {
@@ -94,7 +94,7 @@ export const Sidebar = ({
                 label: 'رئيس جهاز الإشراف', 
                 color: '#8b5cf6', 
                 bg: 'rgba(139, 92, 246, 0.15)', 
-                name: currentUser?.name || 'م. عبدالسلام ابريكاو' 
+                name: 'رئيس جهاز الإشراف' 
             };
         }
         if (isQualityOfficer) {
@@ -102,7 +102,7 @@ export const Sidebar = ({
                 label: 'مسؤول الجودة', 
                 color: '#10b981', 
                 bg: 'rgba(16, 185, 129, 0.15)', 
-                name: currentUser?.name || 'م. صالح حماد' 
+                name: 'مسؤول الجودة' 
             };
         }
         if (isSectorA) {
@@ -110,7 +110,7 @@ export const Sidebar = ({
                 label: 'مهندس مشرف (المرحلة الأولى)', 
                 color: '#f97316', 
                 bg: 'rgba(249, 115, 22, 0.15)', 
-                name: currentUser?.name || 'م. صلاح العربي' 
+                name: 'مهندس مشرف (المرحلة الأولى)' 
             };
         }
         if (isSectorB) {
@@ -118,14 +118,14 @@ export const Sidebar = ({
                 label: 'مهندس مشرف (المرحلة الثانية)', 
                 color: '#06b6d4', 
                 bg: 'rgba(6, 182, 212, 0.15)', 
-                name: currentUser?.name || 'م. عيسى الطاهر' 
+                name: 'مهندس مشرف (المرحلة الثانية)' 
             };
         }
         return { 
             label: userRole || 'جهاز الإشراف', 
             color: '#94a3b8', 
             bg: 'rgba(148, 163, 184, 0.15)', 
-            name: currentUser?.name || 'مستخدم' 
+            name: userRole || 'مستخدم' 
         };
     };
 
@@ -166,8 +166,8 @@ export const Sidebar = ({
     // Unified navigation for ALL engineers without differentiation:
     const mainItems = [
       { id: 'dashboard', label: 'لوحة القيادة الموحدة', icon: Home },
-      { id: 'road-progress', label: 'متابعة إنجاز الطريق (360 كم)', icon: Milestone },
-      { id: 'executive-progress', label: 'الموقف التنفيذي (360 كم)', icon: Award },
+      { id: 'road-progress', label: 'متابعة إنجاز الطريق', icon: Milestone },
+      { id: 'executive-progress', label: 'الموقف التنفيذي', icon: Award },
       { id: 'ai-agent', label: 'مساعد مدير المشروع', icon: Briefcase, badge: 'تنفيذي' }
     ];
 
@@ -241,7 +241,7 @@ export const Sidebar = ({
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <div className="brand-app-title">
               <h2>إدارة أعمال الطريق</h2>
-              <h3>متابعة وتنفيذ أعمال الطريق (360 كم)</h3>
+              <h3>متابعة وتنفيذ أعمال الطريق</h3>
             </div>
           </div>
 

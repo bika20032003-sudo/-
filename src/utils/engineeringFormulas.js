@@ -1,7 +1,6 @@
 /**
  * Standard Engineering & Quantity Surveying Calculation Formulas
- * Extracted directly from certified project Excel sheets:
- * "مشروع صيانة وتطوير الطريق (360 كم)" - 29/10/2026
+ * "إدارة أعمال الطريق"
  */
 
 import { toCleanLatinDigits } from './forceLatinDigits.js';
@@ -66,7 +65,7 @@ export const calculateExecutiveItem = (contractQuantity, executedQuantity, unitR
  * Calculate grand totals for Executive Progress Report
  */
 export const calculateExecutiveTotals = (contractValRaw, basicItems = [], additionalItems = []) => {
-  const contractVal = parseCleanNumber(contractValRaw, 897665675.03);
+  const contractVal = parseCleanNumber(contractValRaw, 0);
 
   const basicExecutedSum = basicItems.reduce((acc, it) => {
     const val = it.executedValue !== undefined && it.executedValue !== '' 
@@ -105,9 +104,9 @@ export const calculateExecutiveTotals = (contractValRaw, basicItems = [], additi
 // =========================================================================
 
 export const PHASE_TARGETS = {
-  phase1: 226083, // Phase 1 Target Length in meters
-  phase2: 133787, // Phase 2 Target Length in meters
-  totalRoad: 360000 // Total Road Length: 360 km
+  phase1: 0,
+  phase2: 0,
+  totalRoad: 0
 };
 
 /**
@@ -140,11 +139,11 @@ export const calculatePhaseRow = (previousMeters, todayMeters, dailyTarget = 800
  * 4. Ready for Asphalt = MCO Spray - Asphalt Layer
  */
 export const calculateReadyToWorkPipeline = (combinedTotals = {}) => {
-  const form1 = parseCleanNumber(combinedTotals['فرمة اولي بدون اسمنت(FDR)'] || combinedTotals['فرم أولى'] || 245403, 0);
-  const fdr = parseCleanNumber(combinedTotals['طبقة إعادة التدوير (FDR)'] || combinedTotals['إعادة تدوير'] || 245383, 0);
-  const base = parseCleanNumber(combinedTotals['طبقة أساس حبيبي'] || combinedTotals['أساس حبيبي'] || 238713, 0);
-  const mco = parseCleanNumber(combinedTotals['رش طبقة التشريب (MCO)'] || combinedTotals['رش تشريب'] || 238603, 0);
-  const asphalt = parseCleanNumber(combinedTotals['طبقة الاسفلت المحسن'] || combinedTotals['اسفلت محسن'] || 236373, 0);
+  const form1 = parseCleanNumber(combinedTotals['فرمة اولي بدون اسمنت(FDR)'] || combinedTotals['فرم أولى'], 0);
+  const fdr = parseCleanNumber(combinedTotals['طبقة إعادة التدوير (FDR)'] || combinedTotals['إعادة تدوير'], 0);
+  const base = parseCleanNumber(combinedTotals['طبقة أساس حبيبي'] || combinedTotals['أساس حبيبي'], 0);
+  const mco = parseCleanNumber(combinedTotals['رش طبقة التشريب (MCO)'] || combinedTotals['رش تشريب'], 0);
+  const asphalt = parseCleanNumber(combinedTotals['طبقة الاسفلت المحسن'] || combinedTotals['اسفلت محسن'], 0);
 
   return {
     fdrReady: Math.max(0, form1 - fdr), // منفذ فرمة أولى وغير منفذ فرمة ثانية
@@ -155,18 +154,15 @@ export const calculateReadyToWorkPipeline = (combinedTotals = {}) => {
 };
 
 /**
- * Calculate Remaining Quantities for both phases:
- * - Phase 1 remaining = 130 meters (جزء العبارة المنهارة)
- * - Phase 2 remaining = Phase 2 Target (133,787) - Phase 2 Executed
- * - Total remaining = Phase 1 remaining + Phase 2 remaining
+ * Calculate Remaining Quantities for both phases dynamically from input maps
  */
 export const calculateRemainingItems = (phase2ItemsMap = {}) => {
-  const p1CollapsedCulvert = 130; // 130 meters remaining in Phase 1 at the collapsed culvert
-  const p2Target = PHASE_TARGETS.phase2; // 133,787m
+  const p1CollapsedCulvert = 0;
+  const p2Target = PHASE_TARGETS.phase2;
 
   const calcRemaining = (p2Executed) => {
     const executed = parseCleanNumber(p2Executed, 0);
-    const p2Rem = Math.max(0, p2Target - executed);
+    const p2Rem = p2Target > 0 ? Math.max(0, p2Target - executed) : 0;
     const totalRem = p1CollapsedCulvert + p2Rem;
     return {
       phase1: p1CollapsedCulvert.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
@@ -175,19 +171,19 @@ export const calculateRemainingItems = (phase2ItemsMap = {}) => {
     };
   };
 
-  const form1Rem = calcRemaining(phase2ItemsMap['فرمة اولي بدون اسمنت(FDR)'] || 19320);
-  const fdrRem = calcRemaining(phase2ItemsMap['طبقة إعادة التدوير (FDR)'] || 19300);
-  const baseRem = calcRemaining(phase2ItemsMap['طبقة أساس حبيبي'] || 12630);
-  const mcoRem = calcRemaining(phase2ItemsMap['رش طبقة التشريب (MCO)'] || 12520);
-  const asphRem = calcRemaining(phase2ItemsMap['طبقة الاسفلت المحسن'] || 10290);
+  const form1Rem = calcRemaining(phase2ItemsMap['فرمة اولي بدون اسمنت(FDR)'] || 0);
+  const fdrRem = calcRemaining(phase2ItemsMap['طبقة إعادة التدوير (FDR)'] || 0);
+  const baseRem = calcRemaining(phase2ItemsMap['طبقة أساس حبيبي'] || 0);
+  const mcoRem = calcRemaining(phase2ItemsMap['رش طبقة التشريب (MCO)'] || 0);
+  const asphRem = calcRemaining(phase2ItemsMap['طبقة الاسفلت المحسن'] || 0);
 
   return [
-    { id: 1, group: 'A', name: 'المتبقي من الفرمة الأولى', ...form1Rem, notes: 'جزء العبارة المنهارة' },
-    { id: 2, group: 'A', name: 'المتبقي من الفرمة الثانية', ...fdrRem, notes: 'جزء العبارة المنهارة' },
+    { id: 1, group: 'A', name: 'المتبقي من الفرمة الأولى', ...form1Rem, notes: '' },
+    { id: 2, group: 'A', name: 'المتبقي من الفرمة الثانية', ...fdrRem, notes: '' },
     { id: 3, group: 'A', name: 'المتبقي من الأساس', ...baseRem, notes: '' },
     { id: 4, group: 'B', name: 'المتبقي من طبقة التشريب', ...mcoRem, notes: '' },
     { id: 5, group: 'B', name: 'المتبقي من الاسفلت', ...asphRem, notes: '' },
-    { id: 6, group: 'B', name: 'طول الطريق الخدمي العامل', phase1: '', phase2: '', total: '9,030.00', notes: 'كيلومتر' },
+    { id: 6, group: 'B', name: 'طول الطريق الخدمي العامل', phase1: '', phase2: '', total: '0.00', notes: '' },
   ];
 };
 
@@ -243,10 +239,10 @@ export const CERTIFIED_RATES = {
 };
 
 export const CERTIFIED_PROJECT_META = {
-  contractValue: 897665675.030,
-  reportDate: '2026-10-29',
-  reportNumber: '093436_29.10.2026',
-  projectName: 'مشروع صيانة وتطوير الطريق بطول 360 كيلومتر',
+  contractValue: 0,
+  reportDate: '',
+  reportNumber: '',
+  projectName: 'إدارة أعمال الطريق',
   currency: 'دينار'
 };
 

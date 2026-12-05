@@ -272,7 +272,7 @@ export const AlertsView = ({ currentUser, onNavigateTab }) => {
               )}
             </div>
             <p style={{ margin: '0.35rem 0 0', fontSize: '0.85rem', color: '#cbd5e1' }}>
-              متابعة الأعطال الفورية للمعدات، تنبيهات استهلاك الديزل، واعتمادات الموقف التنفيذي (360 كم)
+              متابعة الأعطال الفورية للمعدات، تنبيهات استهلاك الديزل، واعتمادات الموقف التنفيذي
             </p>
           </div>
         </div>
@@ -976,7 +976,7 @@ export const AlertsView = ({ currentUser, onNavigateTab }) => {
                       onChange={(e) => setNewAlertForm({ ...newAlertForm, sector: e.target.value })}
                       style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.88rem', fontWeight: 700, outline: 'none', background: '#fff' }}
                     >
-                      <option value="all">كامل مسار الطريق (360 كم)</option>
+                      <option value="all">كامل مسار الطريق</option>
                       <option value="المرحلة الأولى">المرحلة الأولى (115.36 كم)</option>
                       <option value="المرحلة الثانية">المرحلة الثانية (110.92 كم)</option>
                     </select>

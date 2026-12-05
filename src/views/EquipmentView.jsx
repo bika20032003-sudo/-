@@ -10,19 +10,8 @@ import { fastFetch, clearApiCache } from '../utils/apiCache.js';
 import { EquipmentInspectionModal } from '../components/EquipmentInspectionModal';
 
 export const EquipmentView = ({ currentUser }) => {
-  // Official baseline equipment requirements for the 360 km project
-  const initialDefaultEquipment = [
-    { id: 1, name: 'ماكينة إعادة التدوير (FDR)', type: 'معدات تدوير وأساس', count: 3, operationalCount: 3, maintenanceCount: 0, phase1Count: 2, phase2Count: 1, status: 'operational', notes: 'ماكينات فرم وتأهيل طبقة الأساس والأسفلت' },
-    { id: 2, name: 'جريدر تسوية وضبط مناسيب', type: 'معدات تسوية وفرش', count: 2, operationalCount: 2, maintenanceCount: 0, phase1Count: 1, phase2Count: 1, status: 'operational', notes: 'ضبط المناسيب والميول الهندسية' },
-    { id: 3, name: 'هراس حافر غنم (دك عميق)', type: 'معدات دك ودمك', count: 3, operationalCount: 3, maintenanceCount: 0, phase1Count: 2, phase2Count: 1, status: 'operational', notes: 'دك أولي لطبقة الفرمة والأساس' },
-    { id: 4, name: 'هراس تربة ناعم (Smooth Drum)', type: 'معدات دك ودمك', count: 3, operationalCount: 3, maintenanceCount: 0, phase1Count: 2, phase2Count: 1, status: 'operational', notes: 'دمك نهائي وتثبيت السطح' },
-    { id: 5, name: 'تانك صهريج مياه', type: 'شاحنات صهريج', count: 7, operationalCount: 7, maintenanceCount: 0, phase1Count: 3, phase2Count: 3, status: 'operational', notes: 'رش وترطيب وتغذية ماكينات FDR' },
-    { id: 6, name: 'لودر تشوين ومناولة', type: 'معدات ثقيلة', count: 1, operationalCount: 1, maintenanceCount: 0, phase1Count: 1, phase2Count: 0, status: 'operational', notes: 'مناولة الركام ومواد الفرمة' },
-    { id: 7, name: 'قلابات نقل مواد وركام', type: 'شاحنات نقل', count: 1, operationalCount: 1, maintenanceCount: 0, phase1Count: 1, phase2Count: 0, status: 'operational', notes: 'نقل وتوزيع مواد الردم والأساس' },
-    { id: 8, name: 'ماسينزا رش الأسفلت (MCO)', type: 'معدات رش أسفلت', count: 1, operationalCount: 1, maintenanceCount: 0, phase1Count: 1, phase2Count: 0, status: 'operational', notes: 'رش طبقة التشريب والأسفلت السائل' },
-    { id: 9, name: 'جرار زراعي خدمي وسحب', type: 'آليات مساعدة', count: 1, operationalCount: 1, maintenanceCount: 0, phase1Count: 1, phase2Count: 0, status: 'operational', notes: 'أعمال مساعدة وسحب المعدات بالمسار' },
-    { id: 10, name: 'طاقم مساحة متكامل', type: 'أجهزة مساحة وهندسة', count: 3, operationalCount: 3, maintenanceCount: 0, phase1Count: 1, phase2Count: 1, status: 'operational', notes: 'عدد 3 طواقم مساحة (6 أفراد) لضبط المناسيب' }
-  ];
+  // Initial equipment list (starts completely empty)
+  const initialDefaultEquipment = [];
 
   const [equipmentList, setEquipmentList] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
@@ -70,12 +59,12 @@ export const EquipmentView = ({ currentUser }) => {
       maintenanceCount,
       phase1Count,
       phase2Count,
-      readinessRate: '100%',
+      readinessRate: totalCount > 0 ? `${((operationalCount / totalCount) * 100).toFixed(1)}%` : '0%',
       equipmentList: equipmentList,
       uploadedBy: 'مسؤول المعدات والآليات',
-      approvedBy: 'م. عبدالرحمن الأنصاري (مدير المشروع)',
-      sectorDirector: 'م. صلاح العربي / م. عيسى الطاهر',
-      headOfSupervision: 'م. عبدالسلام ابريكاو'
+      approvedBy: 'مدير المشروع',
+      sectorDirector: 'مهندس مشرف (المرحلة الأولى / الثانية)',
+      headOfSupervision: 'رئيس جهاز الإشراف'
     };
     setOfficialEquipmentReportForPrint(reportObj);
   };
@@ -367,7 +356,7 @@ export const EquipmentView = ({ currentUser }) => {
   const totalMaintenance = equipmentList.reduce((acc, curr) => acc + (Number(curr.maintenanceCount) || 0), 0);
   const phase1Total = equipmentList.reduce((acc, curr) => acc + (Number(curr.phase1Count) || 0), 0);
   const phase2Total = equipmentList.reduce((acc, curr) => acc + (Number(curr.phase2Count) || 0), 0);
-  const readinessRate = totalCount > 0 ? ((totalOperational / totalCount) * 100).toFixed(1) : '100.0';
+  const readinessRate = totalCount > 0 ? ((totalOperational / totalCount) * 100).toFixed(1) : '0.0';
 
   // Filtered list
   const filteredList = equipmentList.filter(item => {

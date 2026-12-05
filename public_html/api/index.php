@@ -2,14 +2,14 @@
 /**
  * ==============================================================================
  * Cloud Synchronization & Resilience REST API
- * إدارة أعمال الطريق - جهاز الإشراف والمتابعة (360 كم)
+ * إدارة أعمال الطريق - جهاز الإشراف والمتابعة
  * ==============================================================================
  * High-performance, atomic JSON backend providing real-time data persistence,
  * cross-device synchronization, and zero-configuration cPanel hosting support.
  * 
  * Project Structure:
- * - Phase 1: المرحلة الأولى (000+00 إلى 083+226 - 226.08 كم)
- * - Phase 2: المرحلة الثانية (083+226 إلى 000+360 - 133.92 كم)
+ * - Phase 1: المرحلة الأولى
+ * - Phase 2: المرحلة الثانية
  * - Operations: Road Progress (أعمال الطريق), Equipment (الآليات والمعدات), Fuel (الوقود والديزل)
  */
 
@@ -502,7 +502,7 @@ if ($path === '/' || $path === '/status' || $path === '/health') {
     $db = get_db();
     echo json_encode([
         'success' => true,
-        'app' => 'إدارة أعمال الطريق - جهاز الإشراف والمتابعة (360 كم)',
+        'app' => 'إدارة أعمال الطريق - جهاز الإشراف والمتابعة',
         'server' => 'Apache/cPanel Cloud Sync Engine',
         'status' => 'operational',
         'reportsCount' => count($db['reports'] ?? []),
@@ -592,12 +592,12 @@ if ($resource === 'dashboard') {
             return $tb <=> $ta;
         });
 
-        // Calculate Two-Phase Road Progress
+        // Calculate Two-Phase Road Progress (zero when empty)
         $roadMetersToday = 0;
-        $roadMetersTotal = 237390;
+        $roadMetersTotal = 0;
         if ($twoPhase && !empty($twoPhase['twoPhaseTotals'])) {
             $roadMetersToday = (float) ($twoPhase['twoPhaseTotals']['todayMeters'] ?? 0);
-            $roadMetersTotal = (float) ($twoPhase['twoPhaseTotals']['totalCumulativeMeters'] ?? 237390);
+            $roadMetersTotal = (float) ($twoPhase['twoPhaseTotals']['totalCumulativeMeters'] ?? 0);
         }
 
         $phase1Fuel = round($totalFuelDispatched * 0.6);
@@ -612,7 +612,7 @@ if ($resource === 'dashboard') {
             'totalEquipment' => $eqTotal,
             'activeEquipment' => $eqActive,
             'stoppedEquipment' => $eqStopped,
-            'operatingHours' => 192,
+            'operatingHours' => 0,
             'phase1Fuel' => $phase1Fuel,
             'phase2Fuel' => $phase2Fuel,
             'sectorAFuel' => $phase1Fuel, // backward compatibility alias
@@ -620,13 +620,13 @@ if ($resource === 'dashboard') {
             'recentAlerts' => array_slice($db['alerts'] ?? [], 0, 5),
             'recentReports' => array_slice($reports, 0, 10),
             'roadProgress' => [
-                'totalLength' => 360,
+                'totalLength' => 0,
                 'completedLength' => round($roadMetersTotal / 1000, 2),
-                'percentage' => round(($roadMetersTotal / 360000) * 100, 2),
+                'percentage' => 0,
                 'todayMeters' => $roadMetersToday,
-                'phase1CompletedKm' => 226.08,
-                'phase1Percentage' => 100.0,
-                'phase2Percentage' => round((($roadMetersTotal - 226083) / 133917) * 100, 1)
+                'phase1CompletedKm' => 0,
+                'phase1Percentage' => 0,
+                'phase2Percentage' => 0
             ]
         ]);
         exit;
@@ -1041,12 +1041,12 @@ function get_default_road_progress_items_php($db = [])
     $combined = $twoPhase['combinedItems'] ?? [];
 
     $itemConfigs = [
-        ['name' => 'طبقة إعادة التدوير (FDR)', 'category' => 'بنود أساسية', 'defTarget' => 800, 'p1Total' => 226083, 'p2Total' => 20420, 'p2Today' => 1220],
-        ['name' => 'رش طبقة التشريب (MCO)', 'category' => 'بنود أساسية', 'defTarget' => 800, 'p1Total' => 226083, 'p2Total' => 12520, 'p2Today' => 1150],
-        ['name' => 'طبقة الاسفلت المحسن', 'category' => 'بنود أساسية', 'defTarget' => 800, 'p1Total' => 226083, 'p2Total' => 10290, 'p2Today' => 0],
-        ['name' => 'فرمة اولي بدون اسمنت(FDR)', 'category' => 'بنود إضافية', 'defTarget' => 800, 'p1Total' => 226083, 'p2Total' => 19620, 'p2Today' => 300],
-        ['name' => 'طبقة أساس حبيبي', 'category' => 'بنود إضافية', 'defTarget' => 800, 'p1Total' => 226083, 'p2Total' => 12630, 'p2Today' => 600],
-        ['name' => 'الطريق الخدمي', 'category' => 'بنود إضافية', 'defTarget' => 800, 'p1Total' => 226213, 'p2Total' => 19320, 'p2Today' => 0]
+        ['name' => 'طبقة إعادة التدوير (FDR)', 'category' => 'بنود أساسية', 'defTarget' => 0, 'p1Total' => 0, 'p2Total' => 0, 'p2Today' => 0],
+        ['name' => 'رش طبقة التشريب (MCO)', 'category' => 'بنود أساسية', 'defTarget' => 0, 'p1Total' => 0, 'p2Total' => 0, 'p2Today' => 0],
+        ['name' => 'طبقة الاسفلت المحسن', 'category' => 'بنود أساسية', 'defTarget' => 0, 'p1Total' => 0, 'p2Total' => 0, 'p2Today' => 0],
+        ['name' => 'فرمة اولي بدون اسمنت(FDR)', 'category' => 'بنود إضافية', 'defTarget' => 0, 'p1Total' => 0, 'p2Total' => 0, 'p2Today' => 0],
+        ['name' => 'طبقة أساس حبيبي', 'category' => 'بنود إضافية', 'defTarget' => 0, 'p1Total' => 0, 'p2Total' => 0, 'p2Today' => 0],
+        ['name' => 'الطريق الخدمي', 'category' => 'بنود إضافية', 'defTarget' => 0, 'p1Total' => 0, 'p2Total' => 0, 'p2Today' => 0]
     ];
 
     $items = [];
@@ -1072,9 +1072,9 @@ function get_default_road_progress_items_php($db = [])
             'previousMeters' => $prev,
             'totalMeters' => $total,
             'dailyTarget' => $target,
-            'varianceMeters' => $today > 0 ? ($today - $target) : 0,
+            'varianceMeters' => $target > 0 && $today > 0 ? ($today - $target) : 0,
             'readyLength' => $ready,
-            'notes' => !empty($raw['notes']) ? $raw['notes'] : 'مكتملة بالكامل بالمرحلة الأولى'
+            'notes' => !empty($raw['notes']) ? $raw['notes'] : ''
         ];
     }
 
@@ -1100,9 +1100,9 @@ function get_default_road_progress_items_php($db = [])
             'previousMeters' => $prev,
             'totalMeters' => $total,
             'dailyTarget' => $target,
-            'varianceMeters' => $today - $target,
+            'varianceMeters' => $target > 0 ? ($today - $target) : 0,
             'readyLength' => $ready,
-            'notes' => !empty($raw['notes']) ? $raw['notes'] : 'منجز معتمد بالتقرير اليومي'
+            'notes' => !empty($raw['notes']) ? $raw['notes'] : ''
         ];
     }
 
@@ -1398,7 +1398,7 @@ if ($resource === 'backup') {
     if ($subId === 'export') {
         echo json_encode([
             'success' => true,
-            'app' => 'إدارة أعمال الطريق - جهاز الإشراف والمتابعة (360 كم)',
+            'app' => 'إدارة أعمال الطريق - جهاز الإشراف والمتابعة',
             'timestamp' => gmdate('Y-m-d\TH:i:s\Z'),
             'data' => $db
         ]);

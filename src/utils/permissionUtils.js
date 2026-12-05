@@ -1,7 +1,7 @@
 /**
  * Permission and Role Utilities for Supervision Agency System
  * (نظام إدارة الصلاحيات وأدوار جهاز الإشراف والمتابعة)
- * إدارة أعمال الطريق - مشروع صيانة وتطوير الطريق (360 كم)
+ * إدارة أعمال الطريق - مشروع صيانة وتطوير الطريق
  */
 
 export const isProjectManagerUser = (currentUser) => {
@@ -14,7 +14,7 @@ export const isProjectManagerUser = (currentUser) => {
     username === 'alansari' ||
     username === 'manager' ||
     role.includes('مدير المشروع') ||
-    name.includes('الأنصاري')
+    name.includes('مدير المشروع')
   );
 };
 
@@ -28,7 +28,7 @@ export const isSalehUser = (currentUser) => {
     username === 'saleh' ||
     username === 'salih_hammad' ||
     username === 'hammad' ||
-    name.includes('صالح') ||
+    name.includes('جودة') ||
     role.includes('الجودة')
   );
 };
@@ -42,7 +42,7 @@ export const isDevUser = (currentUser) => {
 
 /**
  * صلاحية الاطلاع على تقرير إنجاز المرحلتين:
- * لمدير المشروع (م. عبدالرحمن الأنصاري) والمهندس صالح فقط (مع حساب التطوير).
+ * لمدير المشروع ومسؤول الجودة فقط (مع حساب التطوير).
  */
 export const canAccessTwoPhaseReport = (currentUser) => {
   if (!currentUser) return false;
@@ -75,7 +75,7 @@ export const canAccessGeneralArchive = (currentUser) => {
 
 /**
  * صلاحية الاطلاع على قسم التقارير الأسبوعية والشهرية التجميعية (قسم عام):
- * قسم عام لمشروع الـ 360 كم متاح افتراضياً لكافة أعضاء جهاز الإشراف،
+ * قسم عام متاح افتراضياً لكافة أعضاء جهاز الإشراف،
  * ويتم تخصيص وتعديل صلاحية ظهوره من قسم الصلاحيات (UsersView).
  */
 export const canAccessPeriodicReports = (currentUser) => {
@@ -148,7 +148,7 @@ export const isReportOwnedByEngineer = (report, currentUser) => {
   // 0. حساب التطوير (Dev) يرى كافة التقارير دائماً
   if (isDevUser(currentUser)) return true;
 
-  // 0.1 تقرير الموقف التنفيذي (360 كم) وثيقة سيادية معتمدة تظهر لجميع أعضاء جهاز الإشراف في الأرشيف
+  // 0.1 تقرير الموقف التنفيذي وثيقة سيادية معتمدة تظهر لجميع أعضاء جهاز الإشراف في الأرشيف
   if (report.isExecutiveProgressReport || report.reportCategory === 'executive' || String(report.reportType || '').includes('تنفيذي') || String(report.title || '').includes('تنفيذي')) {
     return true;
   }
@@ -191,45 +191,44 @@ export const isReportOwnedByEngineer = (report, currentUser) => {
   const repSector = String(report.sector || '').toLowerCase();
   const repPhase = String(report.phase || '').toLowerCase();
 
-  // م. صلاح العربي (مشرف المرحلة الأولى - 226 كم)
-  if (username === 'salah_alarabi' || userName.includes('صلاح')) {
-    if (combinedReportAuthors.includes('صلاح') || combinedReportAuthors.includes('العربي')) return true;
-    if (repSector.includes('الأولى') || repSector.includes('الاولى') || repPhase.includes('الأولى') || repPhase.includes('الاولى') || repSector.includes('أوباري') || repSector.includes('مشترك')) {
+  // مهندس مشرف (المرحلة الأولى)
+  if (username === 'salah_alarabi' || userRole.includes('المرحلة الأولى') || userName.includes('المرحلة الأولى')) {
+    if (combinedReportAuthors.includes('المرحلة الأولى')) return true;
+    if (repSector.includes('الأولى') || repSector.includes('الاولى') || repPhase.includes('الأولى') || repPhase.includes('الاولى') || repSector.includes('مشترك')) {
       return true;
     }
   }
 
-  // م. عيسى الطاهر (مشرف المرحلة الثانية - 134 كم)
-  if (username === 'issa_altahir' || userName.includes('عيسى')) {
-    if (combinedReportAuthors.includes('عيسى') || combinedReportAuthors.includes('الطاهر')) return true;
+  // مهندس مشرف (المرحلة الثانية)
+  if (username === 'issa_altahir' || userRole.includes('المرحلة الثانية') || userName.includes('المرحلة الثانية')) {
+    if (combinedReportAuthors.includes('المرحلة الثانية')) return true;
     if (repSector.includes('الثانية') || repSector.includes('التانية') || repPhase.includes('الثانية') || repPhase.includes('التانية') || repSector.includes('مشترك')) {
       return true;
     }
   }
 
-  // م. عبدالسلام ابريكاو / م. الصالحين بريكاو (رئيس جهاز الإشراف)
-  if (username === 'abrikaw' || userName.includes('بريكاو') || userName.includes('الصالحين') || userName.includes('عبدالسلام') || userRole.includes('رئيس جهاز الإشراف')) {
-    if (combinedReportAuthors.includes('بريكاو') || combinedReportAuthors.includes('الصالحين') || combinedReportAuthors.includes('عبدالسلام') || repApprovedBy.includes('ابريكاو')) return true;
+  // رئيس جهاز الإشراف
+  if (username === 'abrikaw' || userRole.includes('رئيس جهاز الإشراف') || userName.includes('رئيس جهاز الإشراف')) {
+    if (combinedReportAuthors.includes('رئيس جهاز الإشراف') || repApprovedBy.includes('رئيس جهاز الإشراف')) return true;
     if (String(report.reportType || '').includes('إشراف') || String(report.reportType || '').includes('متابعة')) return true;
     if (report.isFuelReport || report.reportCategory === 'fuel' || String(report.reportType || '').includes('وقود')) return true;
   }
 
-  // م. صالح حماد (مسؤول الجودة)
-  if (username === 'saleh_quality' || username === 'saleh' || userName.includes('صالح') || userName.includes('حماد') || userRole.includes('جودة')) {
-    if (combinedReportAuthors.includes('صالح') || combinedReportAuthors.includes('حماد') || combinedReportAuthors.includes('الجودة')) return true;
+  // مسؤول الجودة
+  if (username === 'saleh_quality' || username === 'saleh' || userRole.includes('جودة') || userName.includes('الجودة')) {
+    if (combinedReportAuthors.includes('الجودة') || combinedReportAuthors.includes('جودة')) return true;
     if (String(report.reportType || '').includes('جودة') || String(report.materialName || '').includes('جودة') || report.isQualityReport) return true;
   }
 
-  // م. عبدالرحمن الأنصاري (مدير المشروع) - في أرشيفه الخاص يرى تقارير الإدارة والمرحلتين وكافة تقارير الوقود والموقف التنفيذي والتقارير المعتمدة منه
-  if (username === 'project_manager' || userName.includes('الأنصاري') || userName.includes('عبدالرحمن') || isProjectManagerUser(currentUser)) {
+  // مدير المشروع - في أرشيفه الخاص يرى تقارير الإدارة والمرحلتين وكافة تقارير الوقود والموقف التنفيذي والتقارير المعتمدة منه
+  if (username === 'project_manager' || isProjectManagerUser(currentUser)) {
     if (
       report.isFuelReport ||
       report.reportCategory === 'fuel' ||
       String(report.reportType || '').includes('وقود') ||
       String(report.title || '').includes('وقود') ||
-      combinedReportAuthors.includes('الأنصاري') ||
-      combinedReportAuthors.includes('عبدالرحمن') ||
-      repApprovedBy.includes('الأنصاري') ||
+      combinedReportAuthors.includes('مدير المشروع') ||
+      repApprovedBy.includes('مدير المشروع') ||
       report.createdByUsername === 'project_manager' ||
       report.isTwoPhaseProgressReport ||
       report.isExecutiveProgressReport

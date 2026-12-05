@@ -49,27 +49,30 @@ export const Navbar = ({ currentTabName, onBellClick, onMailClick, onProfileClic
         };
     }, [currentUser?.username]);
 
-    // Determine clean official name and role
+    // Determine clean official role display
     const username = currentUser?.username || '';
     const userRole = currentUser?.role || '';
 
-    let displayName = currentUser?.name || 'م. عبدالرحمن الأنصاري';
+    let displayName = userRole || currentUser?.name || 'مدير المشروع';
     let displayRole = currentUser?.title || userRole || 'جهاز الإشراف';
 
-    if (username === 'admin' || userRole.includes('مدير المشروع')) {
-      displayName = currentUser?.name || 'م. عبدالرحمن الأنصاري';
+    if (username === 'admin' || userRole.includes('حساب التطوير')) {
+      displayName = 'حساب التطوير';
+      displayRole = 'الإشراف البرمجي والنظام';
+    } else if (username === 'project_manager' || userRole.includes('مدير المشروع')) {
+      displayName = 'مدير المشروع';
       displayRole = 'مدير المشروع (جهاز الإشراف)';
     } else if (username === 'abrikaw' || userRole.includes('رئيس جهاز الإشراف')) {
-      displayName = currentUser?.name || 'م. عبدالسلام ابريكاو';
+      displayName = 'رئيس جهاز الإشراف';
       displayRole = 'رئيس جهاز الإشراف والمتابعة';
     } else if (username === 'saleh_quality' || userRole.includes('الجودة')) {
-      displayName = currentUser?.name || 'م. صالح حماد';
+      displayName = 'مسؤول الجودة';
       displayRole = 'مسؤول الجودة والمختبر';
     } else if (username === 'salah_alarabi' || (userRole.includes('مشرف') && (userRole.includes('A') || userRole.includes('الأولى') || (currentUser?.sector || '').includes('A') || (currentUser?.sector || '').includes('الأولى')))) {
-      displayName = currentUser?.name || 'م. صلاح العربي';
+      displayName = 'مهندس مشرف (المرحلة الأولى)';
       displayRole = 'مهندس مشرف - المرحلة الأولى';
     } else if (username === 'issa_altahir' || (userRole.includes('مشرف') && (userRole.includes('B') || userRole.includes('الثانية') || (currentUser?.sector || '').includes('B') || (currentUser?.sector || '').includes('الثانية')))) {
-      displayName = currentUser?.name || 'م. عيسى الطاهر';
+      displayName = 'مهندس مشرف (المرحلة الثانية)';
       displayRole = 'مهندس مشرف - المرحلة الثانية';
     }
 

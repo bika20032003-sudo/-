@@ -2,13 +2,13 @@
 // System Sections Definition for Permission Control
 export const ALL_SYSTEM_SECTIONS = [
   { id: 'dashboard', label: 'لوحة القيادة الموحدة (الافتراضية الموحدة لكافة المهندسين)', desc: 'مؤشرات الإنجاز التنفيذي العام والمخططات البيانية' },
-  { id: 'road-progress', label: 'متابعة إنجاز الطريق (360 كم)', desc: 'تفاصيل طبقات الرصف ومسافات المحطات الميدانية' },
-  { id: 'executive-progress', label: 'الموقف التنفيذي (360 كم)', desc: 'الموقف المالي وجداول الكميات والأسعار المعتمدة' },
+  { id: 'road-progress', label: 'متابعة إنجاز الطريق', desc: 'تفاصيل طبقات الرصف ومسافات المحطات الميدانية' },
+  { id: 'executive-progress', label: 'الموقف التنفيذي', desc: 'الموقف المالي وجداول الكميات والأسعار المعتمدة' },
   { id: 'create-report', label: 'إنشاء تقرير جديد', desc: 'إدخال التقارير اليومية ومحاضر الميدان' },
-  { id: 'periodic-reports', label: 'التقارير الأسبوعية والشهرية (قسم عام)', desc: 'تجميع دوري شامل لأعمال الـ 360 كم (يتم تحديد صلاحية ظهوره لكل مستخدم هنا)' },
+  { id: 'periodic-reports', label: 'التقارير الأسبوعية والشهرية (قسم عام)', desc: 'تجميع دوري شامل لأعمال الطريق (يتم تحديد صلاحية ظهوره لكل مستخدم هنا)' },
   { id: 'targeted-works', label: 'الأعمال المستهدفة', desc: 'بيان الأعمال اليومية المستهدفة والآليات المطلوبة' },
   { id: 'upload-reports', label: 'رفع ومعالجة التقارير', desc: 'استيراد التقارير وملفات الإكسل والوثائق' },
-  { id: 'general-archive', label: 'الأرشيف العام للمشروع (خاص بمدير المشروع وم. صالح)', desc: 'السجل الشامل الموحد لكافة تقارير المشروع الصادرة عن جميع المهندسين' },
+  { id: 'general-archive', label: 'الأرشيف العام للمشروع (مدير المشروع ومسؤول الجودة)', desc: 'السجل الشامل الموحد لكافة تقارير المشروع الصادرة عن جميع المشرفين' },
   { id: 'reports-archive', label: 'الأرشيف الخاص بالمهندس', desc: 'السجل المستقل والخاص بتقارير المهندس المعتمدة' },
   { id: 'fuel', label: 'إدارة الوقود', desc: 'وارد ومنصرف المحروقات والخزانات الميدانية' },
   { id: 'equipment', label: 'سجل المعدات والآليات', desc: 'سجل حصر الآليات الميدانية والتقرير الرسمي' },
@@ -438,7 +438,7 @@ export const UsersView = ({ currentUser }) => {
               </span>
             </div>
             <p style={{ margin: '0.35rem 0 0', fontSize: '0.85rem', color: '#cbd5e1' }}>
-              إدارة حسابات الإشراف والمتابعة الميدانية لنظام إدارة أعمال الطريق (360 كم)، توزيع الصلاحيات وكلمات المرور
+              إدارة حسابات الإشراف والمتابعة الميدانية لنظام إدارة أعمال الطريق، توزيع الصلاحيات وكلمات المرور
             </p>
           </div>
         </div>
@@ -570,20 +570,20 @@ export const UsersView = ({ currentUser }) => {
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.6rem' }}>
               <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: '#2563eb', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: '1rem', flexShrink: 0 }}>
-                أ
+                م
               </div>
               <div>
                 <strong style={{ fontSize: '0.92rem', color: '#1e3a8a', display: 'block' }}>
-                  م. عبدالرحمن الأنصاري
+                  مدير المشروع
                 </strong>
-                <span style={{ fontSize: '0.74rem', color: '#2563eb', fontWeight: 800 }}>مدير عام المشروع</span>
+                <span style={{ fontSize: '0.74rem', color: '#2563eb', fontWeight: 800 }}>الإدارة العامة والاعتماد</span>
               </div>
             </div>
             <p style={{ margin: '0 0 0.65rem', fontSize: '0.76rem', color: '#475569', lineHeight: 1.4 }}>
               القيادة الاستراتيجية العامة، الاعتماد المالي النهائي، صلاحيات النظام الشاملة.
             </p>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid #e2e8f0', paddingTop: '0.5rem', fontSize: '0.74rem' }}>
-              <span style={{ color: '#64748b' }}>كامل المسار (360 كم)</span>
+              <span style={{ color: '#64748b' }}>كامل المسار</span>
               <span style={{ color: '#2563eb', fontWeight: 800 }}>✓ إدارة واعتماد</span>
             </div>
           </div>
@@ -599,13 +599,13 @@ export const UsersView = ({ currentUser }) => {
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.6rem' }}>
               <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: '#7c3aed', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: '1rem', flexShrink: 0 }}>
-                إ
+                ر
               </div>
               <div>
                 <strong style={{ fontSize: '0.92rem', color: '#5b21b6', display: 'block' }}>
-                  م. عبدالسلام ابريكاو
+                  رئيس جهاز الإشراف
                 </strong>
-                <span style={{ fontSize: '0.74rem', color: '#7c3aed', fontWeight: 800 }}>رئيس جهاز الإشراف</span>
+                <span style={{ fontSize: '0.74rem', color: '#7c3aed', fontWeight: 800 }}>رئاسة جهاز الإشراف والمتابعة</span>
               </div>
             </div>
             <p style={{ margin: '0 0 0.65rem', fontSize: '0.76rem', color: '#475569', lineHeight: 1.4 }}>
@@ -628,11 +628,11 @@ export const UsersView = ({ currentUser }) => {
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.6rem' }}>
               <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: '#059669', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: '1rem', flexShrink: 0 }}>
-                ح
+                ج
               </div>
               <div>
                 <strong style={{ fontSize: '0.92rem', color: '#065f46', display: 'block' }}>
-                  م. صالح حماد
+                  مسؤول الجودة
                 </strong>
                 <span style={{ fontSize: '0.74rem', color: '#059669', fontWeight: 800 }}>مسؤول الجودة والمختبر</span>
               </div>
@@ -657,20 +657,20 @@ export const UsersView = ({ currentUser }) => {
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.6rem' }}>
               <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: '#ea580c', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: '1rem', flexShrink: 0 }}>
-                ع
+                1
               </div>
               <div>
                 <strong style={{ fontSize: '0.92rem', color: '#9a3412', display: 'block' }}>
-                  م. صلاح العربي
+                  مهندس مشرف (المرحلة الأولى)
                 </strong>
                 <span style={{ fontSize: '0.74rem', color: '#ea580c', fontWeight: 800 }}>مشرف المرحلة الأولى</span>
               </div>
             </div>
             <p style={{ margin: '0 0 0.65rem', fontSize: '0.76rem', color: '#475569', lineHeight: 1.4 }}>
-              الإشراف الميداني اليومي، تقارير المرحلة الأولى (226 كم)، ومتابعة الوقود والآليات.
+              الإشراف الميداني اليومي، تقارير المرحلة الأولى، ومتابعة الوقود والآليات.
             </p>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid #e2e8f0', paddingTop: '0.5rem', fontSize: '0.74rem' }}>
-              <span style={{ color: '#64748b' }}>المرحلة الأولى (226 كم)</span>
+              <span style={{ color: '#64748b' }}>المرحلة الأولى</span>
               <span style={{ color: '#ea580c', fontWeight: 800 }}>✓ إشراف المرحلة</span>
             </div>
           </div>
@@ -686,20 +686,20 @@ export const UsersView = ({ currentUser }) => {
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.6rem' }}>
               <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: '#0d9488', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: '1rem', flexShrink: 0 }}>
-                ط
+                2
               </div>
               <div>
                 <strong style={{ fontSize: '0.92rem', color: '#115e59', display: 'block' }}>
-                  م. عيسى الطاهر
+                  مهندس مشرف (المرحلة الثانية)
                 </strong>
                 <span style={{ fontSize: '0.74rem', color: '#0d9488', fontWeight: 800 }}>مشرف المرحلة الثانية</span>
               </div>
             </div>
             <p style={{ margin: '0 0 0.65rem', fontSize: '0.76rem', color: '#475569', lineHeight: 1.4 }}>
-              الإشراف الميداني اليومي، تقارير المرحلة الثانية (134 كم)، ومتابعة الوقود والآليات.
+              الإشراف الميداني اليومي، تقارير المرحلة الثانية، ومتابعة الوقود والآليات.
             </p>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid #e2e8f0', paddingTop: '0.5rem', fontSize: '0.74rem' }}>
-              <span style={{ color: '#64748b' }}>المرحلة الثانية (134 كم)</span>
+              <span style={{ color: '#64748b' }}>المرحلة الثانية</span>
               <span style={{ color: '#0d9488', fontWeight: 800 }}>✓ إشراف المرحلة</span>
             </div>
           </div>
@@ -927,7 +927,7 @@ export const UsersView = ({ currentUser }) => {
                           color: '#334155'
                         }}>
                           <MapPin size={14} color="#64748b" />
-                          <span>{user.sector === 'all' ? 'كامل مسار الطريق (360 كم)' : user.sector}</span>
+                          <span>{user.sector === 'all' ? 'كامل مسار الطريق' : user.sector}</span>
                         </span>
                       </td>
 

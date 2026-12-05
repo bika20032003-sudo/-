@@ -4,13 +4,13 @@ export const DEFAULT_GEMINI_API_KEY = getDefaultApiKey();
 
 /**
  * مساعد مدير المشروع - محرك الذكاء الاصطناعي والتحليل الهندسي والتنفيذي
- * إدارة أعمال الطريق - جهاز الإشراف والمتابعة (360 كم)
+ * إدارة أعمال الطريق - جهاز الإشراف والمتابعة
  * 
  * المزايا المدعومة:
  * 1. الربط الحي والمباشر مع كامل تقارير المنظومة وأرشيف المستندات والمراسلات الإدارية والفنية.
- * 2. الموقف المالي المعتمد (71.11%)، تقدم أعمال الطريق (المرحلة الأولى 226.08 كم والمرحلة الثانية 133.92 كم)، ومخزون الوقود.
+ * 2. متابعة الموقف المالي والتنفيذي، تقدم أعمال الطريق للمرحلتين الأولى والثانية، ومخزون الوقود.
  * 3. قراءة وتحليل وفحص الملفات المرفوعة (XLSX, XLS, CSV, PDF, TXT, Images).
- * 4. توليد المقالات التقريرية والموجزات الاستراتيجية المباشرة لمدير المشروع (م. عبدالرحمن الأنصاري).
+ * 4. توليد المقالات التقريرية والموجزات الاستراتيجية المباشرة لمدير المشروع.
  * 5. دعم كامل للعمل السحابي عبر Gemini والعمل المدمج دون إنترنت (Offline NLP Rule-Engine).
  */
 
@@ -140,12 +140,12 @@ export function getLiveSystemContext() {
   // حساب المجاميع المالية المعتمدة
   const basicItems = executive.basicItems || [];
   const additionalItems = executive.additionalItems || [];
-  const contractVal = parseCleanNumber(executive.contractValue, 897665675.03);
+  const contractVal = parseCleanNumber(executive.contractValue, 0);
   const basicExecutedSum = basicItems.reduce((acc, it) => acc + parseCleanNumber(it.executedValue, 0), 0);
   const additionalExecutedSum = additionalItems.reduce((acc, it) => acc + parseCleanNumber(it.executedValue, 0), 0);
   const grandExecutedSum = basicExecutedSum + additionalExecutedSum;
   const remainingContractVal = Math.max(0, contractVal - grandExecutedSum);
-  const financialProgressPct = contractVal > 0 ? ((grandExecutedSum / contractVal) * 100).toFixed(2) : '71.11';
+  const financialProgressPct = contractVal > 0 ? ((grandExecutedSum / contractVal) * 100).toFixed(2) : '0.00';
 
   // حساب كميات الوقود المتوفرة بالخزانات
   const tank107 = fuelData?.tank107Balance ? Number(fuelData.tank107Balance) : (fuelData?.site107Remaining ? Number(fuelData.site107Remaining) : 0);
@@ -162,8 +162,8 @@ export function getLiveSystemContext() {
     additionalExecutedSum,
     basicItems,
     additionalItems,
-    executiveDate: executive.reportDate || '2026-10-29',
-    reportNumber: executive.reportNumber || '093436_29.10.2026',
+    executiveDate: executive.reportDate || '—',
+    reportNumber: executive.reportNumber || '—',
     twoPhase,
     fuelData,
     tank107,
@@ -187,17 +187,17 @@ export function getLiveSystemContext() {
     supervisoryTasksCount: supervisoryTasks.length,
     pendingTasksCount: supervisoryTasks.filter(t => t.status === 'pending').length,
     pipeline: {
-      asphaltReadyMeters: 2230.00,
-      mcoReadyMeters: 110.00,
-      baseReadyMeters: 6670.00,
-      fdrReadyMeters: 20.00,
-      serviceRoadMeters: 9030.00
+      asphaltReadyMeters: 0,
+      mcoReadyMeters: 0,
+      baseReadyMeters: 0,
+      fdrReadyMeters: 0,
+      serviceRoadMeters: 0
     },
-    phaseOneLengthKm: 226.08,
-    phaseOneCompletionPct: '99.94%',
-    phaseTwoLengthKm: 133.92,
-    equipmentCount: 25,
-    equipmentReadiness: '100%'
+    phaseOneLengthKm: 0,
+    phaseOneCompletionPct: '0%',
+    phaseTwoLengthKm: 0,
+    equipmentCount: 0,
+    equipmentReadiness: '0%'
   };
 }
 
@@ -333,7 +333,7 @@ export async function parseUploadedFile(file) {
 }
 
 /**
- * توليد مقالة تقريرية شاملة استراتيجية لمدير المشروع (م. عبدالرحمن الأنصاري)
+ * توليد مقالة تقريرية شاملة استراتيجية لمدير المشروع
  * تربط التقارير، الأرشيف، المراسلات، وأعمال الطريق والوقود
  */
 export function generateExecutiveBriefingArticle(ctx = getLiveSystemContext()) {
@@ -346,9 +346,9 @@ export function generateExecutiveBriefingArticle(ctx = getLiveSystemContext()) {
     ? `رقم: \`${ctx.latestReport.reportNumber || ctx.latestReport.id}\` بتأريخ \`${ctx.latestReport.dateFormatted || ctx.latestReport.date || '—'}\` بإشراف (\`${ctx.latestReport.engineer || ctx.latestReport.supervisor || 'المشرف الميداني'}\`)`
     : 'لا توجد تقارير مسجلة اليوم قيد الأرشفة';
 
-  return `📰 **المقالة التقريرية الشاملة لمدير المشروع: المستجدات الهندسية والميدانية المعتمدة**
-*إدارة أعمال الطريق (360 كم)*
-**الموجه إليه:** سعادة المهندس / **عبدالرحمن الأنصاري** (مدير المشروع) المحترم
+  return `📰 **المقالة التقريرية الشاملة لمدير المشروع: المستجدات الهندسية والميدانية**
+*إدارة أعمال الطريق*
+**الموجه إليه:** **مدير المشروع** المحترم
 **الجهة:** مكتب الإشراف والمتابعة الميدانية - إدارة أعمال الطريق
 **تاريخ اعتماد الموقف:** ${ctx.executiveDate} (المرجع التعاقدي: \`${ctx.reportNumber}\`)
 
@@ -368,8 +368,8 @@ export function generateExecutiveBriefingArticle(ctx = getLiveSystemContext()) {
 • **نسبة الإنجاز المالي العام المعتمدة:** \`${ctx.financialProgressPct}%\`
 • **إجمالي القيمة المنفذة الفعلية:** \`${fmt(ctx.grandExecutedSum)} د.ل\` من أصل قيمة العقد البالغة \`${fmt(ctx.contractVal)} د.ل\`.
 • **المتبقي المالي من العقد:** \`${fmt(ctx.remainingContractVal)} د.ل\`.
-• **المرحلة الأولى (226.08 كم):** منجزة بنسبة تتجاوز \`${ctx.phaseOneCompletionPct}\` (منجز \`226,083.41 م.ط\`).
-• **المرحلة الثانية (133.92 كم):** جارية ومستهدفة بتركيز فرق العمل ومعدات الرصف.
+• **المرحلة الأولى:** نسبة الإنجاز المسجلة \`${ctx.phaseOneCompletionPct}\`.
+• **المرحلة الثانية:** تُحدّث بياناتها مباشرة من التقارير اليومية.
 
 ---
 
@@ -640,13 +640,13 @@ export function processLocalQuery(queryText, attachedFile = null) {
   ) {
     return {
       type: 'executive_summary',
-      title: 'ملخص الموقف التنفيذي والمالي المعتمد للمشروع',
-      content: `📌 **الموقف التنفيذي المالي لإدارة أعمال الطريق (360 كم):**
+      title: 'ملخص الموقف التنفيذي والمالي',
+      content: `📌 **الموقف التنفيذي المالي لإدارة أعمال الطريق:**
 • **قيمة العقد الكلية:** \`${fmt(ctx.contractVal)} د.ل\`
 • **إجمالي المنفذ المالي الفعلي:** \`${fmt(ctx.grandExecutedSum)} د.ل\`
 • **نسبة الإنجاز المالي العام:** \`${ctx.financialProgressPct}%\`
 • **المتبقي المالي من العقد:** \`${fmt(ctx.remainingContractVal)} د.ل\`
-• **إجمالي البنود الأساسية:** \`${fmt(ctx.basicExecutedSum)} د.ل\` (${((ctx.basicExecutedSum / ctx.contractVal) * 100).toFixed(2)}%)
+• **إجمالي البنود الأساسية:** \`${fmt(ctx.basicExecutedSum)} د.ل\` (${ctx.contractVal > 0 ? ((ctx.basicExecutedSum / ctx.contractVal) * 100).toFixed(2) : '0.00'}%)
 • **إجمالي البنود الإضافية:** \`${fmt(ctx.additionalExecutedSum)} د.ل\`
 • **تاريخ الاعتماد الرسمي:** \`${ctx.executiveDate}\` (المرجع: \`${ctx.reportNumber}\`)`,
       actionTab: 'executive-progress',
@@ -788,14 +788,14 @@ export function processLocalQuery(queryText, attachedFile = null) {
   return {
     type: 'general_help',
     title: 'مرحباً بك! أنا مساعد مدير المشروع',
-    content: `👋 مرحباً بك يا باشمهندس! أنا **مساعد مدير المشروع** المعتمد لنظام إدارة أعمال الطريق (360 كم).
+    content: `👋 مرحباً بك يا باشمهندس! أنا **مساعد مدير المشروع** المعتمد لنظام إدارة أعمال الطريق.
 
 أنا مربوط لحظياً بكافة قواعد بيانات المنظومة، وأرشيف التقارير، والمراسلات الرسمية:
 1. 📰 **الموجز التنفيذي لمدير المشروع:** صياغة تقرير شامل يرصد الإنجاز، التقارير، والمهام.
 2. 📁 **أرشيف وتقارير المنظومة:** رصد \`${ctx.reportsCount} تقريراً مؤرشفاً\` والبحث فيها ومتابعتها.
 3. 📬 **المراسلات والتوجيهات الإدارية:** فحص صندوق البريد، والمراسلات الواردة غير المقروءة (\`${ctx.unreadMessagesCount}\`).
-4. 🛣️ **تقدم أعمال الطريق والتتابع الإنشائي:** متابعة المرحلة الأولى (226.08 كم) والمرحلة الثانية (133.92 كم).
-5. ⛽ **إدارة المحروقات وأرصدة الوقود:** فحص صهاريج نقطة 107 ونقطة 240 (\`${fmt(ctx.totalRemainingFuel, 0)} لتر\`).
+4. 🛣️ **تقدم أعمال الطريق والتتابع الإنشائي:** متابعة المرحلة الأولى والمرحلة الثانية.
+5. ⛽ **إدارة المحروقات وأرصدة الوقود:** فحص صهاريج المواقع (\`${fmt(ctx.totalRemainingFuel, 0)} لتر\`).
 6. 📎 **فحص وتحليل المستندات:** رفع ملفات الإكسل (XLSX) والصور لتحليلها ومطابقتها فورياً.
 
 **كيف يمكنني مساعدتك في مهام إدارة المشروع اليوم؟**`,
@@ -840,8 +840,8 @@ export async function callGeminiCloudAgent(apiKey, userMessage, conversationHist
     ).join('\n');
   }
 
-  const systemPrompt = `أنت "مساعد مدير المشروع" (Project Manager Assistant) لنظام إدارة أعمال الطريق بطول 360 كم (مكتب الإشراف والمتابعة الميدانية).
-أنت المساعد التنفيذي والاستشاري الأيمن لسعادة مدير المشروع م. عبدالرحمن الأنصاري، ورئيس جهاز الإشراف م. عبدالسلام ابريكاو.
+  const systemPrompt = `أنت "مساعد مدير المشروع" (Project Manager Assistant) لنظام إدارة أعمال الطريق (مكتب الإشراف والمتابعة الميدانية).
+أنت المساعد التنفيذي والاستشاري الأيمن لمدير المشروع ورئيس جهاز الإشراف.
 تتحدث باللغة العربية بأسلوب تنفيذي هندسي رصين وواضح، وتستخدم دائماً الأرقام الإنجليزية (0-9).
 
 أنت مربوط لحظياً ومباشرة بكافة بيانات المنظومة الحية:
@@ -856,20 +856,13 @@ ${recentReportsSummary}
 - أحدث المراسلات:
 ${recentMessagesSummary}
 
-3. البيانات التعاقدية والتنفيذية للمشروع:
-- قيمة العقد الإجمالية: 897,665,675.030 دينار ليبي
-- المنفذ المالي الإجمالي: 638,329,685.46 دينار ليبي (نسبة الإنجاز المالي 71.11%)
-- المتبقي المالي للعقد: 165,017,453.72 د.ل
-- التقسيم الرسمي للمشروع: المرحلة الأولى (من كم 0+000 إلى كم 226+083 بطول 226.08 كم ونسبة إنجازها 99.94%)، والمرحلة الثانية (من كم 226+083 إلى كم 360+000 بطول 133.92 كم).
-- التتابع الإنشائي الميداني (الأمتار الجاهزة للعمل):
-  * الجاهز لطبقة الأسفلت: 2,230 م.ط (مرشوش MCO)
-  * الجاهز لرش التشريب MCO: 110 م.ط
-  * الجاهز لطبقة الأساس: 6,670 م.ط
-  * الجاهز لفرمة تانية FDR: 20 م.ط
-  * طول الطريق الخدمي العامل: 9,030 م.ط
-- عائق المرحلة الأولى: المحطة 165+000 وجود عبارة منهارة تحتاج صيانة بطول 130 م.ط.
-- الوقود: خزان نقطة 107 به ${ctx.tank107} لتر، وخزان نقطة 240 به ${ctx.tank240} لتر (الإجمالي ${ctx.totalRemainingFuel} لتر ديزل).
-- أسطول المعدات والآليات: 25 آلية ومعدة ميدانية عاملة بنسبة جاهزية 100%.
+3. البيانات التعاقدية والتنفيذية المسجلة حالياً:
+- قيمة العقد الإجمالية: ${fmt(ctx.contractVal, 3)} دينار ليبي
+- المنفذ المالي الإجمالي: ${fmt(ctx.grandExecutedSum)} دينار ليبي (نسبة الإنجاز المالي ${ctx.financialProgressPct}%)
+- المتبقي المالي للعقد: ${fmt(ctx.remainingContractVal)} د.ل
+- التتابع الإنشائي الميداني: يحسب تلقائياً عند توفر تقارير المرحلتين.
+- الوقود: خزان 107 به ${ctx.tank107} لتر، وخزان 240 به ${ctx.tank240} لتر (الإجمالي ${ctx.totalRemainingFuel} لتر ديزل).
+- أسطول المعدات والآليات المسجل: ${ctx.equipmentCount} آلية بنسبة جاهزية ${ctx.equipmentReadiness}.
 
 صلاحيات وقواعد الأمان:
 - لديك صلاحيات استعلامية وتحليلية شاملة لكافة التقارير والأرشيف والمراسلات والوقود وأعمال الطريق.

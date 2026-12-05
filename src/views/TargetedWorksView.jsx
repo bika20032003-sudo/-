@@ -60,27 +60,6 @@ export const TargetedWorksView = ({ currentUser, onNavigateTab }) => {
       });
       const uniqueList = Array.from(uniqueMap.values());
 
-      // Only seed defaultApprovedTargetedWorksReport if not deleted and no targeted reports exist
-      const defaultId = String(defaultApprovedTargetedWorksReport.id);
-      const defaultNum = String(defaultApprovedTargetedWorksReport.reportNumber);
-      const isDefaultDeleted = deletedIds.includes(defaultId) || deletedIds.includes(defaultNum);
-
-      const hasApproved = uniqueList.some(r => 
-        String(r.reportNumber) === defaultNum || String(r.id) === defaultId
-      );
-
-      if (!hasApproved && !isDefaultDeleted && uniqueList.length === 0) {
-        uniqueList.unshift(defaultApprovedTargetedWorksReport);
-        try {
-          const local = JSON.parse(localStorage.getItem('local_reports') || '[]');
-          const exists = local.some(r => String(r.reportNumber) === defaultNum || String(r.id) === defaultId);
-          if (!exists) {
-            local.unshift(defaultApprovedTargetedWorksReport);
-            localStorage.setItem('local_reports', JSON.stringify(local));
-          }
-        } catch (e) {}
-      }
-
       const targeted = uniqueList.filter(r => 
         r.isTargetedWorksReport || 
         r.reportType === 'تقرير الأعمال المستهدفة' ||
@@ -710,7 +689,7 @@ export const TargetedWorksView = ({ currentUser, onNavigateTab }) => {
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.4rem 0', borderBottom: '1px solid #f1f5f9' }}>
                 <span style={{ color: '#64748b' }}>ممثل الجهة المالكة:</span>
-                <span style={{ fontWeight: 800 }}>{viewDetailsReport.ownerRepresentative || 'م. عبدالرحمن الأنصاري'}</span>
+                <span style={{ fontWeight: 800 }}>{viewDetailsReport.ownerRepresentative || 'مدير المشروع'}</span>
               </div>
 
               {/* Sections summary */}

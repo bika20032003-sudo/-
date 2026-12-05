@@ -50,47 +50,47 @@ export const DashboardView = ({ onNavigateTab, currentUser }) => {
         recentAlerts: [],
         urgentIssues: [],
         tomorrowPlan: null,
-        // Road Project Progress Metrics (360 KM Project)
+        // Road Project Progress Metrics (Starts empty at 0 until user saves reports)
         executiveProgress: {
-            contractValue: 897665675.03,
-                totalExecutedValue: 638329685.46,
-                basicExecutedValue: 638329685.46,
-                additionalExecutedValue: 0,
-                remainingValue: 259335989.57,
-                overallPercentage: 71.11,
-                basicPercentage: 71.11
+            contractValue: 0,
+            totalExecutedValue: 0,
+            basicExecutedValue: 0,
+            additionalExecutedValue: 0,
+            remainingValue: 0,
+            overallPercentage: 0,
+            basicPercentage: 0
         },
         roadProgress: {
-            totalRoadLengthKm: 360.00,
-            overallPercentage: 71.11,
-            sectorAPercentage: 100.0,
-            sectorBPercentage: 10.2,
-            totalTodayMeters: 1850,
-            totalExecutedKm: 239.77,
-            remainingKm: 120.23,
+            totalRoadLengthKm: 0,
+            overallPercentage: 0,
+            sectorAPercentage: 0,
+            sectorBPercentage: 0,
+            totalTodayMeters: 0,
+            totalExecutedKm: 0,
+            remainingKm: 0,
             phase1: {
                 name: 'المرحلة الأولى',
-                lengthKm: 226.08,
-                executedKm: 226.08,
-                remainingKm: 0.00,
-                percentage: 100.0,
+                lengthKm: 0,
+                executedKm: 0,
+                remainingKm: 0,
+                percentage: 0,
                 todayMeters: 0,
-                isCompleted: true
+                isCompleted: false
             },
             phase2: {
                 name: 'المرحلة الثانية',
-                lengthKm: 133.92,
-                executedKm: 13.69,
-                remainingKm: 120.23,
-                percentage: 10.2,
-                todayMeters: 1850,
+                lengthKm: 0,
+                executedKm: 0,
+                remainingKm: 0,
+                percentage: 0,
+                todayMeters: 0,
                 isCompleted: false
             },
             layers: [
-                { name: 'إعادة التدوير (FDR)', meters: 245383, percentage: 68.2, color: '#2563eb', phase1: 100.0, phase2: 14.4 },
-                { name: 'طبقة الأساس الحبيبي', meters: 238713, percentage: 66.3, color: '#16a34a', phase1: 100.0, phase2: 9.4 },
-                { name: 'رش التشريب (MCO)', meters: 238603, percentage: 66.3, color: '#ea580c', phase1: 100.0, phase2: 9.4 },
-                { name: 'الاسفلت المحسن', meters: 236373, percentage: 65.7, color: '#7c3aed', phase1: 100.0, phase2: 7.7 }
+                { name: 'إعادة التدوير (FDR)', meters: 0, percentage: 0, color: '#2563eb', phase1: 0, phase2: 0 },
+                { name: 'طبقة الأساس الحبيبي', meters: 0, percentage: 0, color: '#16a34a', phase1: 0, phase2: 0 },
+                { name: 'رش التشريب (MCO)', meters: 0, percentage: 0, color: '#ea580c', phase1: 0, phase2: 0 },
+                { name: 'الاسفلت المحسن', meters: 0, percentage: 0, color: '#7c3aed', phase1: 0, phase2: 0 }
             ]
         },
         // Weekly Trend Data for Charting (Starts at 0 until reports are logged)
@@ -118,36 +118,35 @@ export const DashboardView = ({ onNavigateTab, currentUser }) => {
                 console.warn('Error reading stored two phase report in dashboard:', tpErr);
             }
 
-            // 2. LIVE EXECUTIVE PROGRESS (الموقف التنفيذي المالي والفني المعتمد):
-            let execOverallP = 71.11;
-            let execContractVal = 897665675.03;
-            let execTotalExecuted = 638329685.45;
-            let execBasicExecuted = 638329685.45;
-            let execAdditionalExecuted = 94318535.86;
-            let execRemainingVal = 259335989.58;
-            let execBasicP = 71.11;
+            // 2. LIVE EXECUTIVE PROGRESS (الموقف التنفيذي المالي والفني):
+            let execOverallP = 0;
+            let execContractVal = 0;
+            let execTotalExecuted = 0;
+            let execBasicExecuted = 0;
+            let execAdditionalExecuted = 0;
+            let execRemainingVal = 0;
+            let execBasicP = 0;
 
             if (typeof window !== 'undefined' && window.localStorage) {
                 try {
                     const rawExec = localStorage.getItem('executive_progress_data');
                     if (rawExec) {
                         const parsedExec = JSON.parse(rawExec);
-                        const cVal = parseFloat(String(parsedExec.contractValue || '').replace(/,/g, '')) || 897665675.03;
-                        const items = Array.isArray(parsedExec.basicItems) && parsedExec.basicItems.length > 0 ? parsedExec.basicItems : (initialExecutiveData?.basicItems || []);
+                        const cVal = parseFloat(String(parsedExec.contractValue || '').replace(/,/g, '')) || 0;
+                        const items = Array.isArray(parsedExec.basicItems) ? parsedExec.basicItems : [];
                         const bSum = items.reduce((acc, it) => acc + (parseFloat(String(it.executedValue || '').replace(/,/g, '')) || 0), 0);
-                        const aItems = Array.isArray(parsedExec.additionalItems) ? parsedExec.additionalItems : (initialExecutiveData?.additionalItems || []);
+                        const aItems = Array.isArray(parsedExec.additionalItems) ? parsedExec.additionalItems : [];
                         const aSum = aItems.reduce((acc, it) => acc + (parseFloat(String(it.executedValue || '').replace(/,/g, '')) || 0), 0);
-                        const totalExec = bSum > 0 ? bSum : 638329685.45;
+                        execContractVal = cVal;
+                        execBasicExecuted = bSum;
+                        execAdditionalExecuted = aSum;
+                        execTotalExecuted = bSum;
+                        execRemainingVal = Math.max(0, cVal - bSum);
                         if (cVal > 0 && bSum > 0) {
                             execBasicP = parseFloat(((bSum / cVal) * 100).toFixed(2));
                             execOverallP = execBasicP;
-                            execContractVal = cVal;
-                            execTotalExecuted = totalExec;
-                            execBasicExecuted = bSum;
-                            execAdditionalExecuted = aSum;
-                            execRemainingVal = Math.max(0, cVal - totalExec);
                         } else if (parsedExec.overallFinancialPercentage || parsedExec.basicPercentage) {
-                            execOverallP = parseFloat(parsedExec.overallFinancialPercentage || parsedExec.basicPercentage);
+                            execOverallP = parseFloat(parsedExec.overallFinancialPercentage || parsedExec.basicPercentage) || 0;
                             execBasicP = execOverallP;
                         }
                     }
@@ -164,20 +163,20 @@ export const DashboardView = ({ onNavigateTab, currentUser }) => {
                 roadRes = summaryRes.roadProgress;
             }
 
-            const fdrM = roadRes?.kpis?.fdr?.meters ?? 242323;
-            const fdrP = roadRes?.kpis?.fdr?.percentage ?? 67.3;
-            const asphM = roadRes?.kpis?.asphalt?.meters ?? 234243;
-            const asphP = roadRes?.kpis?.asphalt?.percentage ?? 65.1;
-            const aggM = roadRes?.kpis?.aggregateBase?.meters ?? 236493;
-            const aggP = roadRes?.kpis?.aggregateBase?.percentage ?? 65.7;
-            const mcoM = roadRes?.kpis?.mco?.meters ?? 236493;
-            const mcoP = roadRes?.kpis?.mco?.percentage ?? 65.7;
+            const fdrM = roadRes?.kpis?.fdr?.meters ?? 0;
+            const fdrP = roadRes?.kpis?.fdr?.percentage ?? 0;
+            const asphM = roadRes?.kpis?.asphalt?.meters ?? 0;
+            const asphP = roadRes?.kpis?.asphalt?.percentage ?? 0;
+            const aggM = roadRes?.kpis?.aggregateBase?.meters ?? 0;
+            const aggP = roadRes?.kpis?.aggregateBase?.percentage ?? 0;
+            const mcoM = roadRes?.kpis?.mco?.meters ?? 0;
+            const mcoP = roadRes?.kpis?.mco?.percentage ?? 0;
 
-            const secAVal = roadRes?.sectorAPercentage !== undefined ? parseFloat(roadRes.sectorAPercentage) : 100.0;
-            const secBVal = roadRes?.sectorBPercentage !== undefined ? parseFloat(roadRes.sectorBPercentage) : 8.4;
-            const execKm = roadRes?.totalExecutedKm !== undefined ? parseFloat(roadRes.totalExecutedKm) : 237.39;
-            const remKm = roadRes?.remainingKm !== undefined ? parseFloat(roadRes.remainingKm) : 122.61;
-            const todayM = roadRes?.totalTodayMeters !== undefined ? parseFloat(roadRes.totalTodayMeters) : 1980;
+            const secAVal = roadRes?.sectorAPercentage !== undefined ? parseFloat(roadRes.sectorAPercentage) : 0;
+            const secBVal = roadRes?.sectorBPercentage !== undefined ? parseFloat(roadRes.sectorBPercentage) : 0;
+            const execKm = roadRes?.totalExecutedKm !== undefined ? parseFloat(roadRes.totalExecutedKm) : 0;
+            const remKm = roadRes?.remainingKm !== undefined ? parseFloat(roadRes.remainingKm) : 0;
+            const todayM = roadRes?.totalTodayMeters !== undefined ? parseFloat(roadRes.totalTodayMeters) : 0;
 
             // 3. LIVE FUEL METRICS (مؤشرات وسجل الوقود الميداني):
             let reportsList = summaryRes?.recentReports || [];
@@ -238,8 +237,8 @@ export const DashboardView = ({ onNavigateTab, currentUser }) => {
             }
 
             // Equipment metrics
-            let eqTotal = summaryRes?.totalEquipment || 25;
-            let eqActive = summaryRes?.activeEquipment || 25;
+            let eqTotal = summaryRes?.totalEquipment || 0;
+            let eqActive = summaryRes?.activeEquipment || 0;
             let eqStopped = summaryRes?.stoppedEquipment || 0;
             if (typeof window !== 'undefined' && window.localStorage) {
                 try {
@@ -285,37 +284,37 @@ export const DashboardView = ({ onNavigateTab, currentUser }) => {
                 },
                 // 2. تقرير إنجاز المرحلتين الحي المتزامن مع واجهة إنجاز المرحلتين:
                 roadProgress: {
-                    totalRoadLengthKm: 360.00,
-                    overallPercentage: execOverallP || roadRes?.overallPercentage || 71.11,
-                    sectorAPercentage: roadRes?.phase1?.percentage || secAVal || 100.0,
-                    sectorBPercentage: roadRes?.phase2?.percentage || secBVal || 10.2,
-                    totalExecutedKm: roadRes?.totalExecutedKm || execKm,
-                    remainingKm: roadRes?.remainingKm || remKm,
+                    totalRoadLengthKm: 0,
+                    overallPercentage: execOverallP || roadRes?.overallPercentage || 0,
+                    sectorAPercentage: roadRes?.phase1?.percentage ?? secAVal ?? 0,
+                    sectorBPercentage: roadRes?.phase2?.percentage ?? secBVal ?? 0,
+                    totalExecutedKm: roadRes?.totalExecutedKm ?? execKm ?? 0,
+                    remainingKm: roadRes?.remainingKm ?? remKm ?? 0,
                     totalTodayMeters: roadRes?.totalTodayMeters !== undefined ? roadRes.totalTodayMeters : todayM,
                     phase1: roadRes?.phase1 || {
                         name: 'المرحلة الأولى',
-                        lengthKm: 226.08,
-                        executedKm: 226.08,
-                        remainingKm: 0.00,
-                        percentage: 100.0,
+                        lengthKm: 0,
+                        executedKm: 0,
+                        remainingKm: 0,
+                        percentage: 0,
                         todayMeters: 0,
-                        isCompleted: true
+                        isCompleted: false
                     },
                     phase2: roadRes?.phase2 || {
                         name: 'المرحلة الثانية',
-                        lengthKm: 133.92,
-                        executedKm: 13.69,
-                        remainingKm: 120.23,
-                        percentage: 10.2,
+                        lengthKm: 0,
+                        executedKm: 0,
+                        remainingKm: 0,
+                        percentage: 0,
                         todayMeters: todayM,
                         isCompleted: false
                     },
                     latestTwoPhaseReport: twoPhaseRep || roadRes?.latestTwoPhaseReport || null,
                     layers: roadRes?.layers || [
-                        { name: 'إعادة التدوير (FDR)', meters: fdrM, percentage: fdrP, color: '#2563eb', phase1: 100.0, phase2: 14.4 },
-                        { name: 'طبقة الأساس الحبيبي', meters: aggM, percentage: aggP, color: '#16a34a', phase1: 100.0, phase2: 9.4 },
-                        { name: 'رش التشريب (MCO)', meters: mcoM, percentage: mcoP, color: '#ea580c', phase1: 100.0, phase2: 9.4 },
-                        { name: 'الاسفلت المحسن', meters: asphM, percentage: asphP, color: '#7c3aed', phase1: 100.0, phase2: 7.7 }
+                        { name: 'إعادة التدوير (FDR)', meters: fdrM, percentage: fdrP, color: '#2563eb', phase1: 0, phase2: 0 },
+                        { name: 'طبقة الأساس الحبيبي', meters: aggM, percentage: aggP, color: '#16a34a', phase1: 0, phase2: 0 },
+                        { name: 'رش التشريب (MCO)', meters: mcoM, percentage: mcoP, color: '#ea580c', phase1: 0, phase2: 0 },
+                        { name: 'الاسفلت المحسن', meters: asphM, percentage: asphP, color: '#7c3aed', phase1: 0, phase2: 0 }
                     ]
                 },
                 weeklyTrends: [
@@ -384,17 +383,17 @@ export const DashboardView = ({ onNavigateTab, currentUser }) => {
                 إدارة أعمال الطريق (عدادات إنجاز المرحلة الأولى والثانية)
               </h3>
               <p style={{ margin: '0.15rem 0 0', fontSize: '0.78rem', color: '#64748b' }}>
-                المسار الكلي المعتمد: 360.00 كم (المرحلة الأولى: 226.08 كم • المرحلة الثانية: 133.92 كم)
+                متابعة الموقف التنفيذي والميداني لأعمال المرحلتين الأولى والثانية
               </p>
             </div>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '0.74rem', background: '#dcfce7', color: '#15803d', padding: '3px 8px', borderRadius: '6px', fontWeight: 800 }}>
-              ✓ المرحلة 1: 226.08 كم (100%)
+              المرحلة 1: {(metrics.roadProgress.phase1?.executedKm || 0).toFixed(2)} كم
             </span>
             <span style={{ fontSize: '0.74rem', background: '#e0f2fe', color: '#0369a1', padding: '3px 8px', borderRadius: '6px', fontWeight: 800 }}>
-              ⚡ المرحلة 2: {(metrics.roadProgress.phase2?.executedKm || 13.69).toFixed(2)} كم
+              المرحلة 2: {(metrics.roadProgress.phase2?.executedKm || 0).toFixed(2)} كم
             </span>
             <button onClick={() => onNavigateTab('road-progress')} className="secondary-action-btn" style={{ background: '#fff', fontSize: '0.82rem', fontWeight: 800, color: '#2563eb', borderColor: '#bfdbfe', flexShrink: 0 }}>
               <span>عرض تفاصيل مسار الطريق</span>
@@ -419,13 +418,11 @@ export const DashboardView = ({ onNavigateTab, currentUser }) => {
             <div>
               <span style={{ fontSize: '0.85rem', color: '#93c5fd', fontWeight: 700 }}>نسبة الإنجاز المالي العام (الموقف التنفيذي)</span>
               <div style={{ fontSize: '2.5rem', fontWeight: 900, lineHeight: 1.1, margin: '0.35rem 0' }}>
-                {(metrics.executiveProgress?.overallPercentage ? Number(metrics.executiveProgress.overallPercentage).toFixed(2) : (execOverallP ? Number(execOverallP).toFixed(2) : '71.11'))}%
+                {Number(metrics.executiveProgress?.overallPercentage || 0).toFixed(2)}%
               </div>
               <div style={{ fontSize: '0.78rem', color: '#bfdbfe', display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap' }}>
-                <span>مكتمل من إجمالي 360.00 كم</span>
-                <span>•</span>
                 <span style={{ color: '#67e8f9', fontWeight: 700 }}>
-                  المنفذ: {(metrics.roadProgress.totalExecutedKm || 239.77).toFixed(2)} كم
+                  إجمالي المنفذ: {(metrics.roadProgress.totalExecutedKm || 0).toFixed(2)} كم
                 </span>
               </div>
             </div>
@@ -434,10 +431,10 @@ export const DashboardView = ({ onNavigateTab, currentUser }) => {
             <div style={{ position: 'relative', width: '74px', height: '74px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <svg width="74" height="74" viewBox="0 0 36 36">
                 <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="3.5"/>
-                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#38bdf8" strokeWidth="3.5" strokeDasharray={`${metrics.executiveProgress?.overallPercentage || execOverallP || 71.11}, 100`} strokeLinecap="round"/>
+                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#38bdf8" strokeWidth="3.5" strokeDasharray={`${metrics.executiveProgress?.overallPercentage || 0}, 100`} strokeLinecap="round"/>
               </svg>
               <span style={{ position: 'absolute', fontSize: '0.85rem', fontWeight: 900, color: '#fff' }}>
-                {Math.round(metrics.executiveProgress?.overallPercentage || execOverallP || 71)}%
+                {Math.round(metrics.executiveProgress?.overallPercentage || 0)}%
               </span>
             </div>
           </div>
@@ -453,19 +450,16 @@ export const DashboardView = ({ onNavigateTab, currentUser }) => {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <span style={{ fontSize: '0.88rem', fontWeight: 800, color: '#0f172a' }}>🛣️ إنجاز المرحلة الأولى</span>
-                <span style={{ fontSize: '0.72rem', background: '#dcfce7', color: '#15803d', padding: '2px 7px', borderRadius: '10px', fontWeight: 800 }}>
-                  226.08 كم
-                </span>
               </div>
               <strong style={{ fontSize: '1.2rem', color: '#16a34a', fontWeight: 900 }}>
-                {(metrics.roadProgress.phase1?.executedKm || 226.08).toFixed(2)} كم
+                {(metrics.roadProgress.phase1?.executedKm || 0).toFixed(2)} كم
               </strong>
             </div>
 
-            {/* Progress Bar (Green 100%) */}
+            {/* Progress Bar */}
             <div style={{ height: '8px', background: '#e2e8f0', borderRadius: '4px', overflow: 'hidden', margin: '0.5rem 0' }}>
               <div style={{ 
-                width: `${Math.min(100, metrics.roadProgress.phase1?.percentage || 100)}%`, 
+                width: `${Math.min(100, metrics.roadProgress.phase1?.percentage || 0)}%`, 
                 height: '100%', 
                 background: 'linear-gradient(90deg, #16a34a, #22c55e)', 
                 borderRadius: '4px' 
@@ -474,15 +468,15 @@ export const DashboardView = ({ onNavigateTab, currentUser }) => {
 
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: '#64748b', fontWeight: 600 }}>
               <span style={{ color: '#15803d', fontWeight: 800 }}>
-                المنجز: {(metrics.roadProgress.phase1?.executedKm || 226.08).toFixed(2)} كم (100%)
+                المنجز: {(metrics.roadProgress.phase1?.executedKm || 0).toFixed(2)} كم ({metrics.roadProgress.phase1?.percentage || 0}%)
               </span>
-              <span style={{ color: '#166534', fontWeight: 700 }}>
-                المتبقي: {(metrics.roadProgress.phase1?.remainingKm || 0.00).toFixed(2)} كم (مكتملة 🎯)
+              <span style={{ color: '#64748b', fontWeight: 700 }}>
+                اليوم: {formatDashboardNumber(metrics.roadProgress.phase1?.todayMeters || 0)} م.ط
               </span>
             </div>
             <div style={{ marginTop: '0.4rem', paddingTop: '0.35rem', borderTop: '1px dashed #e2e8f0', display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', color: '#64748b' }}>
               <span>إنجاز قطاع المرحلة الأولى</span>
-              <span style={{ color: '#15803d', fontWeight: 700 }}>مكتملة ومستلمة بالكامل (100%) ✅</span>
+              <span style={{ color: '#15803d', fontWeight: 700 }}>{(metrics.roadProgress.phase1?.executedKm || 0) > 0 ? 'تتغذى تلقائياً من التقارير' : 'في انتظار إدخال التقارير'}</span>
             </div>
           </div>
 
@@ -497,19 +491,16 @@ export const DashboardView = ({ onNavigateTab, currentUser }) => {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <span style={{ fontSize: '0.88rem', fontWeight: 800, color: '#0f172a' }}>🛣️ إنجاز المرحلة الثانية</span>
-                <span style={{ fontSize: '0.72rem', background: '#e0f2fe', color: '#0369a1', padding: '2px 7px', borderRadius: '10px', fontWeight: 800 }}>
-                  133.92 كم
-                </span>
               </div>
               <strong style={{ fontSize: '1.2rem', color: '#0284c7', fontWeight: 900 }}>
-                {(metrics.roadProgress.phase2?.executedKm || 13.69).toFixed(2)} كم
+                {(metrics.roadProgress.phase2?.executedKm || 0).toFixed(2)} كم
               </strong>
             </div>
 
             {/* Progress Bar (Blue) */}
             <div style={{ height: '8px', background: '#e2e8f0', borderRadius: '4px', overflow: 'hidden', margin: '0.5rem 0' }}>
               <div style={{ 
-                width: `${Math.min(100, Math.max(2, metrics.roadProgress.phase2?.percentage || 10.2))}%`, 
+                width: `${Math.min(100, metrics.roadProgress.phase2?.percentage || 0)}%`, 
                 height: '100%', 
                 background: 'linear-gradient(90deg, #0284c7, #38bdf8)', 
                 borderRadius: '4px' 
@@ -518,10 +509,10 @@ export const DashboardView = ({ onNavigateTab, currentUser }) => {
 
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: '#64748b', fontWeight: 600 }}>
               <span style={{ color: '#0369a1', fontWeight: 800 }}>
-                المنجز: {(metrics.roadProgress.phase2?.executedKm || 13.69).toFixed(2)} كم ({(metrics.roadProgress.phase2?.percentage || 10.2)}%)
+                المنجز: {(metrics.roadProgress.phase2?.executedKm || 0).toFixed(2)} كم ({metrics.roadProgress.phase2?.percentage || 0}%)
               </span>
-              <span style={{ color: '#dc2626', fontWeight: 800 }}>
-                المتبقي: {(metrics.roadProgress.phase2?.remainingKm || 120.23).toFixed(2)} كم
+              <span style={{ color: '#64748b', fontWeight: 700 }}>
+                المتبقي: {(metrics.roadProgress.phase2?.remainingKm || 0).toFixed(2)} كم
               </span>
             </div>
             <div style={{ marginTop: '0.4rem', paddingTop: '0.35rem', borderTop: '1px dashed #e2e8f0', display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', color: '#64748b' }}>
@@ -601,7 +592,7 @@ export const DashboardView = ({ onNavigateTab, currentUser }) => {
               {/* Left Side: Layer Completion Grouped Bars */}
               <div>
                 <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#475569', marginBottom: '1rem', display: 'block' }}>
-                  نسب الإنجاز التفصيلية لطبقات الطريق (المسافة الكلية 360.00 كم):
+                  نسب الإنجاز التفصيلية لطبقات الطريق:
                 </span>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
@@ -626,8 +617,7 @@ export const DashboardView = ({ onNavigateTab, currentUser }) => {
 
                       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.74rem', color: '#64748b', marginTop: '0.25rem' }}>
                         <span>المنجز: <strong>{layer.meters.toLocaleString()} م.ط</strong></span>
-                        <span>المتبقي: <strong style={{ color: '#dc2626' }}>{Math.max(0, 360000 - layer.meters).toLocaleString()} م.ط</strong></span>
-                        <span style={{ color: '#16a34a', fontWeight: 700 }}>الحالة: نشط ومستمر</span>
+                        <span style={{ color: layer.meters > 0 ? '#16a34a' : '#64748b', fontWeight: 700 }}>{layer.meters > 0 ? 'نشط ومستمر' : 'بانتظار الإدخال'}</span>
                       </div>
                     </div>))}
                 </div>
@@ -727,7 +717,7 @@ export const DashboardView = ({ onNavigateTab, currentUser }) => {
               <div style={{ fontSize: '2.2rem', fontWeight: 900, color: '#16a34a', margin: '0.4rem 0' }}>
                 {metrics.activeEquipment}
               </div>
-              <span style={{ fontSize: '0.78rem', color: '#15803d' }}>نسبة تشغيل {metrics.totalEquipment > 0 ? Math.round((metrics.activeEquipment / metrics.totalEquipment) * 100) : 100}% من الأسطول</span>
+              <span style={{ fontSize: '0.78rem', color: '#15803d' }}>نسبة تشغيل {metrics.totalEquipment > 0 ? Math.round((metrics.activeEquipment / metrics.totalEquipment) * 100) : 0}% من الأسطول</span>
             </div>
 
             <div style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: '12px', padding: '1.25rem', textAlign: 'center' }}>
@@ -741,7 +731,7 @@ export const DashboardView = ({ onNavigateTab, currentUser }) => {
             <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '12px', padding: '1.25rem', textAlign: 'center' }}>
               <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#1e3a8a' }}>إجمالي الآليات المعتمدة</span>
               <div style={{ fontSize: '2.2rem', fontWeight: 900, color: '#2563eb', margin: '0.4rem 0' }}>
-                {metrics.totalEquipment || 25}
+                {metrics.totalEquipment || 0}
               </div>
               <span style={{ fontSize: '0.78rem', color: '#1d4ed8' }}>أسطول معدات وآليات المشروع بالموقع</span>
             </div>
@@ -791,15 +781,17 @@ export const DashboardView = ({ onNavigateTab, currentUser }) => {
           {/* Quick Metrics of Phase 1 vs Phase 2 */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', marginBottom: '0.85rem' }}>
             <div style={{ background: '#fff', padding: '0.85rem 1.1rem', borderRadius: '10px', border: '1px solid #bfdbfe' }}>
-              <div style={{ fontSize: '0.76rem', color: '#1e40af', fontWeight: 800 }}>المرحلة الأولى (226.08 كم)</div>
+              <div style={{ fontSize: '0.76rem', color: '#1e40af', fontWeight: 800 }}>المرحلة الأولى</div>
               <div style={{ fontSize: '1.45rem', fontWeight: 900, color: '#1d4ed8', marginTop: '0.2rem' }}>
                 {metrics.roadProgress.sectorAPercentage}%
               </div>
-              <span style={{ fontSize: '0.74rem', color: '#166534', fontWeight: 700 }}>مكتملة بالكامل (100%)</span>
+              <span style={{ fontSize: '0.74rem', color: metrics.roadProgress.sectorAPercentage > 0 ? '#166534' : '#64748b', fontWeight: 700 }}>
+                {metrics.roadProgress.sectorAPercentage > 0 ? 'نسبة الإنجاز المسجلة للمرحلة' : 'لا توجد تقارير مسجلة بعد'}
+              </span>
             </div>
 
             <div style={{ background: '#fff', padding: '0.85rem 1.1rem', borderRadius: '10px', border: '1px solid #a5f3fc' }}>
-              <div style={{ fontSize: '0.76rem', color: '#0891b2', fontWeight: 800 }}>المرحلة الثانية (133.92 كم)</div>
+              <div style={{ fontSize: '0.76rem', color: '#0891b2', fontWeight: 800 }}>المرحلة الثانية</div>
               <div style={{ fontSize: '1.45rem', fontWeight: 900, color: '#0284c7', marginTop: '0.2rem' }}>
                 {metrics.roadProgress.sectorBPercentage}%
               </div>
@@ -989,7 +981,7 @@ export const DashboardView = ({ onNavigateTab, currentUser }) => {
                 } else if (isTwoPhase) {
                   badgeColor = '#7c3aed';
                   badgeBg = '#f3e8ff';
-                  typeLabel = '📊 إنجاز المرحلتين (360 كم)';
+                  typeLabel = '📊 إنجاز المرحلتين';
                 } else if (isRoad) {
                   badgeColor = '#16a34a';
                   badgeBg = '#dcfce7';

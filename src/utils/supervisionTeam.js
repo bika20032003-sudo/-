@@ -5,11 +5,11 @@
 
 import { getSystemUsers } from '../components/LoginPage.jsx';
 
-// Official Base Supervision Hierarchy
+// Official Base Supervision Hierarchy (Roles Only)
 export const BASE_SUPERVISORS = [
   {
     username: 'project_manager',
-    name: 'م. عبدالرحمن الأنصاري',
+    name: 'مدير المشروع',
     role: 'مدير المشروع',
     title: 'مدير المشروع (جهاز الإشراف)',
     badge: 'إشراف عام',
@@ -18,7 +18,7 @@ export const BASE_SUPERVISORS = [
   },
   {
     username: 'abrikaw',
-    name: 'م. عبدالسلام ابريكاو',
+    name: 'رئيس جهاز الإشراف',
     role: 'رئيس جهاز الإشراف',
     title: 'رئيس جهاز الإشراف والمتابعة',
     badge: 'رئاسة الجهاز',
@@ -27,7 +27,7 @@ export const BASE_SUPERVISORS = [
   },
   {
     username: 'saleh_quality',
-    name: 'م. صالح حماد',
+    name: 'مسؤول الجودة',
     role: 'مسؤول الجودة',
     title: 'مسؤول ضبط ومراقبة الجودة الفنية',
     badge: 'ضبط الجودة',
@@ -36,25 +36,25 @@ export const BASE_SUPERVISORS = [
   },
   {
     username: 'salah_alarabi',
-    name: 'م. صلاح العربي',
+    name: 'مهندس مشرف (المرحلة الأولى)',
     role: 'مهندس مشرف (المرحلة الأولى)',
-    title: 'مهندس مشرف - المرحلة الأولى (95 كم)',
+    title: 'مهندس مشرف - المرحلة الأولى',
     badge: 'المرحلة الأولى',
     sector: 'المرحلة الأولى',
     avatar: ''
   },
   {
     username: 'issa_altahir',
-    name: 'م. عيسى الطاهر',
+    name: 'مهندس مشرف (المرحلة الثانية)',
     role: 'مهندس مشرف (المرحلة الثانية)',
-    title: 'مهندس مشرف - المرحلة الثانية (134 كم)',
+    title: 'مهندس مشرف - المرحلة الثانية',
     badge: 'المرحلة الثانية',
     sector: 'المرحلة الثانية',
     avatar: ''
   },
   {
     username: 'admin',
-    name: 'م. حساب التطوير',
+    name: 'حساب التطوير',
     role: 'حساب التطوير',
     title: 'حساب التطوير والإشراف البرمجي الكامل',
     badge: 'إشراف برمجي',
@@ -72,53 +72,32 @@ export const CANONICAL_ALIASES = {
   'development': 'admin',
   'تطوير': 'admin',
   'حساب التطوير': 'admin',
-  'م. حساب التطوير': 'admin',
 
-  // Project Manager (Abdulrahman Alansari)
+  // Project Manager
   'project_manager': 'project_manager',
-  'alansari': 'project_manager',
   'manager': 'project_manager',
   'مدير المشروع': 'project_manager',
-  'م. عبدالرحمن الأنصاري': 'project_manager',
-  'عبدالرحمن': 'project_manager',
-  'ansari': 'project_manager',
 
-  // Abrikaw (Supervision Agency Head)
+  // Supervision Agency Head
   'abrikaw': 'abrikaw',
   'admin_sectors': 'abrikaw',
   'sectors': 'abrikaw',
-  'ابريكاو': 'abrikaw',
-  'م. عبدالسلام ابريكاو': 'abrikaw',
-  'عبدالسلام': 'abrikaw',
-  'الصالحين': 'abrikaw',
-  'بريكاو': 'abrikaw',
   'رئيس جهاز الإشراف': 'abrikaw',
 
-  // Saleh Hammad (Quality Control)
+  // Quality Control
   'saleh_quality': 'saleh_quality',
   'quality': 'saleh_quality',
-  'saleh': 'saleh_quality',
-  'hammad': 'saleh_quality',
-  'صالح': 'saleh_quality',
-  'حماد': 'saleh_quality',
-  'م. صالح حماد': 'saleh_quality',
   'مسؤول الجودة': 'saleh_quality',
 
-  // Salah Alarabi (Phase 1)
+  // Phase 1 Supervisor
   'salah_alarabi': 'salah_alarabi',
   'sector_a': 'salah_alarabi',
-  'alarabi': 'salah_alarabi',
-  'صلاح': 'salah_alarabi',
-  'العربي': 'salah_alarabi',
-  'م. صلاح العربي': 'salah_alarabi',
+  'مهندس مشرف (المرحلة الأولى)': 'salah_alarabi',
 
-  // Issa Altahir (Phase 2)
+  // Phase 2 Supervisor
   'issa_altahir': 'issa_altahir',
   'sector_b': 'issa_altahir',
-  'altahir': 'issa_altahir',
-  'عيسى': 'issa_altahir',
-  'الطاهر': 'issa_altahir',
-  'م. عيسى الطاهر': 'issa_altahir',
+  'مهندس مشرف (المرحلة الثانية)': 'issa_altahir',
 
   // Broadcast
   'all': 'all',

@@ -84,16 +84,11 @@ export const RoadProgressView = ({ currentUser, onNavigateTab }) => {
                 r.reportType === 'تقرير أعمال يومي' ||
                 (r.title && (r.title.includes('بيان أعمال') || r.title.includes('المرحلتين') || r.title.includes('طريق')))
             );
-            if (filtered.length === 0) {
-              const baseline = getCertifiedBaselineTwoPhaseReport();
-              filtered.push(baseline);
-            }
             filtered.sort((a, b) => new Date(b.date || b.createdAt || 0) - new Date(a.date || a.createdAt || 0));
             setProgressReports(filtered);
         } catch (e) {
             console.error('Error fetching progress reports in RoadProgressView', e);
-            const baseline = getCertifiedBaselineTwoPhaseReport();
-            setProgressReports([baseline]);
+            setProgressReports([]);
         }
     };
 
@@ -230,20 +225,20 @@ export const RoadProgressView = ({ currentUser, onNavigateTab }) => {
         });
     }, [allItems, activePhase]);
 
-    // Dynamic layer calculations based on selected Phase or Total
-    const getLayerStats = (layerName, defaultMeters, defaultPct) => {
+    // Dynamic layer calculations based on selected Phase or Total (starts at 0 until reports are added)
+    const getLayerStats = (layerName) => {
         const matching = filteredItems.filter(i => (i.itemName || '').includes(layerName));
-        if (matching.length === 0) return { meters: defaultMeters, percentage: defaultPct };
+        if (matching.length === 0) return { meters: 0, percentage: 0 };
         const meters = matching.reduce((acc, curr) => acc + (Number(curr.totalMeters) || 0), 0);
-        const targetLen = activePhase === 'phase1' ? 226083 : (activePhase === 'phase2' ? 133917 : 360000);
-        const percentage = Math.min(100, parseFloat(((meters / targetLen) * 100).toFixed(1)));
+        const maxMeters = filteredItems.reduce((acc, curr) => Math.max(acc, Number(curr.totalMeters) || 0), 0);
+        const percentage = maxMeters > 0 ? Math.min(100, parseFloat(((meters / maxMeters) * 100).toFixed(1))) : 0;
         return { meters, percentage };
     };
 
-    const fdrStats = getLayerStats('إعادة التدوير', 241103, 67.0);
-    const aggStats = getLayerStats('أساس حبيبي', 235993, 65.6);
-    const mcoStats = getLayerStats('التشريب', 236033, 65.6);
-    const asphStats = getLayerStats('الاسفلت', 233103, 64.8);
+    const fdrStats = getLayerStats('إعادة التدوير');
+    const aggStats = getLayerStats('أساس حبيبي');
+    const mcoStats = getLayerStats('التشريب');
+    const asphStats = getLayerStats('الاسفلت');
 
     // Cumulative totals for table summary row
     const totalToday = filteredItems.reduce((acc, item) => acc + (parseFloat(item.todayMeters) || 0), 0);
@@ -278,7 +273,7 @@ export const RoadProgressView = ({ currentUser, onNavigateTab }) => {
                 إدارة أعمال الطريق — متابعة نسب الإنجاز
               </h2>
               <span className="stock-pill" style={{ fontSize: '0.78rem', background: '#f0fdf4', color: '#166534', border: '1px solid #bbf7d0' }}>
-                المسار الكلي الموحد: 360.00 كم (المرحلة الأولى: 226.08 كم • المرحلة الثانية: 133.92 كم)
+                المتابعة الميدانية للمرحلتين الأولى والثانية
               </span>
             </div>
             <p style={{ fontSize: '0.84rem', color: '#64748b', marginTop: '0.2rem' }}>
@@ -457,7 +452,7 @@ export const RoadProgressView = ({ currentUser, onNavigateTab }) => {
                 boxShadow: activePhase === 'all' ? '0 1px 3px rgba(0,0,0,0.08)' : 'none'
               }}
             >
-              كل المسار (360 كم)
+              كل المسار
             </button>
             <button
               onClick={() => setActivePhase('phase1')}
@@ -473,7 +468,7 @@ export const RoadProgressView = ({ currentUser, onNavigateTab }) => {
                 boxShadow: activePhase === 'phase1' ? '0 1px 3px rgba(0,0,0,0.08)' : 'none'
               }}
             >
-              المرحلة الأولى (226.08 كم)
+              المرحلة الأولى
             </button>
             <button
               onClick={() => setActivePhase('phase2')}
@@ -489,7 +484,7 @@ export const RoadProgressView = ({ currentUser, onNavigateTab }) => {
                 boxShadow: activePhase === 'phase2' ? '0 1px 3px rgba(0,0,0,0.08)' : 'none'
               }}
             >
-              المرحلة الثانية (133.92 كم)
+              المرحلة الثانية
             </button>
           </div>
         </div>

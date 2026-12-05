@@ -162,24 +162,24 @@ export const getReportAuthorInfo = (report = {}, activeUser = null) => {
   ).trim().toLowerCase();
 
   const OFFICIAL_MAP = {
-    'admin': { name: 'م. حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
-    'dev': { name: 'م. حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
-    'developer': { name: 'م. حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
-    'development': { name: 'م. حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
-    'حساب التطوير': { name: 'م. حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
-    'project_manager': { name: 'م. عبدالرحمن الأنصاري', role: 'مدير المشروع' },
-    'alansari': { name: 'م. عبدالرحمن الأنصاري', role: 'مدير المشروع' },
-    'manager': { name: 'م. عبدالرحمن الأنصاري', role: 'مدير المشروع' },
-    'abrikaw': { name: 'م. عبدالسلام ابريكاو', role: 'رئيس جهاز الإشراف والمتابعة' },
-    'admin_sectors': { name: 'م. عبدالسلام ابريكاو', role: 'رئيس جهاز الإشراف والمتابعة' },
-    'sectors': { name: 'م. عبدالسلام ابريكاو', role: 'رئيس جهاز الإشراف والمتابعة' },
-    'saleh_quality': { name: 'م. صالح حماد', role: 'مسؤول ضبط ومراقبة الجودة الفنية' },
-    'quality': { name: 'م. صالح حماد', role: 'مسؤول ضبط ومراقبة الجودة الفنية' },
-    'hammad': { name: 'م. صالح حماد', role: 'مسؤول ضبط ومراقبة الجودة الفنية' },
-    'salah_alarabi': { name: 'م. صلاح العربي', role: 'مهندس مشرف (المرحلة الأولى)' },
-    'sector_a': { name: 'م. صلاح العربي', role: 'مهندس مشرف (المرحلة الأولى)' },
-    'issa_altahir': { name: 'م. عيسى الطاهر', role: 'مهندس مشرف (المرحلة الثانية)' },
-    'sector_b': { name: 'م. عيسى الطاهر', role: 'مهندس مشرف (المرحلة الثانية)' },
+    'admin': { name: 'حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
+    'dev': { name: 'حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
+    'developer': { name: 'حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
+    'development': { name: 'حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
+    'حساب التطوير': { name: 'حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
+    'project_manager': { name: 'مدير المشروع', role: 'مدير المشروع' },
+    'alansari': { name: 'مدير المشروع', role: 'مدير المشروع' },
+    'manager': { name: 'مدير المشروع', role: 'مدير المشروع' },
+    'abrikaw': { name: 'رئيس جهاز الإشراف', role: 'رئيس جهاز الإشراف والمتابعة' },
+    'admin_sectors': { name: 'رئيس جهاز الإشراف', role: 'رئيس جهاز الإشراف والمتابعة' },
+    'sectors': { name: 'رئيس جهاز الإشراف', role: 'رئيس جهاز الإشراف والمتابعة' },
+    'saleh_quality': { name: 'مسؤول الجودة', role: 'مسؤول ضبط ومراقبة الجودة الفنية' },
+    'quality': { name: 'مسؤول الجودة', role: 'مسؤول ضبط ومراقبة الجودة الفنية' },
+    'hammad': { name: 'مسؤول الجودة', role: 'مسؤول ضبط ومراقبة الجودة الفنية' },
+    'salah_alarabi': { name: 'مهندس مشرف (المرحلة الأولى)', role: 'مهندس مشرف (المرحلة الأولى)' },
+    'sector_a': { name: 'مهندس مشرف (المرحلة الأولى)', role: 'مهندس مشرف (المرحلة الأولى)' },
+    'issa_altahir': { name: 'مهندس مشرف (المرحلة الثانية)', role: 'مهندس مشرف (المرحلة الثانية)' },
+    'sector_b': { name: 'مهندس مشرف (المرحلة الثانية)', role: 'مهندس مشرف (المرحلة الثانية)' },
     'fuel_officer': { name: 'مسؤول الوقود والمحروقات', role: 'المواقع 107 و 240' },
   };
 
@@ -292,11 +292,11 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
       let dataRows = [];
 
       if (report.isExecutiveProgressReport || report.reportType === 'الموقف التنفيذي' || report.reportCategory === 'executive' || (Array.isArray(report.basicItems) && report.basicItems.length > 0)) {
-        const contractVal = report.contractValue || report.calculations?.contractVal || 897665675.03;
+        const contractVal = report.contractValue || report.calculations?.contractVal || 0;
         dataRows = [
-          [report.projectName && !String(report.projectName).includes('أوباري') && !String(report.projectName).includes('اوباري') ? report.projectName : 'مشروع صيانة وتطوير الطريق بطول 360 كيلومتر'],
+          [report.projectName && !String(report.projectName).includes('أوباري') && !String(report.projectName).includes('اوباري') ? report.projectName : 'إدارة أعمال الطريق'],
           [report.reportTitle || 'الموقف التنفيذي.'],
-          [`قيمة العقد: ${Number(contractVal).toLocaleString('en-US', { minimumFractionDigits: 3 })} دينار`, '', '', '', '', `التاريخ / ${report.reportDate || '24/10/2026'}`],
+          [`قيمة العقد: ${Number(contractVal).toLocaleString('en-US', { minimumFractionDigits: 3 })} دينار`, '', '', '', '', `التاريخ / ${report.reportDate || ''}`],
           [],
           ['البند', 'الوصف', 'الوحدة', 'كمية العقد', 'المنفذ', 'المتبقي', 'قيمة المنفذ (د.ل)', 'النسبة %']
         ];
@@ -499,7 +499,7 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
         dataRows.push([`مدير القطاع: ${customSectorDirector || '................'}`, '', '', `ممثل الجهة المالكة: ${customOwnerRep || '................'}`]);
       } else {
         dataRows = [
-          ['إدارة أعمال الطريق - مكتب الإشراف والمتابعة (360 كم)'],
+          ['إدارة أعمال الطريق - مكتب الإشراف والمتابعة'],
           ['التقرير الفني والتشغيلي اليومي المعتمد'],
           ['رقم التقرير', reportNumber, 'التاريخ', reportDateStr],
           ['المرحلة التنفيذية', sectorTitle, 'الشركة المنفذة', companyTitle],
@@ -747,7 +747,7 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
               معاينة التقرير الميداني الرسمي لجهاز الإشراف
             </h3>
             <span style={{ fontSize: '0.78rem', color: '#64748b' }}>
-              {reportNumber} - {isExecutiveDoc ? 'الموقف التنفيذي (360 كم)' : `${sectorTitle} (${companyTitle})`}
+              {reportNumber} - {isExecutiveDoc ? 'الموقف التنفيذي' : `${sectorTitle} (${companyTitle})`}
             </span>
           </div>
         </div>
@@ -1024,10 +1024,10 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
             <div style={{ display: 'flex', gap: '4px' }}>
               <button 
                 type="button" 
-                onClick={() => handleSectorDirectorChange('م. صلاح العربي')} 
-                style={{ fontSize: '0.75rem', padding: '4px 8px', borderRadius: '5px', border: '1px solid #cbd5e1', background: customSectorDirector === 'م. صلاح العربي' ? '#dbeafe' : '#f8fafc', color: '#1e40af', fontWeight: 800, cursor: 'pointer' }}
+                onClick={() => handleSectorDirectorChange('مهندس مشرف (المرحلة الأولى)')} 
+                style={{ fontSize: '0.75rem', padding: '4px 8px', borderRadius: '5px', border: '1px solid #cbd5e1', background: customSectorDirector === 'مهندس مشرف (المرحلة الأولى)' ? '#dbeafe' : '#f8fafc', color: '#1e40af', fontWeight: 800, cursor: 'pointer' }}
               >
-                م. صلاح العربي (المرحلة 1)
+                مهندس المرحلة 1
               </button>
               <button 
                 type="button" 
@@ -1038,10 +1038,10 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
               </button>
               <button 
                 type="button" 
-                onClick={() => handleSectorDirectorChange('م. عيسى الطاهر')} 
-                style={{ fontSize: '0.75rem', padding: '4px 8px', borderRadius: '5px', border: '1px solid #cbd5e1', background: customSectorDirector === 'م. عيسى الطاهر' ? '#dbeafe' : '#f8fafc', color: '#0e7490', fontWeight: 800, cursor: 'pointer' }}
+                onClick={() => handleSectorDirectorChange('مهندس مشرف (المرحلة الثانية)')} 
+                style={{ fontSize: '0.75rem', padding: '4px 8px', borderRadius: '5px', border: '1px solid #cbd5e1', background: customSectorDirector === 'مهندس مشرف (المرحلة الثانية)' ? '#dbeafe' : '#f8fafc', color: '#0e7490', fontWeight: 800, cursor: 'pointer' }}
               >
-                م. عيسى الطاهر (المرحلة 2)
+                مهندس المرحلة 2
               </button>
             </div>
           </div>
@@ -1068,10 +1068,10 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
             <div style={{ display: 'flex', gap: '4px' }}>
               <button 
                 type="button" 
-                onClick={() => handleOwnerRepChange('م. عبدالرحمن الأنصاري')} 
-                style={{ fontSize: '0.75rem', padding: '4px 8px', borderRadius: '5px', border: '1px solid #cbd5e1', background: customOwnerRep === 'م. عبدالرحمن الأنصاري' ? '#dcfce7' : '#f8fafc', color: '#166534', fontWeight: 800, cursor: 'pointer' }}
+                onClick={() => handleOwnerRepChange('مدير المشروع')} 
+                style={{ fontSize: '0.75rem', padding: '4px 8px', borderRadius: '5px', border: '1px solid #cbd5e1', background: customOwnerRep === 'مدير المشروع' ? '#dcfce7' : '#f8fafc', color: '#166534', fontWeight: 800, cursor: 'pointer' }}
               >
-                م. عبدالرحمن الأنصاري
+                مدير المشروع
               </button>
               <button 
                 type="button" 
@@ -1082,10 +1082,10 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
               </button>
               <button 
                 type="button" 
-                onClick={() => handleOwnerRepChange('م. عبدالسلام ابريكاو')} 
-                style={{ fontSize: '0.75rem', padding: '4px 8px', borderRadius: '5px', border: '1px solid #cbd5e1', background: customOwnerRep === 'م. عبدالسلام ابريكاو' ? '#ede9fe' : '#f8fafc', color: '#5b21b6', fontWeight: 800, cursor: 'pointer' }}
+                onClick={() => handleOwnerRepChange('رئيس جهاز الإشراف')} 
+                style={{ fontSize: '0.75rem', padding: '4px 8px', borderRadius: '5px', border: '1px solid #cbd5e1', background: customOwnerRep === 'رئيس جهاز الإشراف' ? '#ede9fe' : '#f8fafc', color: '#5b21b6', fontWeight: 800, cursor: 'pointer' }}
               >
-                م. عبدالسلام ابريكاو
+                رئيس جهاز الإشراف
               </button>
             </div>
           </div>
@@ -1149,7 +1149,7 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
               <div className="header-agency-info">
                 <h2>إدارة أعمال الطريق</h2>
                 <p style={{ fontWeight: 800, color: '#1e3a8a', fontSize: '0.92rem' }}>مكتب الإشراف والمتابعة الميدانية</p>
-                <p>مشروع صيانة وتطوير الطريق (360 كم)</p>
+                <p>متابعة أعمال الطريق والقطاعات</p>
               </div>
 
               <div className="header-agency-emblem">
@@ -1199,7 +1199,7 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
 
                 <div style={{ textAlign: 'center', flex: 1, padding: '0 0.5rem' }}>
                   <h1 style={{ margin: 0, fontSize: '1.14rem', fontWeight: 900, color: '#000000', letterSpacing: '-0.2px' }}>
-                    {report.projectName && !String(report.projectName).includes('أوباري') && !String(report.projectName).includes('اوباري') ? report.projectName : 'مشروع صيانة وتطوير الطريق بطول 360 كيلومتر'}
+                    {report.projectName && !String(report.projectName).includes('أوباري') && !String(report.projectName).includes('اوباري') ? report.projectName : 'إدارة أعمال الطريق'}
                   </h1>
                   <h2 style={{ margin: '2px 0 0', fontSize: '1.02rem', fontWeight: 900, color: '#0f172a' }}>
                     {report.reportTitle || 'الموقف التنفيذي.'}
@@ -1230,13 +1230,13 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
                 <div>
                   <span>قيمة العقد: </span>
                   <strong style={{ color: '#1e3a8a', fontSize: '0.94rem' }} dir="ltr">
-                    {fmtNum(report.contractValue || report.calculations?.contractVal || 897665675.03, 3, 3)}
+                    {fmtNum(report.contractValue || report.calculations?.contractVal || 0, 3, 3)}
                   </strong>
                   <span> دينار</span>
                 </div>
                 <div>
                   <span>التاريخ / </span>
-                  <strong dir="ltr">{report.reportDate || '24/10/2026'}</strong>
+                  <strong dir="ltr">{report.reportDate || ''}</strong>
                 </div>
               </div>
 
@@ -1321,7 +1321,7 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
                       {fmtNum(report.calculations?.basicExecutedSum || (report.basicItems || []).reduce((acc, it) => acc + (Number(it.executedValue) || 0), 0))} د.ل
                     </td>
                     <td style={{ border: '1px solid #000000', padding: '3px', fontSize: '0.80rem', color: '#166534', fontWeight: 900 }} dir="ltr">
-                      %{fmtNum(report.calculations?.basicPercentage || (((report.basicItems || []).reduce((acc, it) => acc + (Number(it.executedValue) || 0), 0) / (report.contractValue || report.calculations?.contractVal || 897665675.03)) * 100), 2, 2)}
+                      %{fmtNum(report.calculations?.basicPercentage ?? ((Number(report.contractValue || report.calculations?.contractVal) > 0) ? (((report.basicItems || []).reduce((acc, it) => acc + (Number(it.executedValue) || 0), 0) / Number(report.contractValue || report.calculations?.contractVal)) * 100) : 0), 2, 2)}
                     </td>
                   </tr>
 
@@ -1388,7 +1388,7 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
                 <div style={{ padding: '3px', borderLeft: '1px solid #000000' }}>
                   <div style={{ fontSize: '0.68rem', color: '#475569', fontWeight: 800 }}>قيمة العقد المعتمدة</div>
                   <div style={{ fontSize: '0.84rem', fontWeight: 900, color: '#000000' }} dir="ltr">
-                    {fmtNum(report.contractValue || report.calculations?.contractVal || 897665675.03, 3, 3)} د.ل
+                    {fmtNum(report.contractValue || report.calculations?.contractVal || 0, 3, 3)} د.ل
                   </div>
                 </div>
                 <div style={{ padding: '3px', borderLeft: '1px solid #000000' }}>
@@ -1400,13 +1400,13 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
                 <div style={{ padding: '3px', borderLeft: '1px solid #000000' }}>
                   <div style={{ fontSize: '0.68rem', color: '#c2410c', fontWeight: 800 }}>المتبقي المالي من العقد</div>
                   <div style={{ fontSize: '0.84rem', fontWeight: 900, color: '#ea580c' }} dir="ltr">
-                    {fmtNum(report.calculations?.grandRemainingVal || Math.max(0, (report.contractValue || report.calculations?.contractVal || 897665675.03) - (report.basicItems || []).reduce((acc, it) => acc + (Number(it.executedValue) || 0), 0)))} د.ل
+                    {fmtNum(report.calculations?.grandRemainingVal ?? Math.max(0, (Number(report.contractValue || report.calculations?.contractVal) || 0) - (report.basicItems || []).reduce((acc, it) => acc + (Number(it.executedValue) || 0), 0)))} د.ل
                   </div>
                 </div>
                 <div style={{ padding: '3px' }}>
                   <div style={{ fontSize: '0.68rem', color: '#1e40af', fontWeight: 800 }}>نسبة الإنجاز المالي الإجمالية</div>
                   <div style={{ fontSize: '0.88rem', fontWeight: 900, color: '#1d4ed8' }} dir="ltr">
-                    %{fmtNum(report.calculations?.basicPercentage || (((report.basicItems || []).reduce((acc, it) => acc + (Number(it.executedValue) || 0), 0) / (report.contractValue || report.calculations?.contractVal || 897665675.03)) * 100), 2, 2)}
+                    %{fmtNum(report.calculations?.basicPercentage ?? ((Number(report.contractValue || report.calculations?.contractVal) > 0) ? (((report.basicItems || []).reduce((acc, it) => acc + (Number(it.executedValue) || 0), 0) / Number(report.contractValue || report.calculations?.contractVal)) * 100) : 0), 2, 2)}
                   </div>
                 </div>
               </div>
@@ -1721,8 +1721,8 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
 
                 <div style={{ textAlign: 'left', direction: 'ltr', fontSize: '0.88rem', fontWeight: 800, color: '#000000' }}>
                   <div><strong>Report No:</strong> {report.reportNumber || 'EQP-REP-2026'}</div>
-                  <div><strong>Date:</strong> {report.dateFormatted || (report.date ? report.date.split('T')[0] : '2026-10-29')}</div>
-                  <div><strong>Project:</strong> Road Project (360 km)</div>
+                  <div><strong>Date:</strong> {report.dateFormatted || (report.date ? report.date.split('T')[0] : '')}</div>
+                  <div><strong>Project:</strong> Road Works Management</div>
                 </div>
               </div>
 
@@ -1740,7 +1740,7 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
                   كشف وسجل حصر المعدات والآليات الميدانية العاملة بالمشروع
                 </h1>
                 <p style={{ margin: '0.25rem 0 0', fontSize: '0.9rem', fontWeight: 800 }}>
-                  مشروع صيانة وتطوير الطريق بطول 360 كم (المرحلة الأولى: 226.08 كم • المرحلة الثانية: 133.92 كم)
+                  إدارة أعمال الطريق • المرحلة الأولى والمرحلة الثانية
                 </p>
               </div>
 
@@ -2186,7 +2186,7 @@ export const OfficialPrintModal = ({ report, onClose, onForwardReport, currentUs
                     إدارة أعمال الطريق
                   </h2>
                   <h3 style={{ margin: '0.2rem 0 0', fontSize: '1.05rem', fontWeight: 800, color: '#1e3a8a' }}>
-                    مشروع صيانة وتطوير الطريق (360 كم)
+                    مكتب الإشراف والمتابعة الميدانية
                   </h3>
                   <div style={{ fontSize: '0.95rem', fontWeight: 900, color: '#16a34a', marginTop: '0.2rem' }}>
                     {report.reportTitle || report.title || (report.periodicType === 'weekly' ? 'التقرير الأسبوعي التجميعي لأعمال الطريق' : 'التقرير الشهري التجميعي لأعمال الطريق')}

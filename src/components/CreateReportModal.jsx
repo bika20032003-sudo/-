@@ -152,19 +152,19 @@ export const CreateReportModal = ({
   // 4. Two Phase Road Progress State
   // -------------------------------------------------------------
   const [phase1Today, setPhase1Today] = useState('0');
-  const [phase1Total, setPhase1Total] = useState('226083');
-  const [phase2FdrToday, setPhase2FdrToday] = useState('1220');
-  const [phase2McoToday, setPhase2McoToday] = useState('460');
-  const [phase2AsphaltToday, setPhase2AsphaltToday] = useState('1140');
-  const [phase2OtherToday, setPhase2OtherToday] = useState('1000');
+  const [phase1Total, setPhase1Total] = useState('0');
+  const [phase2FdrToday, setPhase2FdrToday] = useState('0');
+  const [phase2McoToday, setPhase2McoToday] = useState('0');
+  const [phase2AsphaltToday, setPhase2AsphaltToday] = useState('0');
+  const [phase2OtherToday, setPhase2OtherToday] = useState('0');
 
   const twoPhaseTodayTotal = useMemo(() => {
     return cleanNum(phase1Today) + cleanNum(phase2FdrToday) + cleanNum(phase2McoToday) + cleanNum(phase2AsphaltToday) + cleanNum(phase2OtherToday);
   }, [phase1Today, phase2FdrToday, phase2McoToday, phase2AsphaltToday, phase2OtherToday]);
 
   const twoPhaseCumulativeTotal = useMemo(() => {
-    return 226083 + 11305 + twoPhaseTodayTotal;
-  }, [twoPhaseTodayTotal]);
+    return cleanNum(phase1Total) + twoPhaseTodayTotal;
+  }, [phase1Total, twoPhaseTodayTotal]);
 
   // Handle Type Change
   const handleTypeSelect = (type) => {
@@ -284,48 +284,48 @@ export const CreateReportModal = ({
       };
     } else if (activeType === 'two_phase') {
       targetTab = 'road-progress';
-      targetSectionName = 'قسم متابعة إنجاز الطريق (360 كم)';
+      targetSectionName = 'قسم متابعة إنجاز الطريق';
       payload = {
         reportNumber: reportNumber.trim() || `PHASE-REP-${Date.now().toString().slice(-4)}`,
         date: new Date(reportDate).toISOString(),
         dateFormatted: reportDate,
         dayName: day,
         title: `بيان أعمال إنجاز المرحلتين يوم ${day} ${reportDate}`,
-        projectName: 'مشروع صيانة وتطوير الطريق (360 كم)',
+        projectName: 'إدارة أعمال الطريق',
         reportType: 'تقرير إنجاز المرحلتين',
-        sector: 'المرحلتين الأولى والثانية (360 كم)',
+        sector: 'المرحلتين الأولى والثانية',
         isTwoPhaseProgressReport: true,
         phase1Items: [
-          { id: 1, category: 'basic', name: 'طبقة إعادة التدوير (FDR)', todayMeters: '0', totalMeters: '226083', dailyTarget: '800', varianceMeters: '—', notes: 'مكتملة بالكامل بالمرحلة الأولى', color: '#16a34a', shortName: 'إعادة تدوير' },
-          { id: 2, category: 'basic', name: 'رش طبقة التشريب (MCO)', todayMeters: '0', totalMeters: '226083', dailyTarget: '800', varianceMeters: '—', notes: 'مكتملة بالكامل بالمرحلة الأولى', color: '#0284c7', shortName: 'رش تشريب' },
-          { id: 3, category: 'basic', name: 'طبقة الاسفلت المحسن', todayMeters: '0', totalMeters: '226083', dailyTarget: '800', varianceMeters: '—', notes: 'مكتملة بالكامل بالمرحلة الأولى', color: '#0f172a', shortName: 'اسفلت محسن' },
-          { id: 4, category: 'additional', name: 'فرمة اولي بدون اسمنت(FDR)', todayMeters: '0', totalMeters: '226083', dailyTarget: '800', varianceMeters: '—', notes: 'مكتملة بالكامل بالمرحلة الأولى', color: '#22c55e', shortName: 'فرم بدون أسمنت' },
-          { id: 5, category: 'additional', name: 'طبقة أساس حبيبي', todayMeters: '0', totalMeters: '226083', dailyTarget: '800', varianceMeters: '—', notes: 'مكتملة بالكامل بالمرحلة الأولى', color: '#ea580c', shortName: 'أساس حبيبي' },
-          { id: 6, category: 'additional', name: 'الطريق الخدمي', todayMeters: '0', totalMeters: '226218', dailyTarget: '800', varianceMeters: '—', notes: 'مكتملة بالكامل بالمرحلة الأولى', color: '#eab308', shortName: 'طريق خدمي' }
+          { id: 1, category: 'basic', name: 'طبقة إعادة التدوير (FDR)', todayMeters: '0', totalMeters: '0', dailyTarget: '', varianceMeters: '', notes: '', color: '#16a34a', shortName: 'إعادة تدوير' },
+          { id: 2, category: 'basic', name: 'رش طبقة التشريب (MCO)', todayMeters: '0', totalMeters: '0', dailyTarget: '', varianceMeters: '', notes: '', color: '#0284c7', shortName: 'رش تشريب' },
+          { id: 3, category: 'basic', name: 'طبقة الاسفلت المحسن', todayMeters: '0', totalMeters: '0', dailyTarget: '', varianceMeters: '', notes: '', color: '#0f172a', shortName: 'اسفلت محسن' },
+          { id: 4, category: 'additional', name: 'فرمة اولي بدون اسمنت(FDR)', todayMeters: '0', totalMeters: '0', dailyTarget: '', varianceMeters: '', notes: '', color: '#22c55e', shortName: 'فرم بدون أسمنت' },
+          { id: 5, category: 'additional', name: 'طبقة أساس حبيبي', todayMeters: '0', totalMeters: '0', dailyTarget: '', varianceMeters: '', notes: '', color: '#ea580c', shortName: 'أساس حبيبي' },
+          { id: 6, category: 'additional', name: 'الطريق الخدمي', todayMeters: '0', totalMeters: '0', dailyTarget: '', varianceMeters: '', notes: '', color: '#eab308', shortName: 'طريق خدمي' }
         ],
         phase2Items: [
-          { id: 1, category: 'basic', name: 'طبقة إعادة التدوير (FDR)', todayMeters: String(cleanNum(phase2FdrToday)), totalMeters: String(15020 + cleanNum(phase2FdrToday)), dailyTarget: '800', varianceMeters: (cleanNum(phase2FdrToday) - 800).toFixed(2), notes: 'منجز معتمد بالتقرير اليومي', color: '#16a34a', shortName: 'إعادة تدوير' },
-          { id: 2, category: 'basic', name: 'رش طبقة التشريب (MCO)', todayMeters: String(cleanNum(phase2McoToday)), totalMeters: String(9950 + cleanNum(phase2McoToday)), dailyTarget: '800', varianceMeters: (cleanNum(phase2McoToday) - 800).toFixed(2), notes: 'منجز معتمد بالتقرير اليومي', color: '#0284c7', shortName: 'رش تشريب' },
-          { id: 3, category: 'basic', name: 'طبقة الاسفلت المحسن', todayMeters: String(cleanNum(phase2AsphaltToday)), totalMeters: String(7020 + cleanNum(phase2AsphaltToday)), dailyTarget: '800', varianceMeters: (cleanNum(phase2AsphaltToday) - 800).toFixed(2), notes: 'منجز معتمد بالتقرير اليومي', color: '#0f172a', shortName: 'اسفلت محسن' },
-          { id: 4, category: 'additional', name: 'فرمة اولي بدون اسمنت(FDR)', todayMeters: '500', totalMeters: '16210', dailyTarget: '800', varianceMeters: '-300.00', notes: 'منجز معتمد بالتقرير اليومي', color: '#22c55e', shortName: 'فرم بدون أسمنت' },
-          { id: 5, category: 'additional', name: 'طبقة أساس حبيبي', todayMeters: '500', totalMeters: '10410', dailyTarget: '800', varianceMeters: '-300.00', notes: 'منجز معتمد بالتقرير اليومي', color: '#ea580c', shortName: 'أساس حبيبي' },
-          { id: 6, category: 'additional', name: 'الطريق الخدمي', todayMeters: '0', totalMeters: '15230', dailyTarget: '800', varianceMeters: '-800.00', notes: 'منجز معتمد بالتقرير اليومي', color: '#eab308', shortName: 'طريق خدمي' }
+          { id: 1, category: 'basic', name: 'طبقة إعادة التدوير (FDR)', todayMeters: String(cleanNum(phase2FdrToday)), totalMeters: String(cleanNum(phase2FdrToday)), dailyTarget: '', varianceMeters: '', notes: 'منجز بالتقرير اليومي', color: '#16a34a', shortName: 'إعادة تدوير' },
+          { id: 2, category: 'basic', name: 'رش طبقة التشريب (MCO)', todayMeters: String(cleanNum(phase2McoToday)), totalMeters: String(cleanNum(phase2McoToday)), dailyTarget: '', varianceMeters: '', notes: 'منجز بالتقرير اليومي', color: '#0284c7', shortName: 'رش تشريب' },
+          { id: 3, category: 'basic', name: 'طبقة الاسفلت المحسن', todayMeters: String(cleanNum(phase2AsphaltToday)), totalMeters: String(cleanNum(phase2AsphaltToday)), dailyTarget: '', varianceMeters: '', notes: 'منجز بالتقرير اليومي', color: '#0f172a', shortName: 'اسفلت محسن' },
+          { id: 4, category: 'additional', name: 'فرمة اولي بدون اسمنت(FDR)', todayMeters: '0', totalMeters: '0', dailyTarget: '', varianceMeters: '', notes: '', color: '#22c55e', shortName: 'فرم بدون أسمنت' },
+          { id: 5, category: 'additional', name: 'طبقة أساس حبيبي', todayMeters: '0', totalMeters: '0', dailyTarget: '', varianceMeters: '', notes: '', color: '#ea580c', shortName: 'أساس حبيبي' },
+          { id: 6, category: 'additional', name: 'الطريق الخدمي', todayMeters: '0', totalMeters: '0', dailyTarget: '', varianceMeters: '', notes: '', color: '#eab308', shortName: 'طريق خدمي' }
         ],
         combinedItems: [
-          { id: 1, category: 'basic', name: 'طبقة إعادة التدوير (FDR)', todayMeters: String(cleanNum(phase2FdrToday)), totalMeters: String(241103 + cleanNum(phase2FdrToday)), readyToWorkMeters: '', notes: 'الجاهز للعمل بالبند (طبقة التشريب وقيد موافقة استشاري)', color: '#16a34a', shortName: 'إعادة تدوير' },
-          { id: 2, category: 'basic', name: 'رش طبقة التشريب (MCO)', todayMeters: String(cleanNum(phase2McoToday)), totalMeters: String(236033 + cleanNum(phase2McoToday)), readyToWorkMeters: '', notes: 'الجاهز للعمل بالبند (طبقة الأساس وقيد موافقة استشاري)', color: '#0284c7', shortName: 'رش تشريب' },
-          { id: 3, category: 'basic', name: 'طبقة الاسفلت المحسن', todayMeters: String(cleanNum(phase2AsphaltToday)), totalMeters: String(233103 + cleanNum(phase2AsphaltToday)), readyToWorkMeters: '2253.00', notes: '', color: '#0f172a', shortName: 'اسفلت محسن' },
-          { id: 4, category: 'additional', name: 'فرمة اولي بدون اسمنت(FDR)', todayMeters: '500', totalMeters: '242293', readyToWorkMeters: '', notes: '', color: '#22c55e', shortName: 'فرم بدون أسمنت' },
-          { id: 5, category: 'additional', name: 'طبقة أساس حبيبي', todayMeters: '500', totalMeters: '236493', readyToWorkMeters: '5717.00', notes: 'الجاهز للعمل بالبند (فرم أولى وقيد موافقة استشاري)', color: '#ea580c', shortName: 'أساس حبيبي' },
-          { id: 6, category: 'additional', name: 'الطريق الخدمي', todayMeters: '0', totalMeters: '241448', readyToWorkMeters: '', notes: '', color: '#eab308', shortName: 'طريق خدمي' }
+          { id: 1, category: 'basic', name: 'طبقة إعادة التدوير (FDR)', todayMeters: String(cleanNum(phase2FdrToday)), totalMeters: String(cleanNum(phase2FdrToday)), readyToWorkMeters: '', notes: '', color: '#16a34a', shortName: 'إعادة تدوير' },
+          { id: 2, category: 'basic', name: 'رش طبقة التشريب (MCO)', todayMeters: String(cleanNum(phase2McoToday)), totalMeters: String(cleanNum(phase2McoToday)), readyToWorkMeters: '', notes: '', color: '#0284c7', shortName: 'رش تشريب' },
+          { id: 3, category: 'basic', name: 'طبقة الاسفلت المحسن', todayMeters: String(cleanNum(phase2AsphaltToday)), totalMeters: String(cleanNum(phase2AsphaltToday)), readyToWorkMeters: '', notes: '', color: '#0f172a', shortName: 'اسفلت محسن' },
+          { id: 4, category: 'additional', name: 'فرمة اولي بدون اسمنت(FDR)', todayMeters: '0', totalMeters: '0', readyToWorkMeters: '', notes: '', color: '#22c55e', shortName: 'فرم بدون أسمنت' },
+          { id: 5, category: 'additional', name: 'طبقة أساس حبيبي', todayMeters: '0', totalMeters: '0', readyToWorkMeters: '', notes: '', color: '#ea580c', shortName: 'أساس حبيبي' },
+          { id: 6, category: 'additional', name: 'الطريق الخدمي', todayMeters: '0', totalMeters: '0', readyToWorkMeters: '', notes: '', color: '#eab308', shortName: 'طريق خدمي' }
         ],
         remainingItems: [
-          { id: 1, group: 'A', name: 'المتبقي من الفرمة الأولى', phase1: '150.00', phase2: '117677.00', total: '117677.00', notes: 'من احتياج الصيانة' },
-          { id: 2, group: 'A', name: 'المتبقي من الفرمة الثانية', phase1: '183.00', phase2: '117777.00', total: '117777.00', notes: 'جزء السنارة المنهارة' },
-          { id: 3, group: 'A', name: 'المتبقي من الأساس', phase1: '183.00', phase2: '123507.00', total: '123507.00', notes: '' },
-          { id: 4, group: 'B', name: 'المتبقي من طبقة التشريب', phase1: '150.00', phase2: '123507.00', total: '123507.00', notes: '' },
-          { id: 5, group: 'B', name: 'المتبقي من الاسفلت', phase1: '150.00', phase2: '125625.00', total: '125775.00', notes: '' },
-          { id: 6, group: 'B', name: 'طول الطريق الخدمي العامل', phase1: '', phase2: '', total: '8080.00', notes: 'كيلومتر' }
+          { id: 1, group: 'A', name: 'المتبقي من الفرمة الأولى', phase1: '', phase2: '', total: '', notes: '' },
+          { id: 2, group: 'A', name: 'المتبقي من الفرمة الثانية', phase1: '', phase2: '', total: '', notes: '' },
+          { id: 3, group: 'A', name: 'المتبقي من الأساس', phase1: '', phase2: '', total: '', notes: '' },
+          { id: 4, group: 'B', name: 'المتبقي من طبقة التشريب', phase1: '', phase2: '', total: '', notes: '' },
+          { id: 5, group: 'B', name: 'المتبقي من الاسفلت', phase1: '', phase2: '', total: '', notes: '' },
+          { id: 6, group: 'B', name: 'طول الطريق الخدمي العامل', phase1: '', phase2: '', total: '', notes: '' }
         ],
         uploadedBy: currentUser?.name || sectorDirector,
         sectorDirector,

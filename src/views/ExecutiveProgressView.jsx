@@ -16,7 +16,7 @@ export const ExecutiveProgressView = ({ currentUser, onNavigateTab, onPrintRepor
         const local = localStorage.getItem('executive_progress_data');
         if (local) {
           const parsed = JSON.parse(local);
-          if (Array.isArray(parsed?.basicItems) && parsed.basicItems.length >= 5) {
+          if (parsed && Array.isArray(parsed.basicItems)) {
             return parsed;
           }
         }
@@ -34,7 +34,7 @@ export const ExecutiveProgressView = ({ currentUser, onNavigateTab, onPrintRepor
       try {
         setLoading(true);
         const res = await fastFetch('/api/executive-progress');
-        if (res && res.success && res.data && Array.isArray(res.data.basicItems) && res.data.basicItems.length >= 5 && isMounted) {
+        if (res && res.success && res.data && Array.isArray(res.data.basicItems) && isMounted) {
           setExecutiveData(res.data);
           try {
             localStorage.setItem('executive_progress_data', JSON.stringify(res.data));
@@ -50,7 +50,7 @@ export const ExecutiveProgressView = ({ currentUser, onNavigateTab, onPrintRepor
 
     // Listen to real-time updates from form and sync engine
     const handleUpdate = (e) => {
-      if (e?.detail && Array.isArray(e.detail.basicItems) && e.detail.basicItems.length >= 5 && isMounted) {
+      if (e?.detail && Array.isArray(e.detail.basicItems) && isMounted) {
         setExecutiveData(e.detail);
       }
     };
@@ -70,8 +70,8 @@ export const ExecutiveProgressView = ({ currentUser, onNavigateTab, onPrintRepor
     return val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 3 });
   };
 
-  // Financial summary
-  const contractVal = Number(executiveData.contractValue) || 897665675.03;
+  // Financial summary (starts at 0 until entered)
+  const contractVal = Number(executiveData.contractValue) || 0;
   
   // البنود الأساسية فقط هي التي تُجمع وتُحسب طبقاً لتوجيهات جهاز الإشراف
   const basicExecutedSum = (executiveData.basicItems || []).reduce((acc, it) => acc + (Number(it.executedValue) || 0), 0);
@@ -164,7 +164,7 @@ export const ExecutiveProgressView = ({ currentUser, onNavigateTab, onPrintRepor
               </span>
             </div>
             <p style={{ margin: '0.35rem 0 0', fontSize: '0.88rem', color: '#cbd5e1' }}>
-              {(executiveData.projectName && !String(executiveData.projectName).includes('أوباري') && !String(executiveData.projectName).includes('اوباري')) ? executiveData.projectName : 'مشروع صيانة وتطوير الطريق بطول 360 كيلومتر'} | قيمة العقد: <strong>{fmt(contractVal)} د.ل</strong>
+              {(executiveData.projectName && !String(executiveData.projectName).includes('أوباري') && !String(executiveData.projectName).includes('اوباري')) ? executiveData.projectName : 'إدارة أعمال الطريق'} | قيمة العقد: <strong>{fmt(contractVal)} د.ل</strong>
             </p>
           </div>
         </div>
@@ -422,7 +422,7 @@ export const ExecutiveProgressView = ({ currentUser, onNavigateTab, onPrintRepor
                 مقارنة نسب الإنجاز حسب الأقسام المعتمدة في الموقف التنفيذي
               </h2>
               <span style={{ fontSize: '0.82rem', color: '#64748b' }}>
-                إدارة أعمال الطريق (360 كم)
+                إدارة أعمال الطريق
               </span>
             </div>
 

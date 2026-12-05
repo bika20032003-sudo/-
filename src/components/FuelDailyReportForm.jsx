@@ -36,7 +36,7 @@ export const initialFuelDailyData = {
   isFuelReport: true,
   sector: 'المسار العام للطريق',
   fuelOfficer: 'مسؤول الوقود والمحروقات بالموقع',
-  headOfSupervision: 'م. عبدالسلام ابريكاو (رئيس جهاز الإشراف)',
+  headOfSupervision: 'رئيس جهاز الإشراف',
   totalDispatchedLiters: 0.00,
   totalReceivedLiters: 0.00,
   totalRemainingLiters: 0.00,
@@ -110,7 +110,7 @@ export const normalizeFuelReport = (data) => {
     reportNumber: data.reportNumber || '',
     reportTitle: data.reportTitle || data.title || 'تقرير كميات الوقود اليومية',
     fuelOfficer: data.fuelOfficer || (data.uploadedBy ? data.uploadedBy.split('(')[0].trim() : 'مسؤول الوقود بالموقع'),
-    headOfSupervision: data.headOfSupervision || (data.approvedBy || 'م. عبدالسلام ابريكاو (رئيس جهاز الإشراف)'),
+    headOfSupervision: data.headOfSupervision || (data.approvedBy || 'رئيس جهاز الإشراف'),
     fuelItems: normalizedItems
   };
 };
@@ -156,24 +156,24 @@ export const FuelDailyReportForm = ({
       };
     }
     const OFFICIAL_MAP = {
-      'admin': { name: 'م. حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
-      'dev': { name: 'م. حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
-      'developer': { name: 'م. حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
-      'development': { name: 'م. حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
-      'حساب التطوير': { name: 'م. حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
-      'project_manager': { name: 'م. عبدالرحمن الأنصاري', role: 'مدير المشروع' },
-      'alansari': { name: 'م. عبدالرحمن الأنصاري', role: 'مدير المشروع' },
-      'manager': { name: 'م. عبدالرحمن الأنصاري', role: 'مدير المشروع' },
-      'abrikaw': { name: 'م. عبدالسلام ابريكاو', role: 'رئيس جهاز الإشراف والمتابعة' },
-      'admin_sectors': { name: 'م. عبدالسلام ابريكاو', role: 'رئيس جهاز الإشراف والمتابعة' },
-      'sectors': { name: 'م. عبدالسلام ابريكاو', role: 'رئيس جهاز الإشراف والمتابعة' },
-      'saleh_quality': { name: 'م. صالح حماد', role: 'مسؤول ضبط ومراقبة الجودة الفنية' },
-      'quality': { name: 'م. صالح حماد', role: 'مسؤول ضبط ومراقبة الجودة الفنية' },
-      'hammad': { name: 'م. صالح حماد', role: 'مسؤول ضبط ومراقبة الجودة الفنية' },
-      'salah_alarabi': { name: 'م. صلاح العربي', role: 'مهندس مشرف (المرحلة الأولى)' },
-      'sector_a': { name: 'م. صلاح العربي', role: 'مهندس مشرف (المرحلة الأولى)' },
-      'issa_altahir': { name: 'م. عيسى الطاهر', role: 'مهندس مشرف (المرحلة الثانية)' },
-      'sector_b': { name: 'م. عيسى الطاهر', role: 'مهندس مشرف (المرحلة الثانية)' }
+      'admin': { name: 'حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
+      'dev': { name: 'حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
+      'developer': { name: 'حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
+      'development': { name: 'حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
+      'حساب التطوير': { name: 'حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
+      'project_manager': { name: 'مدير المشروع', role: 'مدير المشروع' },
+      'alansari': { name: 'مدير المشروع', role: 'مدير المشروع' },
+      'manager': { name: 'مدير المشروع', role: 'مدير المشروع' },
+      'abrikaw': { name: 'رئيس جهاز الإشراف', role: 'رئيس جهاز الإشراف والمتابعة' },
+      'admin_sectors': { name: 'رئيس جهاز الإشراف', role: 'رئيس جهاز الإشراف والمتابعة' },
+      'sectors': { name: 'رئيس جهاز الإشراف', role: 'رئيس جهاز الإشراف والمتابعة' },
+      'saleh_quality': { name: 'مسؤول الجودة', role: 'مسؤول ضبط ومراقبة الجودة الفنية' },
+      'quality': { name: 'مسؤول الجودة', role: 'مسؤول ضبط ومراقبة الجودة الفنية' },
+      'hammad': { name: 'مسؤول الجودة', role: 'مسؤول ضبط ومراقبة الجودة الفنية' },
+      'salah_alarabi': { name: 'مهندس مشرف (المرحلة الأولى)', role: 'مهندس مشرف (المرحلة الأولى)' },
+      'sector_a': { name: 'مهندس مشرف (المرحلة الأولى)', role: 'مهندس مشرف (المرحلة الأولى)' },
+      'issa_altahir': { name: 'مهندس مشرف (المرحلة الثانية)', role: 'مهندس مشرف (المرحلة الثانية)' },
+      'sector_b': { name: 'مهندس مشرف (المرحلة الثانية)', role: 'مهندس مشرف (المرحلة الثانية)' }
     };
     const uKey = String(currentUser?.username || '').toLowerCase().trim();
     if (OFFICIAL_MAP[uKey]) return OFFICIAL_MAP[uKey];
@@ -477,8 +477,8 @@ export const FuelDailyReportForm = ({
   // Prepare full printable report object
   const getFullPrintableReport = () => {
     const rawItems = currentData.fuelItems || [];
-    const repDate = reportData.reportDate || '2026-10-24';
-    const slashDate = reportData.formattedSlashDate || '24/10/2026';
+    const repDate = reportData.reportDate || new Date().toISOString().split('T')[0];
+    const slashDate = reportData.formattedSlashDate || '';
 
     return {
       id: reportData.id || ('fuel-daily-' + repDate),
@@ -490,18 +490,18 @@ export const FuelDailyReportForm = ({
       reportNumber: reportData.reportNumber || '',
       date: repDate ? new Date(repDate).toISOString() : new Date().toISOString(),
       reportDate: repDate,
-      dayName: (reportData.dayName || 'السبت').replace(/^(يوم\s*)+/gi, '').trim() || 'السبت',
+      dayName: (reportData.dayName || '').replace(/^(يوم\s*)+/gi, '').trim(),
       formattedSlashDate: slashDate,
       dateFormatted: slashDate,
       sector: reportData.sector || 'المسار العام للطريق',
       fuelOfficer: reportData.fuelOfficer || resolvedAuthor.name,
-      headOfSupervision: reportData.headOfSupervision || 'م. عبدالسلام ابريكاو (رئيس جهاز الإشراف)',
+      headOfSupervision: reportData.headOfSupervision || 'رئيس جهاز الإشراف',
       fuelAmount: calculatedTotals.totalDispatched,
       totalDispatchedLiters: calculatedTotals.totalDispatched,
       totalReceivedLiters: calculatedTotals.totalReceived,
       totalRemainingLiters: calculatedTotals.totalRemaining,
       uploadedBy: `${resolvedAuthor.name} (${resolvedAuthor.role})`,
-      approvedBy: reportData.headOfSupervision || 'م. عبدالسلام ابريكاو',
+      approvedBy: reportData.headOfSupervision || 'رئيس جهاز الإشراف',
       fuelItems: rawItems.map((r, idx) => ({
         id: r.id || (Date.now() + idx),
         index: idx + 1,
@@ -828,30 +828,6 @@ export const FuelDailyReportForm = ({
                 title="تحديد تاريخ اليوم"
               >
                 اليوم
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setReportData(prev => ({
-                    ...prev,
-                    reportDate: '2026-10-24',
-                    formattedSlashDate: '24/10/2026',
-                    dayName: 'السبت'
-                  }));
-                }}
-                style={{
-                  fontSize: '0.72rem',
-                  fontWeight: 800,
-                  padding: '0.25rem 0.5rem',
-                  borderRadius: '6px',
-                  background: '#fef3c7',
-                  border: '1px solid #fde68a',
-                  color: '#92400e',
-                  cursor: 'pointer'
-                }}
-                title="تحديد التاريخ المعتمد 24-10-2026"
-              >
-                24/10
               </button>
             </div>
           </div>

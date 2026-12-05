@@ -1,66 +1,67 @@
 import React, { useState } from 'react';
 import { ShieldCheck, Eye, EyeOff, AlertCircle, Facebook, User, Lock, LogIn } from 'lucide-react';
+import { resolveRoleOnlyName } from '../utils/cleanSlateBoot.js';
 
-// ===== Official Supervision Agency Hierarchy (أعضاء جهاز الإشراف) =====
+// ===== Official Supervision Agency Hierarchy (أدوار جهاز الإشراف) =====
 const DEFAULT_USERS = [
   {
     id: 1,
     username: 'admin',
-    name: 'م. حساب التطوير',
+    name: 'حساب التطوير',
     role: 'حساب التطوير',
     title: 'حساب التطوير والإشراف البرمجي الكامل',
     sector: 'all',
-    email: 'dev@mot.gov.ly',
+    email: 'dev@portal.local',
     password: 'admin1234'
   },
   {
     id: 2,
     username: 'abrikaw',
-    name: 'م. عبدالسلام ابريكاو',
+    name: 'رئيس جهاز الإشراف',
     role: 'رئيس جهاز الإشراف',
     title: 'رئيس جهاز الإشراف والمتابعة',
     sector: 'all',
-    email: 'abrikaw@mot.gov.ly',
+    email: 'head@portal.local',
     password: 'abrikaw123'
   },
   {
     id: 3,
     username: 'saleh_quality',
-    name: 'م. صالح حماد',
+    name: 'مسؤول الجودة',
     role: 'مسؤول الجودة',
     title: 'مسؤول ضبط ومراقبة الجودة الفنية',
     sector: 'all',
-    email: 'hammad.quality@mot.gov.ly',
+    email: 'quality@portal.local',
     password: 'quality123'
   },
   {
     id: 4,
     username: 'salah_alarabi',
-    name: 'م. صلاح العربي',
+    name: 'مهندس مشرف (المرحلة الأولى)',
     role: 'مهندس مشرف (المرحلة الأولى)',
     title: 'مهندس مشرف - المرحلة الأولى',
     sector: 'المرحلة الأولى',
-    email: 'alarabi.phase1@mot.gov.ly',
+    email: 'phase1@portal.local',
     password: 'sectora123'
   },
   {
     id: 5,
     username: 'issa_altahir',
-    name: 'م. عيسى الطاهر',
+    name: 'مهندس مشرف (المرحلة الثانية)',
     role: 'مهندس مشرف (المرحلة الثانية)',
     title: 'مهندس مشرف - المرحلة الثانية',
     sector: 'المرحلة الثانية',
-    email: 'altahir.phase2@mot.gov.ly',
+    email: 'phase2@portal.local',
     password: 'sectorb123'
   },
   {
     id: 6,
     username: 'project_manager',
-    name: 'م. عبدالرحمن الأنصاري',
+    name: 'مدير المشروع',
     role: 'مدير المشروع',
     title: 'مدير المشروع (جهاز الإشراف)',
     sector: 'all',
-    email: 'alansari@mot.gov.ly',
+    email: 'manager@portal.local',
     password: 'admin1234'
   }
 ];
@@ -73,31 +74,22 @@ const ALIASES = {
   'development': 'admin',
   'تطوير': 'admin',
   'حساب التطوير': 'admin',
-  'م. حساب التطوير': 'admin',
-  'alansari': 'project_manager',
   'project_manager': 'project_manager',
   'manager': 'project_manager',
   'مدير المشروع': 'project_manager',
-  'م. عبدالرحمن الأنصاري': 'project_manager',
-  'عبدالرحمن': 'project_manager',
   'admin_sectors': 'abrikaw',
   'sectors': 'abrikaw',
   'abrikaw': 'abrikaw',
-  'م. عبدالسلام ابريكاو': 'abrikaw',
-  'ابريكاو': 'abrikaw',
+  'رئيس جهاز الإشراف': 'abrikaw',
   'sector_a': 'salah_alarabi',
   'salah_alarabi': 'salah_alarabi',
-  'صلاح': 'salah_alarabi',
-  'م. صلاح العربي': 'salah_alarabi',
+  'مهندس مشرف (المرحلة الأولى)': 'salah_alarabi',
   'sector_b': 'issa_altahir',
   'issa_altahir': 'issa_altahir',
-  'عيسى': 'issa_altahir',
-  'م. عيسى الطاهر': 'issa_altahir',
+  'مهندس مشرف (المرحلة الثانية)': 'issa_altahir',
   'quality': 'saleh_quality',
   'saleh_quality': 'saleh_quality',
-  'صالح': 'saleh_quality',
-  'م. صالح حماد': 'saleh_quality',
-  'hammad': 'saleh_quality'
+  'مسؤول الجودة': 'saleh_quality'
 };
 
 /**
@@ -235,7 +227,7 @@ export function getSystemUsers() {
   } catch (e) {
     console.warn('Error reading saved passwords:', e);
   }
-  return users;
+  return users.map(u => resolveRoleOnlyName(u));
 }
 
 /**
@@ -441,7 +433,7 @@ export const LoginPage = ({ onLoginSuccess }) => {
                 <h1 className="promo-title">
                   إدارة ميدانية وتنفيذية متكاملة.
                   <br />
-                  <span className="highlight">منظومة إدارة أعمال الطريق (360 كم).</span>
+                  <span className="highlight">منظومة إدارة أعمال الطريق.</span>
                 </h1>
 
                 <p className="promo-description">

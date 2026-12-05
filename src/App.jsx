@@ -2,22 +2,26 @@ import React, { useState } from 'react';
 import { LoginPage } from './components/LoginPage';
 import { MainSystem } from './views/MainSystem';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { resolveRoleOnlyName, runCleanSlateBootMigration } from './utils/cleanSlateBoot';
+
+runCleanSlateBootMigration();
 
 export const App = () => {
     const [currentUser, setCurrentUser] = useState(() => {
       try {
         const saved = localStorage.getItem('portal_logged_user');
-        return saved ? JSON.parse(saved) : null;
+        return saved ? resolveRoleOnlyName(JSON.parse(saved)) : null;
       } catch (e) {
         return null;
       }
     });
 
     const handleLoginSuccess = (user) => {
+      const cleanUser = resolveRoleOnlyName(user);
       try {
-        localStorage.setItem('portal_logged_user', JSON.stringify(user));
+        localStorage.setItem('portal_logged_user', JSON.stringify(cleanUser));
       } catch (e) {}
-      setCurrentUser(user);
+      setCurrentUser(cleanUser);
     };
 
     const handleLogout = () => {

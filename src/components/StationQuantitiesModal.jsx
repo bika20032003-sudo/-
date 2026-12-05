@@ -277,7 +277,7 @@ export const StationQuantitiesModal = ({ isOpen, onClose, onApplyTotals }) => {
                 حاسبة محطات وكميات طبقات الرصف الميدانية (حساب تلقائي)
               </h2>
               <span style={{ fontSize: '0.82rem', opacity: 0.9 }}>
-                إدارة أعمال الطريق (360 كم) • مطابقة لملفات الإكسل المعتمدة 29/10/2026
+                إدارة أعمال الطريق • حاسبة المحطات والكميات الميدانية
               </span>
             </div>
           </div>

@@ -13,202 +13,20 @@ import { StationQuantitiesModal } from './StationQuantitiesModal';
 import { calculateExecutiveItem, calculateExecutiveTotals, parseCleanNumber, CERTIFIED_RATES } from '../utils/engineeringFormulas.js';
 import { getAllSupervisors, canonicalizeUsername, getSupervisorInfo } from '../utils/supervisionTeam.js';
 
-// Default initial data matching the approved executive progress document (24/10/2026)
+// Default initial data (starts completely empty)
 export const initialExecutiveData = {
-  projectName: 'مشروع صيانة وتطوير الطريق بطول 360 كيلومتر',
+  projectName: 'إدارة أعمال الطريق',
   reportTitle: 'الموقف التنفيذي.',
-  contractValue: 897665675.030,
+  contractValue: 0,
   currency: 'دينار',
-  reportDate: '2026-10-29',
-  reportNumber: '093436_29.10.2026',
-  basicItems: [
-    {
-      id: 1,
-      section: 'أولاً: الدراسة والتصميم',
-      itemNumber: '1',
-      description: 'دراسة وتصميم كامل القطاع ويشمل العمل حساب حجم المرور وأخذ عينات من الطريق الحالي وتحديد حجم الضرر بالإضافة الى تصميم طبقة الاساس المعدل بطريقة ( FDR ) وتصميم طبقات الرصف التي تليها',
-      unit: 'مقطوعية',
-      contractQuantity: 1,
-      executedQuantity: 0.875,
-      remainingQuantity: 0.125,
-      unitRate: 17601287.75,
-      executedValue: 15401126.78,
-      percentage: 87.50,
-      notes: ''
-    },
-    {
-      id: 2,
-      section: 'ثانياً: أعمال الرصف',
-      itemNumber: '2',
-      description: 'كشط جزء من طبقات الاسفلت والاساس الحبيبي القائم وإعادة تدوير المواد الناتجة من عملية الكشط باستخدام تقنية إعادة تدوير كامل الرصف Full Depth Reclamation FDR ( بعد تعديل خواصها بالإضافات اللازمة ) وفرشها في طبقة جديدة اسفل كأساس لجسم الطريق وتشمل كافة الاختبارات اللازمة لتحديد نسب خلط المواد الإضافية وأسمنت والبودرة واستخدام المعدات الخاصة بالعمل والايادي العاملة واختبارات ضبط الجودة حسب المواصفات الفنية وتعليمات المهندس المشرف.',
-      unit: 'م2',
-      contractQuantity: 3060000.00,
-      executedQuantity: 2239792.63,
-      remainingQuantity: 820207.37,
-      unitRate: 119.44,
-      executedValue: 267520831.73,
-      percentage: 73.20,
-      notes: 'محسوبة من أطوال ومساحات المحطات (L41)'
-    },
-    {
-      id: 3,
-      section: 'ثانياً: أعمال الرصف',
-      itemNumber: '3',
-      description: 'توريد ورش طبقة تشريب نوع ( MC0 ) بمعدل 1.5 كجم / م2 على السطح النهائي للأساس الحبيبي بعرض واجهة تشمل ثمن المواد وتكاليف النقل ونظافة السطح قبل رشه والآلات والمعدات والأيدي العاملة وكل ما يلزم لنهو العمل والمعتمدة بالمتر المسطح طبقاً للمواصفات الفنية وتعليمات المهندس المشرف',
-      unit: 'م2',
-      contractQuantity: 3060000.00,
-      executedQuantity: 2179342.47,
-      remainingQuantity: 880657.53,
-      unitRate: 13.73,
-      executedValue: 29922372.11,
-      percentage: 71.22,
-      notes: 'محسوبة من أطوال ومساحات المحطات (F37)'
-    },
-    {
-      id: 4,
-      section: 'ثانياً: أعمال الرصف',
-      itemNumber: '4',
-      description: 'توريد وفرش طبقة اسفلتية سطحية محسنة باستخدام البوليمر بسمك 6 سم وبعرض 9.00 م والدك والتسوية طبقاً للمواصفات الفنية وتعليمات المهندس المشرف',
-      unit: 'م2',
-      contractQuantity: 3060000.00,
-      executedQuantity: 2139464.47,
-      remainingQuantity: 920535.53,
-      unitRate: 145.35,
-      executedValue: 310971160.71,
-      percentage: 69.92,
-      notes: 'محسوبة من أطوال ومساحات المحطات (R37)'
-    },
-    {
-      id: 5,
-      section: 'ثالثاً: الأعمال الإرشادية',
-      itemNumber: '5',
-      description: 'تركيب علامات الإرشاد ويشمل هذا البند توريد وتركيب ودعامات لافتات الإرشاد ووضعها في اماكنها وذلك تشمل توريد الاعمدة واللوحات اللازمة وكذلك ثمن المواد والنقل والتوزيع والطلاء العاكس والكتابة وتثبيت العلامات في المواقع المعتمدة بقواعد خرسانية طبقاً للمواصفات الفنية وتعليمات المهندس المشرف',
-      unit: 'عدد',
-      contractQuantity: 72.00,
-      executedQuantity: 0.00,
-      remainingQuantity: 72.00,
-      unitRate: 1783.99,
-      executedValue: 0.00,
-      percentage: 0.00,
-      notes: ''
-    },
-    {
-      id: 6,
-      section: 'ثالثاً: الأعمال الإرشادية',
-      itemNumber: '6',
-      description: 'تركيب علامات أرضية لتحديد السرعة ( عواكس أرضية ) وتشمل وضع وحواف الطريق حسب المواصفات الفنية المعمول بها',
-      unit: 'عدد',
-      contractQuantity: 1080.00,
-      executedQuantity: 0.00,
-      remainingQuantity: 1080.00,
-      unitRate: 135.04,
-      executedValue: 0.00,
-      percentage: 0.00,
-      notes: ''
-    },
-    {
-      id: 7,
-      section: 'ثالثاً: الأعمال الإرشادية',
-      itemNumber: '7',
-      description: 'تركيب السياج المعدني الواقي ويشمل هذا البند إزالة الاسوار المرنة التالفة والاعمدة المتضررة وإبعادها عن حرم الطريق مع توريد وتركيب أسوار مرنة جديدة في الأماكن وتنظيفها حسب المواصفات.',
-      unit: 'م.ط',
-      contractQuantity: 2160.00,
-      executedQuantity: 500.00,
-      remainingQuantity: 1660.00,
-      unitRate: 1205.23,
-      executedValue: 602615.00,
-      percentage: 23.15,
-      notes: ''
-    },
-    {
-      id: 8,
-      section: 'رابعاً: أعمال الطلاء',
-      itemNumber: '8',
-      description: 'طلاء سطح الطريق ويشمل هذا البند تنظيف سطح الطريق من الاتربة والمواد العالقة وتوريد طلاء',
-      unit: '',
-      contractQuantity: '',
-      executedQuantity: '',
-      remainingQuantity: '',
-      unitRate: '',
-      executedValue: '',
-      percentage: '',
-      notes: 'بند تمهيدي لأعمال الطلاء وتخطيط المسارات'
-    },
-    {
-      id: 9,
-      section: 'رابعاً: أعمال الطلاء',
-      itemNumber: '9',
-      description: 'خطوط صفراء على جانبى الطريق بعرض 15 سم .',
-      unit: 'م.ط',
-      contractQuantity: 720000.00,
-      executedQuantity: 402403.00,
-      remainingQuantity: 317597.00,
-      unitRate: 23.07,
-      executedValue: 9283437.21,
-      percentage: 55.89,
-      notes: ''
-    },
-    {
-      id: 10,
-      section: 'رابعاً: أعمال الطلاء',
-      itemNumber: '10',
-      description: 'خطوط بيضاء متقطعة بمحور الطريق بعرض 15 سم',
-      unit: 'م.ط',
-      contractQuantity: 240000.00,
-      executedQuantity: 180646.00,
-      remainingQuantity: 59354.00,
-      unitRate: 23.07,
-      executedValue: 4167503.22,
-      percentage: 75.27,
-      notes: ''
-    },
-    {
-      id: 11,
-      section: 'رابعاً: أعمال الطلاء',
-      itemNumber: '11',
-      description: 'خطوط بيضاء مستمرة بمحور الطريق بعرض 15 سم .',
-      unit: 'م.ط',
-      contractQuantity: 120000.00,
-      executedQuantity: 19967.00,
-      remainingQuantity: 100033.00,
-      unitRate: 23.07,
-      executedValue: 460638.69,
-      percentage: 16.64,
-      notes: ''
-    }
-  ],
-  additionalItems: [
-    {
-      id: 1,
-      itemNumber: '1',
-      description: 'طبقة أساس حبيبي',
-      unit: 'م3',
-      contractQuantity: '',
-      executedQuantity: 270078.68,
-      remainingQuantity: '',
-      unitRate: 299.52,
-      executedValue: 80893967.36,
-      percentage: '',
-      notes: 'محسوبة من أطوال ومساحات المحطات بسماكة 12.5 سم (AA44)'
-    },
-    {
-      id: 2,
-      itemNumber: '2',
-      description: 'الطريق الخدمي',
-      unit: 'كيلومتر',
-      contractQuantity: '',
-      executedQuantity: 225.623,
-      remainingQuantity: '',
-      unitRate: 59500.00,
-      executedValue: 13424568.50,
-      percentage: '',
-      notes: ''
-    }
-  ],
+  reportDate: '',
+  reportNumber: '',
+  basicItems: [],
+  additionalItems: [],
   signatories: {
     preparedBy: 'جهاز الإشراف الميداني',
-    projectManager: 'م. عبدالرحمن الأنصاري (مدير المشروع)',
-    headOfSupervision: 'م. عبدالسلام ابريكاو (رئيس جهاز الإشراف)'
+    projectManager: 'مدير المشروع',
+    headOfSupervision: 'رئيس جهاز الإشراف'
   }
 };
 
@@ -227,7 +45,7 @@ export const ExecutiveProgressForm = ({
         const local = localStorage.getItem('executive_progress_data');
         if (local) {
           const parsed = JSON.parse(local);
-          if (Array.isArray(parsed?.basicItems) && parsed.basicItems.length >= 5) {
+          if (parsed && typeof parsed === 'object' && Array.isArray(parsed.basicItems)) {
             return parsed;
           }
         }
@@ -254,25 +72,25 @@ export const ExecutiveProgressForm = ({
       isFirstRender.current = false;
       return;
     }
-    if (!data || !Array.isArray(data.basicItems) || data.basicItems.length === 0) return;
+    if (!data || !Array.isArray(data.basicItems)) return;
 
-    const cVal = parseFloat(toCleanLatin(data.contractValue)) || 897665675.03;
+    const cVal = parseFloat(toCleanLatin(data.contractValue)) || 0;
     const bSum = (data.basicItems || []).reduce((acc, it) => acc + (parseFloat(toCleanLatin(it.executedValue)) || 0), 0);
     const aSum = (data.additionalItems || []).reduce((acc, it) => acc + (parseFloat(toCleanLatin(it.executedValue)) || 0), 0);
-    const bPercent = cVal > 0 && bSum > 0 ? parseFloat(((bSum / cVal) * 100).toFixed(2)) : 71.11;
+    const bPercent = cVal > 0 && bSum > 0 ? parseFloat(((bSum / cVal) * 100).toFixed(2)) : 0;
     
     const updatedWithCalc = {
       ...data,
       contractValue: cVal,
-      totalExecutedValue: bSum > 0 ? bSum : 638329685.45,
-      totalRemainingValue: Math.max(0, cVal - (bSum > 0 ? bSum : 638329685.45)),
+      totalExecutedValue: bSum,
+      totalRemainingValue: Math.max(0, cVal - bSum),
       overallFinancialPercentage: bPercent,
-      basicTotals: { executedValue: bSum > 0 ? bSum : 638329685.45, percentage: bPercent },
+      basicTotals: { executedValue: bSum, percentage: bPercent },
       additionalTotals: { executedValue: aSum },
       grandTotals: {
         contractValue: cVal,
-        totalExecutedValue: bSum > 0 ? bSum : 638329685.45,
-        totalRemainingValue: Math.max(0, cVal - (bSum > 0 ? bSum : 638329685.45)),
+        totalExecutedValue: bSum,
+        totalRemainingValue: Math.max(0, cVal - bSum),
         overallFinancialPercentage: bPercent,
         basicItemsPercentage: bPercent
       }
@@ -298,28 +116,28 @@ export const ExecutiveProgressForm = ({
       };
     }
     const OFFICIAL_MAP = {
-      'admin': { name: 'م. حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
-      'dev': { name: 'م. حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
-      'developer': { name: 'م. حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
-      'development': { name: 'م. حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
-      'حساب التطوير': { name: 'م. حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
-      'project_manager': { name: 'م. عبدالرحمن الأنصاري', role: 'مدير المشروع' },
-      'alansari': { name: 'م. عبدالرحمن الأنصاري', role: 'مدير المشروع' },
-      'manager': { name: 'م. عبدالرحمن الأنصاري', role: 'مدير المشروع' },
-      'abrikaw': { name: 'م. عبدالسلام ابريكاو', role: 'رئيس جهاز الإشراف والمتابعة' },
-      'admin_sectors': { name: 'م. عبدالسلام ابريكاو', role: 'رئيس جهاز الإشراف والمتابعة' },
-      'sectors': { name: 'م. عبدالسلام ابريكاو', role: 'رئيس جهاز الإشراف والمتابعة' },
-      'saleh_quality': { name: 'م. صالح حماد', role: 'مسؤول ضبط ومراقبة الجودة الفنية' },
-      'quality': { name: 'م. صالح حماد', role: 'مسؤول ضبط ومراقبة الجودة الفنية' },
-      'hammad': { name: 'م. صالح حماد', role: 'مسؤول ضبط ومراقبة الجودة الفنية' },
-      'salah_alarabi': { name: 'م. صلاح العربي', role: 'مهندس مشرف (المرحلة الأولى)' },
-      'sector_a': { name: 'م. صلاح العربي', role: 'مهندس مشرف (المرحلة الأولى)' },
-      'issa_altahir': { name: 'م. عيسى الطاهر', role: 'مهندس مشرف (المرحلة الثانية)' },
-      'sector_b': { name: 'م. عيسى الطاهر', role: 'مهندس مشرف (المرحلة الثانية)' }
+      'admin': { name: 'حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
+      'dev': { name: 'حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
+      'developer': { name: 'حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
+      'development': { name: 'حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
+      'حساب التطوير': { name: 'حساب التطوير', role: 'حساب التطوير والإشراف البرمجي الكامل' },
+      'project_manager': { name: 'مدير المشروع', role: 'مدير المشروع' },
+      'alansari': { name: 'مدير المشروع', role: 'مدير المشروع' },
+      'manager': { name: 'مدير المشروع', role: 'مدير المشروع' },
+      'abrikaw': { name: 'رئيس جهاز الإشراف', role: 'رئيس جهاز الإشراف والمتابعة' },
+      'admin_sectors': { name: 'رئيس جهاز الإشراف', role: 'رئيس جهاز الإشراف والمتابعة' },
+      'sectors': { name: 'رئيس جهاز الإشراف', role: 'رئيس جهاز الإشراف والمتابعة' },
+      'saleh_quality': { name: 'مسؤول الجودة', role: 'مسؤول ضبط ومراقبة الجودة الفنية' },
+      'quality': { name: 'مسؤول الجودة', role: 'مسؤول ضبط ومراقبة الجودة الفنية' },
+      'hammad': { name: 'مسؤول الجودة', role: 'مسؤول ضبط ومراقبة الجودة الفنية' },
+      'salah_alarabi': { name: 'مهندس مشرف (المرحلة الأولى)', role: 'مهندس مشرف (المرحلة الأولى)' },
+      'sector_a': { name: 'مهندس مشرف (المرحلة الأولى)', role: 'مهندس مشرف (المرحلة الأولى)' },
+      'issa_altahir': { name: 'مهندس مشرف (المرحلة الثانية)', role: 'مهندس مشرف (المرحلة الثانية)' },
+      'sector_b': { name: 'مهندس مشرف (المرحلة الثانية)', role: 'مهندس مشرف (المرحلة الثانية)' }
     };
     const uKey = String(currentUser?.username || '').toLowerCase().trim();
     if (OFFICIAL_MAP[uKey]) return OFFICIAL_MAP[uKey];
-    return { name: 'م. حساب التطوير', role: 'حساب التطوير' };
+    return { name: 'حساب التطوير', role: 'حساب التطوير' };
   }, [currentUser]);
 
   // Clean text and force standard regular Latin digits (0-9)
@@ -415,7 +233,7 @@ export const ExecutiveProgressForm = ({
     const additionalItems = data.additionalItems || [];
 
     // البنود الأساسية فقط هي التي تُجمع وتُحسب طبقاً لتعليمات جهاز الإشراف
-    const contractVal = parseFloat(toCleanLatin(data.contractValue)) || 897665675.030;
+    const contractVal = parseFloat(toCleanLatin(data.contractValue)) || 0;
     const basicExecutedSum = basicItems.reduce((acc, curr) => acc + (parseFloat(toCleanLatin(curr.executedValue)) || 0), 0);
     const additionalExecutedSum = additionalItems.reduce((acc, curr) => acc + (parseFloat(toCleanLatin(curr.executedValue)) || 0), 0);
     const grandExecutedSum = basicExecutedSum;
@@ -619,7 +437,7 @@ export const ExecutiveProgressForm = ({
           toRole: targetUser.role,
           type: 'تقرير الموقف التنفيذي',
           subject: 'إحالة تقرير الموقف التنفيذي المعتمد - رقم (' + data.reportNumber + ')',
-          content: forwardNote.trim() || ('نحيل إليكم التقرير المعتمد للموقف التنفيذي المالي والفني لمشروع صيانة وتطوير الطريق (360 كم). نسبة الإنجاز المالي العام: ' + calculations.overallFinancialPercentage + '%.'),
+          content: forwardNote.trim() || ('نحيل إليكم التقرير المعتمد للموقف التنفيذي المالي والفني لإدارة أعمال الطريق. نسبة الإنجاز المالي العام: ' + calculations.overallFinancialPercentage + '%.'),
           reportId: data.reportNumber,
           reportNumber: data.reportNumber,
           reportData: data,
@@ -686,24 +504,24 @@ export const ExecutiveProgressForm = ({
 
     const fullReport = {
       ...payload,
-      id: data.id || ('exec-' + (data.reportDate ? String(data.reportDate).replace(/[./]/g, '-') : '2026-10-29')),
-      reportNumber: data.reportNumber || '093436_29.10.2026',
+      id: data.id || ('exec-' + (data.reportDate ? String(data.reportDate).replace(/[./]/g, '-') : Date.now())),
+      reportNumber: data.reportNumber || '',
       title: data.reportTitle || 'الموقف التنفيذي.',
       reportType: 'الموقف التنفيذي',
       reportCategory: 'executive',
       isExecutiveProgressReport: true,
-      date: data.reportDate ? new Date(data.reportDate).toISOString() : new Date('2026-10-29').toISOString(),
-      dateFormatted: data.reportDate || '2026-10-29',
-      dayName: 'الخميس',
-      sector: 'مشروع صيانة وتطوير الطريق (360 كم)',
-      projectName: (data.projectName && !String(data.projectName).includes('أوباري') && !String(data.projectName).includes('اوباري')) ? data.projectName : 'مشروع صيانة وتطوير الطريق بطول 360 كيلومتر',
+      date: data.reportDate ? new Date(data.reportDate).toISOString() : new Date().toISOString(),
+      dateFormatted: data.reportDate || '',
+      dayName: '',
+      sector: 'المسار العام للطريق',
+      projectName: (data.projectName && !String(data.projectName).includes('أوباري') && !String(data.projectName).includes('اوباري')) ? data.projectName : 'إدارة أعمال الطريق',
       companyName: 'إدارة أعمال الطريق',
       contractValue: calculations.contractVal,
       totalExecutedValue: calculations.grandExecutedSum,
       totalRemainingValue: calculations.grandRemainingVal,
       overallFinancialPercentage: calculations.basicPercentage,
       salesAmount: calculations.grandExecutedSum,
-      roadMeters: 239770,
+      roadMeters: 0,
       basicItems: data.basicItems,
       additionalItems: data.additionalItems,
       basicTotals: payload.basicTotals,
@@ -827,7 +645,7 @@ export const ExecutiveProgressForm = ({
     const wsAdd = XLSX.utils.json_to_sheet(addRows);
     XLSX.utils.book_append_sheet(wb, wsAdd, 'البنود الإضافية');
 
-    XLSX.writeFile(wb, `الموقف_التنفيذي_ادارة_اعمال_الطريق_360كم_${data.reportDate}.xlsx`);
+    XLSX.writeFile(wb, `الموقف_التنفيذي_ادارة_اعمال_الطريق_${data.reportDate || 'جديد'}.xlsx`);
   };
 
   // Prepare full data payload for official print layout
@@ -907,7 +725,7 @@ export const ExecutiveProgressForm = ({
               </span>
             </div>
             <p style={{ fontSize: '0.84rem', color: '#64748b', marginTop: '0.2rem' }}>
-              وثيقة الموقف التنفيذي المعتمدة لإدارة أعمال الطريق (360 كم) بقيمة عقد 897,665,675.030 دينار
+              وثيقة الموقف التنفيذي المالي والفني لإدارة أعمال الطريق {calculations.contractVal > 0 ? `(بقيمة عقد ${fmt(calculations.contractVal)} دينار)` : '(جاهز للإدخال)'}
             </p>
           </div>
         </div>
@@ -1076,7 +894,7 @@ export const ExecutiveProgressForm = ({
             {fmt(calculations.contractVal)} <span style={{ fontSize: '0.85rem' }}>د.ل</span>
           </div>
           <span style={{ fontSize: '0.74rem', color: '#bfdbfe' }}>
-            إدارة أعمال الطريق (360 كم)
+            إدارة أعمال الطريق
           </span>
         </div>
 
@@ -1229,7 +1047,7 @@ export const ExecutiveProgressForm = ({
                 value={toCleanLatin(data.reportDate)}
                 disabled={readOnlyMode}
                 onChange={(e) => handleHeaderChange('reportDate', e.target.value)}
-                placeholder="2026-10-24"
+                placeholder="YYYY-MM-DD"
                 style={{
                   width: '100%',
                   padding: '0.5rem 2rem 0.5rem 0.75rem',
@@ -1437,6 +1255,13 @@ export const ExecutiveProgressForm = ({
               </tr>
             </thead>
             <tbody>
+              {data.basicItems.length === 0 && (
+                <tr>
+                  <td colSpan={readOnlyMode ? 9 : 10} style={{ textAlign: 'center', padding: '1.5rem', color: '#64748b', fontWeight: 700 }}>
+                    لا توجد بنود مسجلة في الموقف التنفيذي بعد
+                  </td>
+                </tr>
+              )}
               {data.basicItems.map((item, idx) => {
                 // Section Header banner if this is the first item of a section or section changes
                 const prevItem = idx > 0 ? data.basicItems[idx - 1] : null;
