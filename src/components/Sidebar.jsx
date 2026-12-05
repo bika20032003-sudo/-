@@ -6,7 +6,7 @@ import {
   Camera, Mail, Briefcase, FilePlus, Target, Award
 } from 'lucide-react';
 import { fastFetch } from '../utils/apiCache.js';
-import { canAccessGeneralArchive, canAccessPeriodicReports } from '../utils/permissionUtils.js';
+import { canAccessGeneralArchive, canAccessPeriodicReports, isGuestUser, GUEST_ALLOWED_SECTIONS } from '../utils/permissionUtils.js';
 
 /**
  * Role-aware sidebar with customized menus (Role Titles Only):
@@ -32,13 +32,14 @@ export const Sidebar = ({
     const username = currentUser?.username || '';
 
     // Check specific roles
-    const isDev = userRole.includes('حساب التطوير') || userRole.includes('التطوير') || username === 'admin' || username === 'dev';
-    const isProjectManager = (userRole.includes('مدير المشروع') || username === 'project_manager' || username === 'alansari' || username === 'manager') && !isDev;
-    const isHeadOfSupervision = (userRole.includes('رئيس جهاز الإشراف') || username === 'abrikaw' || username === 'admin_sectors') && !isDev;
-    const isQualityOfficer = (userRole.includes('الجودة') || username === 'saleh_quality' || username === 'quality') && !isDev;
-    const isSectorA = (userRole.includes('A') || (currentUser?.sector || '').includes('A') || username.includes('a') || username === 'salah_alarabi') && !isProjectManager && !isHeadOfSupervision && !isQualityOfficer && !isDev;
-    const isSectorB = (userRole.includes('B') || (currentUser?.sector || '').includes('B') || username.includes('b') || username === 'issa_altahir') && !isProjectManager && !isHeadOfSupervision && !isQualityOfficer && !isDev;
-    const isSectorSupervisor = isSectorA || isSectorB || userRole.includes('مشرف') || userRole.includes('مدير القطاع');
+    const isGuest = isGuestUser(currentUser);
+    const isDev = !isGuest && (userRole.includes('حساب التطوير') || userRole.includes('التطوير') || username === 'admin' || username === 'dev');
+    const isProjectManager = !isGuest && (userRole.includes('مدير المشروع') || username === 'project_manager' || username === 'alansari' || username === 'manager') && !isDev;
+    const isHeadOfSupervision = !isGuest && (userRole.includes('رئيس جهاز الإشراف') || username === 'abrikaw' || username === 'admin_sectors') && !isDev;
+    const isQualityOfficer = !isGuest && (userRole.includes('الجودة') || username === 'saleh_quality' || username === 'quality') && !isDev;
+    const isSectorA = !isGuest && (userRole.includes('A') || (currentUser?.sector || '').includes('A') || username.includes('a') || username === 'salah_alarabi') && !isProjectManager && !isHeadOfSupervision && !isQualityOfficer && !isDev;
+    const isSectorB = !isGuest && (userRole.includes('B') || (currentUser?.sector || '').includes('B') || username.includes('b') || username === 'issa_altahir') && !isProjectManager && !isHeadOfSupervision && !isQualityOfficer && !isDev;
+    const isSectorSupervisor = !isGuest && (isSectorA || isSectorB || userRole.includes('مشرف') || userRole.includes('مدير القطاع'));
 
     useEffect(() => {
         const updateSidebarCounters = () => {
@@ -73,6 +74,14 @@ export const Sidebar = ({
 
     // Determine user role badge display and styling
     const getRoleDisplay = () => {
+        if (isGuest) {
+            return { 
+                label: 'زائر (للقراءة فقط)', 
+                color: '#64748b', 
+                bg: 'rgba(100, 116, 139, 0.15)', 
+                name: 'زائر' 
+            };
+        }
         if (isDev) {
             return { 
                 label: 'حساب التطوير', 
@@ -259,9 +268,9 @@ export const Sidebar = ({
         {/* Modern Dark Glassmorphic User Profile Card */}
         <div 
           className="sidebar-user-card" 
-          onClick={onOpenProfile}
-          title="انقر لتعديل الملف الشخصي ورفع الصورة"
-          style={{ cursor: 'pointer', transition: 'all 0.2s ease', position: 'relative' }}
+          onClick={!isGuest ? onOpenProfile : undefined}
+          title={isGuest ? 'وضع الزائر (للمعاينة فقط)' : 'انقر لتعديل الملف الشخصي ورفع الصورة'}
+          style={{ cursor: isGuest ? 'default' : 'pointer', transition: 'all 0.2s ease', position: 'relative' }}
         >
           {userAvatar ? (
             <div className="sidebar-user-avatar" style={{ overflow: 'hidden', padding: 0, border: `2px solid ${roleDisplay.color}` }}>
@@ -289,7 +298,7 @@ export const Sidebar = ({
 
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px', color: '#94a3b8' }}>
             <Camera size={14} style={{ color: roleDisplay.color }} />
-            <span style={{ fontSize: '0.62rem', color: '#94a3b8' }}>الملف</span>
+            <span style={{ fontSize: '0.62rem', color: '#94a3b8' }}>{isGuest ? 'معاينة' : 'الملف'}</span>
           </div>
         </div>
 
@@ -297,6 +306,7 @@ export const Sidebar = ({
         <nav className="sidebar-app-nav">
           {menuGroups.map((group, gIdx) => {
             const visibleItems = group.items.filter(item => {
+              if (isGuest) return GUEST_ALLOWED_SECTIONS.includes(item.id);
               if (isDev) return true;
               
               // إذا كان للمستخدم صلاحيات مخصصة محددة من قسم الصلاحيات (UsersView)، يتم اعتمادها نصاً

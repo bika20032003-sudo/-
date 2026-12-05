@@ -7,8 +7,10 @@ import {
 import { ExecutiveProgressForm, initialExecutiveData } from '../components/ExecutiveProgressForm';
 import { OfficialPrintModal } from '../components/OfficialPrintModal';
 import { fastFetch } from '../utils/apiCache.js';
+import { isGuestUser } from '../utils/permissionUtils.js';
 
 export const ExecutiveProgressView = ({ currentUser, onNavigateTab, onPrintReport }) => {
+  const isGuest = isGuestUser(currentUser);
   const [activeSubTab, setActiveSubTab] = useState('form'); // 'form' | 'dashboard'
   const [executiveData, setExecutiveData] = useState(() => {
     try {
@@ -191,7 +193,7 @@ export const ExecutiveProgressView = ({ currentUser, onNavigateTab, onPrintRepor
             }}
           >
             <Edit3 size={16} />
-            <span>استمارة التعديل والحفظ</span>
+            <span>{isGuest ? 'استمارة الموقف التنفيذي (للقراءة فقط)' : 'استمارة التعديل والحفظ'}</span>
           </button>
 
           <button
@@ -240,7 +242,7 @@ export const ExecutiveProgressView = ({ currentUser, onNavigateTab, onPrintRepor
             <span>طباعة الموقف التنفيذي (PDF)</span>
           </button>
 
-          {onNavigateTab && (
+          {onNavigateTab && !isGuest && (
             <button
               type="button"
               onClick={() => onNavigateTab('create-report')}
@@ -404,6 +406,7 @@ export const ExecutiveProgressView = ({ currentUser, onNavigateTab, onPrintRepor
           onNavigateTab={onNavigateTab} 
           onPrintReport={onPrintReport}
           onDataChange={(updated) => setExecutiveData(updated)}
+          readOnlyMode={isGuest}
         />
       ) : (
         /* Analytics & Breakdown Dashboard */
@@ -493,6 +496,7 @@ export const ExecutiveProgressView = ({ currentUser, onNavigateTab, onPrintRepor
                 يمكنك التعديل المباشر على جميع البنود الأساسية والإضافية وحفظها فوراً في قاعدة بيانات المنظومة وتصديرها.
               </p>
             </div>
+            {!isGuest && (
             <button
               type="button"
               onClick={() => setActiveSubTab('form')}
@@ -514,6 +518,7 @@ export const ExecutiveProgressView = ({ currentUser, onNavigateTab, onPrintRepor
               <Edit3 size={18} />
               <span>فتح استمارة التعديل الآن</span>
             </button>
+            )}
           </div>
         </div>
       )}

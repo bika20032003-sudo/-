@@ -7,7 +7,7 @@ import { RoadDailyReportForm } from '../components/RoadDailyReportForm';
 import { TwoPhaseDailyReportForm } from '../components/TwoPhaseDailyReportForm';
 import { StationQuantitiesModal } from '../components/StationQuantitiesModal';
 import { Calculator } from 'lucide-react';
-import { canAccessTwoPhaseReport } from '../utils/permissionUtils';
+import { canAccessTwoPhaseReport, isGuestUser } from '../utils/permissionUtils';
 import { CheckCircle2 } from 'lucide-react';
 import { generateRoadProgressItems, getCertifiedBaselineTwoPhaseReport } from '../utils/twoPhaseSync.js';
 
@@ -283,6 +283,8 @@ export const RoadProgressView = ({ currentUser, onNavigateTab }) => {
         </div>
 
         <div style={{ display: 'flex', gap: '0.65rem', alignItems: 'center' }}>
+          {!isGuestUser(currentUser) && (
+            <>
           {canAccessTwoPhaseReport(currentUser) ? (
             <button 
               className="primary-action-btn" 
@@ -340,6 +342,8 @@ export const RoadProgressView = ({ currentUser, onNavigateTab }) => {
             <Edit3 size={15}/>
             <span>{activeViewMode === 'form' ? 'الرجوع لمتابعة المسار' : 'تعديل تقرير أعمال الطريق اليومي'}</span>
           </button>
+            </>
+          )}
 
           
 
@@ -503,7 +507,9 @@ export const RoadProgressView = ({ currentUser, onNavigateTab }) => {
                 <th style={{ width: '120px', textAlign: 'center' }}>الزيادة / الفارق</th>
                 <th style={{ width: '120px', textAlign: 'center' }}>الجاهز للعمل بالبند</th>
                 <th style={{ minWidth: '150px', textAlign: 'right' }}>ملاحظات الموقع</th>
-                <th style={{ width: '75px', textAlign: 'center' }}>تعديل</th>
+                {!isGuestUser(currentUser) && (
+                  <th style={{ width: '75px', textAlign: 'center' }}>تعديل</th>
+                )}
               </tr>
             </thead>
             <tbody>
@@ -624,6 +630,7 @@ export const RoadProgressView = ({ currentUser, onNavigateTab }) => {
                       item.notes || '—'
                     )}
                   </td>
+                  {!isGuestUser(currentUser) && (
                   <td style={{ textAlign: 'center', verticalAlign: 'middle' }}>
                     {editingId === item.id ? (
                       <div style={{ display: 'flex', gap: '0.25rem', justifyContent: 'center' }}>
@@ -640,6 +647,7 @@ export const RoadProgressView = ({ currentUser, onNavigateTab }) => {
                       </button>
                     )}
                   </td>
+                  )}
                 </tr>
               ))}
             </tbody>
@@ -683,6 +691,7 @@ export const RoadProgressView = ({ currentUser, onNavigateTab }) => {
             </div>
           </div>
 
+          {!isGuestUser(currentUser) && (
           <div style={{ display: 'flex', gap: '0.65rem' }}>
             <button
               onClick={() => onNavigateTab && onNavigateTab('upload-reports')}
@@ -704,6 +713,7 @@ export const RoadProgressView = ({ currentUser, onNavigateTab }) => {
             </button>
 
           </div>
+          )}
         </div>
 
         <div className="table-container">

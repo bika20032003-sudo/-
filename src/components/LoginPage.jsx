@@ -405,6 +405,21 @@ export const LoginPage = ({ onLoginSuccess }) => {
         }, 300);
     };
 
+    const handleGuestLogin = () => {
+        setErrorMsg('');
+        onLoginSuccess({
+            id: 'guest',
+            username: 'guest',
+            name: 'زائر',
+            role: 'زائر (وضع المعاينة)',
+            title: 'تصفح ومعاينة البيانات والتقارير (للقراءة فقط)',
+            sector: 'all',
+            email: '',
+            avatar: '',
+            isGuest: true
+        });
+    };
+
     return (
       <div className="login-page-screen">
         <div className="portal-wrapper">
@@ -547,6 +562,38 @@ export const LoginPage = ({ onLoginSuccess }) => {
                     <span>تسجيل الدخول إلى إدارة أعمال الطريق</span>
                   </>
                 )}
+              </button>
+
+              {/* Guest Login Divider & Action Button */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', margin: '1rem 0 0.75rem' }}>
+                <div style={{ flex: 1, height: '1px', background: '#e2e8f0' }} />
+                <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b' }}>أو التصفح السريع</span>
+                <div style={{ flex: 1, height: '1px', background: '#e2e8f0' }} />
+              </div>
+
+              <button
+                type="button"
+                onClick={handleGuestLogin}
+                disabled={isLoading}
+                style={{
+                  width: '100%',
+                  background: '#f8fafc',
+                  color: '#0f172a',
+                  border: '1.5px solid #cbd5e1',
+                  borderRadius: '10px',
+                  fontWeight: 800,
+                  fontSize: '0.92rem',
+                  height: '44px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.5rem',
+                  cursor: isLoading ? 'not-allowed' : 'pointer',
+                  transition: 'all 0.2s ease'
+                }}
+              >
+                <Eye size={18} color="#2563eb" />
+                <span>الدخول كزائر (للمعاينة والاطلاع فقط)</span>
               </button>
             </form>
 

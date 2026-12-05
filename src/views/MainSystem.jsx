@@ -21,7 +21,7 @@ import { TargetedWorksView } from './TargetedWorksView';
 import { ExecutiveProgressView } from './ExecutiveProgressView';
 import { PeriodicReportsView } from './PeriodicReportsView';
 import { AIAgentView } from './AIAgentView';
-import { canAccessGeneralArchive, canAccessPeriodicReports, migrateLegacyPermissions } from '../utils/permissionUtils.js';
+import { canAccessGeneralArchive, canAccessPeriodicReports, migrateLegacyPermissions, isGuestUser, GUEST_ALLOWED_SECTIONS } from '../utils/permissionUtils.js';
 
 /**
  * Unified landing dashboard for ALL engineers without differentiation
@@ -50,12 +50,17 @@ export const MainSystem = ({ onLogout, currentUser, onUpdateUser }) => {
       migrateLegacyPermissions();
     }, []);
 
+    const isGuest = isGuestUser(currentUser);
+
     const handleTabChange = (tabId) => {
       setIsMobileSidebarOpen(false);
       const targetTab = tabId === 'sector-dashboard' ? 'dashboard' : tabId;
+      if (isGuest && !GUEST_ALLOWED_SECTIONS.includes(targetTab)) {
+        return;
+      }
       const isDev = (currentUser?.role || '').includes('تطوير') || currentUser?.username === 'admin' || currentUser?.username === 'dev';
       
-      if (!isDev && typeof window !== 'undefined') {
+      if (!isDev && !isGuest && typeof window !== 'undefined') {
         try {
           const all = JSON.parse(localStorage.getItem('system_user_section_permissions') || '{}');
           const u = currentUser?.username;
@@ -78,8 +83,12 @@ export const MainSystem = ({ onLogout, currentUser, onUpdateUser }) => {
           setActiveTab('dashboard');
           return;
         }
+        if (isGuest && !GUEST_ALLOWED_SECTIONS.includes(activeTab)) {
+          setActiveTab('dashboard');
+          return;
+        }
         const isDev = (currentUser?.role || '').includes('تطوير') || currentUser?.username === 'admin' || currentUser?.username === 'dev';
-        if (!isDev && typeof window !== 'undefined') {
+        if (!isDev && !isGuest && typeof window !== 'undefined') {
           try {
             const all = JSON.parse(localStorage.getItem('system_user_section_permissions') || '{}');
             const u = currentUser?.username;
@@ -140,9 +149,9 @@ export const MainSystem = ({ onLogout, currentUser, onUpdateUser }) => {
         <div className="custom-system-main">
           <Navbar 
             currentTabName={tabTitles[activeTab] || 'لوحة التحكم'} 
-            onMailClick={() => setActiveTab('messages')}
-            onProfileClick={() => setIsProfileModalOpen(true)}
-            onBackupClick={() => setIsBackupModalOpen(true)}
+            onMailClick={!isGuest ? () => setActiveTab('messages') : undefined}
+            onProfileClick={!isGuest ? () => setIsProfileModalOpen(true) : undefined}
+            onBackupClick={!isGuest ? () => setIsBackupModalOpen(true) : undefined}
             currentUser={currentUser}
             onToggleMobileSidebar={() => setIsMobileSidebarOpen(prev => !prev)}
           />
@@ -234,8 +243,8 @@ export const MainSystem = ({ onLogout, currentUser, onUpdateUser }) => {
           />
         )}
 
-        {/* User Profile Modal with Photo Upload & Credentials */}
-        {isProfileModalOpen && (
+            {/* User Profile Modal with Photo Upload & Credentials */}
+        {isProfileModalOpen && !isGuest && (
           <UserProfileModal
             isOpen={isProfileModalOpen}
             currentUser={currentUser}

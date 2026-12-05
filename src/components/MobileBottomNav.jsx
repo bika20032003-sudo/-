@@ -1,5 +1,6 @@
 import React from 'react';
-import { Home, Award, Plus, FolderArchive, Menu, Sparkles } from 'lucide-react';
+import { Home, Award, Plus, FolderArchive, Menu, Milestone } from 'lucide-react';
+import { isGuestUser } from '../utils/permissionUtils.js';
 
 /**
  * High-performance mobile bottom navigation bar
@@ -12,6 +13,7 @@ export const MobileBottomNav = ({
   currentUser,
   unreadCount = 0
 }) => {
+  const isGuest = isGuestUser(currentUser);
   const isArchiveActive = activeTab === 'reports-archive' || activeTab === 'general-archive';
   const isExecutiveActive = activeTab === 'executive-progress' || activeTab === 'road-progress';
   const isCreateActive = activeTab === 'create-report';
@@ -46,21 +48,35 @@ export const MobileBottomNav = ({
           <span className="mobile-nav-label">الموقف التنفيذي</span>
         </button>
 
-        {/* 3. زر إنشاء تقرير ميداني جديد بارز وسريع في المنتصف */}
-        <div className="mobile-nav-center-action-wrap">
+        {/* 3. زر إنشاء تقرير ميداني جديد أو مسار الطريق للزائر */}
+        {isGuest ? (
           <button
             type="button"
-            className={`mobile-nav-center-btn ${isCreateActive ? 'active' : ''}`}
-            onClick={() => onTabChange('create-report')}
-            title="إنشاء تقرير ميداني جديد"
-            aria-label="إنشاء تقرير جديد"
+            className={`mobile-nav-item ${activeTab === 'road-progress' ? 'active' : ''}`}
+            onClick={() => onTabChange('road-progress')}
+            aria-label="متابعة الطريق"
           >
-            <div className="mobile-center-icon-glow">
-              <Plus size={24} strokeWidth={2.8} />
+            <div className="mobile-nav-icon-wrap">
+              <Milestone size={20} />
             </div>
-            <span className="mobile-center-label">تقرير جديد</span>
+            <span className="mobile-nav-label">مسار الطريق</span>
           </button>
-        </div>
+        ) : (
+          <div className="mobile-nav-center-action-wrap">
+            <button
+              type="button"
+              className={`mobile-nav-center-btn ${isCreateActive ? 'active' : ''}`}
+              onClick={() => onTabChange('create-report')}
+              title="إنشاء تقرير ميداني جديد"
+              aria-label="إنشاء تقرير جديد"
+            >
+              <div className="mobile-center-icon-glow">
+                <Plus size={24} strokeWidth={2.8} />
+              </div>
+              <span className="mobile-center-label">تقرير جديد</span>
+            </button>
+          </div>
+        )}
 
         {/* 4. الأرشيف الميداني */}
         <button

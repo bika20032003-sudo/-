@@ -40,6 +40,24 @@ export const isDevUser = (currentUser) => {
   return username === 'admin' || username === 'dev' || role.includes('تطوير');
 };
 
+export const isGuestUser = (currentUser) => {
+  if (!currentUser) return false;
+  const username = (currentUser.username || '').toLowerCase().trim();
+  const role = (currentUser.role || '').toLowerCase();
+  return Boolean(currentUser.isGuest) || username === 'guest' || role.includes('زائر');
+};
+
+export const GUEST_ALLOWED_SECTIONS = [
+  'dashboard',
+  'road-progress',
+  'executive-progress',
+  'periodic-reports',
+  'targeted-works',
+  'fuel',
+  'equipment',
+  'reports-archive'
+];
+
 /**
  * صلاحية الاطلاع على تقرير إنجاز المرحلتين:
  * لمدير المشروع ومسؤول الجودة فقط (مع حساب التطوير).
@@ -54,7 +72,7 @@ export const canAccessTwoPhaseReport = (currentUser) => {
  * يفحص أولاً الصلاحيات المخصصة من قسم الصلاحيات، وإذا لم تخصص يعتمد الافتراضي لمدير المشروع وم. صالح وحساب التطوير.
  */
 export const canAccessGeneralArchive = (currentUser) => {
-  if (!currentUser) return false;
+  if (!currentUser || isGuestUser(currentUser)) return false;
   const username = (currentUser.username || '').toLowerCase().trim();
   const userName = (currentUser.name || '').trim();
 
@@ -145,8 +163,8 @@ if (typeof window !== 'undefined') {
 export const isReportOwnedByEngineer = (report, currentUser) => {
   if (!report || !currentUser) return false;
 
-  // 0. حساب التطوير (Dev) يرى كافة التقارير دائماً
-  if (isDevUser(currentUser)) return true;
+  // 0. حساب التطوير (Dev) يرى كافة التقارير دائماً، والزائر يمكنه استعراض التقارير للمعاينة
+  if (isDevUser(currentUser) || isGuestUser(currentUser)) return true;
 
   // 0.1 تقرير الموقف التنفيذي وثيقة سيادية معتمدة تظهر لجميع أعضاء جهاز الإشراف في الأرشيف
   if (report.isExecutiveProgressReport || report.reportCategory === 'executive' || String(report.reportType || '').includes('تنفيذي') || String(report.title || '').includes('تنفيذي')) {

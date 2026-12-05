@@ -1,4 +1,4 @@
-import { isDevUser } from '../utils/permissionUtils';
+import { isDevUser, isGuestUser } from '../utils/permissionUtils';
 import React, { useState, useEffect } from 'react';
 import {
   Fuel, Search, FileSpreadsheet, Droplet, Calendar, X,
@@ -326,6 +326,8 @@ export const FuelView = ({ currentUser, onNavigateTab }) => {
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+          {!isGuestUser(currentUser) && (
+            <>
           {/* Main Action Button: إنشاء تقرير الوقود */}
           <button
             type="button"
@@ -372,6 +374,8 @@ export const FuelView = ({ currentUser, onNavigateTab }) => {
             <Edit3 size={17} />
             <span>{activeViewMode === 'form' ? 'الرجوع لسجل الوقود' : 'تعديل تقرير الوقود المعتمد (24/10/2026)'}</span>
           </button>
+            </>
+          )}
 
           {/* Export Excel Button */}
           <button

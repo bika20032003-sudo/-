@@ -8,7 +8,7 @@ import {
 import * as XLSX from 'xlsx';
 import { fastFetch } from '../utils/apiCache.js';
 import { CERTIFIED_RATES, CERTIFIED_PROJECT_META } from '../utils/engineeringFormulas.js';
-import { canAccessPeriodicReports, isReportOwnedByEngineer } from '../utils/permissionUtils.js';
+import { canAccessPeriodicReports, isReportOwnedByEngineer, isGuestUser } from '../utils/permissionUtils.js';
 import { getSystemUsers } from '../components/LoginPage.jsx';
 import { getAllSupervisors, canonicalizeUsername, getSupervisorInfo } from '../utils/supervisionTeam.js';
 
@@ -856,6 +856,8 @@ export const PeriodicReportsView = ({ currentUser, onNavigateTab, onPrintReport 
             معاينة وطباعة رسمية A4
           </button>
 
+          {!isGuestUser(currentUser) && (
+            <>
           <button
             type="button"
             onClick={() => setShowForwardModal(true)}
@@ -901,6 +903,8 @@ export const PeriodicReportsView = ({ currentUser, onNavigateTab, onPrintReport 
             <CheckCircle2 size={18} />
             <span>{isGenerating ? 'جاري الأرشفة...' : 'حفظ التقرير المعتمد'}</span>
           </button>
+            </>
+          )}
         </div>
       </div>
 

@@ -19,6 +19,7 @@ export const Navbar = ({ currentTabName, onBellClick, onMailClick, onProfileClic
     };
 
     const fetchUnreadMessages = async () => {
+        if (currentUser?.isGuest || (currentUser?.username || '').toLowerCase() === 'guest') return;
         try {
             const rawU = currentUser?.username || 'admin';
             const u = canonicalizeUsername(rawU);
@@ -56,7 +57,10 @@ export const Navbar = ({ currentTabName, onBellClick, onMailClick, onProfileClic
     let displayName = userRole || currentUser?.name || 'مدير المشروع';
     let displayRole = currentUser?.title || userRole || 'جهاز الإشراف';
 
-    if (username === 'admin' || userRole.includes('حساب التطوير')) {
+    if (username === 'guest' || userRole.includes('زائر')) {
+      displayName = 'زائر';
+      displayRole = 'وضع المعاينة والاطلاع فقط';
+    } else if (username === 'admin' || userRole.includes('حساب التطوير')) {
       displayName = 'حساب التطوير';
       displayRole = 'الإشراف البرمجي والنظام';
     } else if (username === 'project_manager' || userRole.includes('مدير المشروع')) {
@@ -131,7 +135,8 @@ export const Navbar = ({ currentTabName, onBellClick, onMailClick, onProfileClic
 
         {/* Left side in RTL: Notifications & Profile */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-          {/* Mail & Correspondence Button */}
+          {/* Mail & Correspondence Button - hidden for Guest */}
+          {!(currentUser?.isGuest || (currentUser?.username || '').toLowerCase() === 'guest') && (
           <button 
             onClick={onMailClick} 
             style={{
@@ -156,10 +161,11 @@ export const Navbar = ({ currentTabName, onBellClick, onMailClick, onProfileClic
               </span>
             )}
           </button>
+          )}
 
-          {/* User Profile Chip - Clickable for all users to open profile & upload picture */}
+          {/* User Profile Chip */}
           <div 
-            onClick={onProfileClick} 
+            onClick={(currentUser?.isGuest || (currentUser?.username || '').toLowerCase() === 'guest') ? undefined : onProfileClick} 
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -168,11 +174,11 @@ export const Navbar = ({ currentTabName, onBellClick, onMailClick, onProfileClic
               border: '1px solid #e2e8f0',
               borderRadius: '10px',
               padding: '0.25rem 0.75rem',
-              cursor: 'pointer',
+              cursor: (currentUser?.isGuest || (currentUser?.username || '').toLowerCase() === 'guest') ? 'default' : 'pointer',
               transition: 'all 0.2s ease',
               boxShadow: '0 1px 2px rgba(0,0,0,0.04)'
             }} 
-            title="انقر لتعديل الملف الشخصي ورفع صورتك"
+            title={(currentUser?.isGuest || (currentUser?.username || '').toLowerCase() === 'guest') ? 'وضع المعاينة والاطلاع فقط (بدون تعديل)' : 'انقر لتعديل الملف الشخصي ورفع صورتك'}
           >
             {userAvatar ? (
               <div style={{ width: '28px', height: '28px', borderRadius: '50%', overflow: 'hidden', border: '1.5px solid #3b82f6', flexShrink: 0 }}>
@@ -187,7 +193,9 @@ export const Navbar = ({ currentTabName, onBellClick, onMailClick, onProfileClic
               <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#0f172a' }}>{displayName}</div>
               <div style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: 600 }}>{displayRole}</div>
             </div>
-            <ChevronDown size={13} color="#94a3b8" className="hide-on-mobile"/>
+            {!(currentUser?.isGuest || (currentUser?.username || '').toLowerCase() === 'guest') && (
+              <ChevronDown size={13} color="#94a3b8" className="hide-on-mobile"/>
+            )}
           </div>
         </div>
       </header>

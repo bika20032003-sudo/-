@@ -8,8 +8,10 @@ import {
 import * as XLSX from 'xlsx';
 import { fastFetch, clearApiCache } from '../utils/apiCache.js';
 import { EquipmentInspectionModal } from '../components/EquipmentInspectionModal';
+import { isGuestUser } from '../utils/permissionUtils.js';
 
 export const EquipmentView = ({ currentUser }) => {
+  const isGuest = isGuestUser(currentUser);
   // Initial equipment list (starts completely empty)
   const initialDefaultEquipment = [];
 
@@ -425,6 +427,8 @@ export const EquipmentView = ({ currentUser }) => {
 
         {/* Action Buttons */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
+          {!isGuest && (
+            <>
           <button 
             type="button"
             onClick={() => setIsInspectionModalOpen(true)}
@@ -463,6 +467,8 @@ export const EquipmentView = ({ currentUser }) => {
             <Plus size={16} />
             <span>+ إضافة معدة بالاسم والعدد</span>
           </button>
+            </>
+          )}
 
           
 
@@ -676,13 +682,13 @@ export const EquipmentView = ({ currentUser }) => {
                 <th style={{ width: '180px' }}>التصنيف الفني</th>
                 <th style={{ width: '180px', textAlign: 'center' }}>العدد الإجمالي المتوفر</th>
                 <th style={{ width: '140px', textAlign: 'center' }}>حالة الجاهزية</th>
-                <th style={{ width: '130px', textAlign: 'center' }}>الإجراءات</th>
+                {!isGuest && <th style={{ width: '130px', textAlign: 'center' }}>الإجراءات</th>}
               </tr>
             </thead>
             <tbody>
               {filteredList.length === 0 ? (
                 <tr>
-                  <td colSpan={7} style={{ textAlign: 'center', padding: '3rem', color: '#64748b' }}>
+                  <td colSpan={isGuest ? 5 : 6} style={{ textAlign: 'center', padding: '3rem', color: '#64748b' }}>
                     <Truck size={36} color="#cbd5e1" style={{ margin: '0 auto 0.5rem', display: 'block' }} />
                     <p style={{ margin: 0, fontWeight: 700 }}>لا توجد معدات مطابقة للبحث أو التصفية.</p>
                   </td>
@@ -744,9 +750,10 @@ export const EquipmentView = ({ currentUser }) => {
                         </span>
                       </td>
 
-                      {/* Count with Direct + / - buttons */}
+                      {/* Count with Direct + / - buttons (hidden for Guest) */}
                       <td style={{ textAlign: 'center' }}>
                         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: '#f8fafc', border: '1.5px solid #e2e8f0', borderRadius: '10px', padding: '3px 8px' }}>
+                          {!isGuest && (
                           <button
                             onClick={() => handleUpdateCount(item.id, -1)}
                             disabled={count <= 0}
@@ -768,11 +775,13 @@ export const EquipmentView = ({ currentUser }) => {
                           >
                             <Minus size={13} />
                           </button>
+                          )}
 
                           <span style={{ fontSize: '1.15rem', fontWeight: 900, color: '#0f172a', minWidth: '32px', textAlign: 'center' }}>
                             {count}
                           </span>
 
+                          {!isGuest && (
                           <button
                             onClick={() => handleUpdateCount(item.id, 1)}
                             style={{
@@ -793,6 +802,7 @@ export const EquipmentView = ({ currentUser }) => {
                           >
                             <Plus size={13} />
                           </button>
+                          )}
                         </div>
                       </td>
 
@@ -811,6 +821,7 @@ export const EquipmentView = ({ currentUser }) => {
                       </td>
 
                       {/* Actions */}
+                      {!isGuest && (
                       <td style={{ textAlign: 'center' }}>
                         <div style={{ display: 'flex', justifyContent: 'center', gap: '0.4rem' }}>
                           <button
@@ -850,6 +861,7 @@ export const EquipmentView = ({ currentUser }) => {
                           </button>
                         </div>
                       </td>
+                      )}
                     </tr>
                   );
                 })

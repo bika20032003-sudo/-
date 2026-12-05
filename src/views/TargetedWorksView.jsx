@@ -1,4 +1,4 @@
-import { isDevUser } from '../utils/permissionUtils';
+import { isDevUser, isGuestUser } from '../utils/permissionUtils';
 import React, { useState, useEffect } from 'react';
 import { 
   Target, Plus, Search, FileSpreadsheet, 
@@ -240,6 +240,7 @@ export const TargetedWorksView = ({ currentUser, onNavigateTab }) => {
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           {/* THE NEW BUTTON: إنشاء تقرير الأعمال المستهدفة */}
+          {!isGuestUser(currentUser) && (
           <button
             type="button"
             id="create-targeted-report-btn"
@@ -265,6 +266,7 @@ export const TargetedWorksView = ({ currentUser, onNavigateTab }) => {
             <Plus size={18} />
             <span>إنشاء تقرير الأعمال المستهدفة</span>
           </button>
+          )}
 
           <button
             type="button"
@@ -399,6 +401,7 @@ export const TargetedWorksView = ({ currentUser, onNavigateTab }) => {
             <p style={{ margin: '0 0 1.25rem', color: '#64748b', fontSize: '0.9rem' }}>
               يمكنك إنشاء وتوثيق بيان الأعمال والمعدات المستهدفة لفرق الميدان باعتماد النموذج الرسمي المعتمد.
             </p>
+            {!isGuestUser(currentUser) && (
             <button
               type="button"
               onClick={() => {
@@ -422,6 +425,7 @@ export const TargetedWorksView = ({ currentUser, onNavigateTab }) => {
               <Plus size={18} />
               <span>إنشاء بيان أعمال مستهدفة جديد</span>
             </button>
+            )}
           </div>
         ) : (
           <table className="custom-table">
@@ -521,6 +525,7 @@ export const TargetedWorksView = ({ currentUser, onNavigateTab }) => {
 
                   <td>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem' }}>
+                      {!isGuestUser(currentUser) && (
                       <button
                         type="button"
                         onClick={() => {
@@ -545,6 +550,7 @@ export const TargetedWorksView = ({ currentUser, onNavigateTab }) => {
                         <Edit3 size={15} />
                         <span>تعديل</span>
                       </button>
+                      )}
 
                       <button
                         type="button"
@@ -584,6 +590,7 @@ export const TargetedWorksView = ({ currentUser, onNavigateTab }) => {
                         <Eye size={15} />
                       </button>
 
+                      {!isGuestUser(currentUser) && (
                       <button
                         type="button"
                         onClick={() => setReportToDelete(report)}
@@ -605,6 +612,7 @@ export const TargetedWorksView = ({ currentUser, onNavigateTab }) => {
                         <Trash2 size={15} />
                         <span>حذف</span>
                       </button>
+                      )}
                     </div>
                   </td>
                 </tr>
@@ -732,6 +740,7 @@ export const TargetedWorksView = ({ currentUser, onNavigateTab }) => {
                   <span>طباعة التقرير</span>
                 </button>
 
+                {!isGuestUser(currentUser) && (
                 <button
                   type="button"
                   onClick={() => {
@@ -755,6 +764,7 @@ export const TargetedWorksView = ({ currentUser, onNavigateTab }) => {
                   <Trash2 size={16} />
                   <span>حذف البيان</span>
                 </button>
+                )}
               </div>
 
               <button

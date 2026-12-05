@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Fuel, AlertTriangle, UploadCloud, Truck, CheckCircle2, X, FileText, Calendar, Layers, ChevronLeft, ShieldAlert, Milestone, BarChart3, Printer, ExternalLink } from 'lucide-react';
 import { fastFetch } from '../utils/apiCache.js';
 import { OfficialPrintModal } from '../components/OfficialPrintModal';
-import { canAccessTwoPhaseReport } from '../utils/permissionUtils.js';
+import { canAccessTwoPhaseReport, isGuestUser } from '../utils/permissionUtils.js';
 import { getStoredTwoPhaseReport, calculateTwoPhaseRoadMetrics } from '../utils/twoPhaseSync.js';
 import { initialExecutiveData } from '../data/mockData.js';
 import { sanitizeLocalReportsStorage, isMockOrEmptyFuelReport } from '../utils/reportDeduplication.js';
@@ -768,6 +768,7 @@ export const DashboardView = ({ onNavigateTab, currentUser }) => {
               </div>
             </div>
 
+            {!isGuestUser(currentUser) && (
             <button 
               onClick={() => onNavigateTab('upload-reports')} 
               className="primary-action-btn"
@@ -776,6 +777,7 @@ export const DashboardView = ({ onNavigateTab, currentUser }) => {
               <UploadCloud size={15} />
               <span>{canAccessTwoPhaseReport(currentUser) ? 'رفع تقرير إنجاز المرحلتين 📤' : 'رفع التقارير الميدانية 📤'}</span>
             </button>
+            )}
           </div>
 
           {/* Quick Metrics of Phase 1 vs Phase 2 */}
@@ -919,6 +921,7 @@ export const DashboardView = ({ onNavigateTab, currentUser }) => {
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+              {!isGuestUser(currentUser) && (
               <button 
                 onClick={() => onNavigateTab && onNavigateTab('create-report')} 
                 style={{ 
@@ -938,6 +941,7 @@ export const DashboardView = ({ onNavigateTab, currentUser }) => {
               >
                 <span>+ إنشاء تقرير جديد</span>
               </button>
+              )}
               <button 
                 onClick={() => onNavigateTab && onNavigateTab('reports-archive')} 
                 style={{ 
@@ -1105,12 +1109,14 @@ export const DashboardView = ({ onNavigateTab, currentUser }) => {
             <div style={{ padding: '2.5rem 1rem', textAlign: 'center', color: '#64748b' }}>
               <FileText size={36} style={{ margin: '0 auto 0.5rem', opacity: 0.35 }}/>
               <p style={{ fontSize: '0.88rem', fontWeight: 700 }}>لا توجد تقارير مسجلة بعد.</p>
+              {!isGuestUser(currentUser) && (
               <button 
                 onClick={() => onNavigateTab && onNavigateTab('create-report')} 
                 style={{ marginTop: '0.5rem', background: '#2563eb', border: 'none', color: '#fff', padding: '0.5rem 1.1rem', borderRadius: '6px', fontSize: '0.84rem', fontWeight: 800, cursor: 'pointer' }}
               >
                 + إنشاء أول تقرير ميداني الآن
               </button>
+              )}
             </div>
           )}
         </div>
