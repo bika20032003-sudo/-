@@ -34,6 +34,13 @@ export const parseTwoPhaseNumber = (val, defaultVal = 0) => {
   return parseCleanNumber(val, defaultVal);
 };
 
+// Safe ISO date helper that never throws RangeError on empty or partial date inputs
+const safeIsoDate = (val) => {
+  if (!val) return new Date().toISOString();
+  const d = new Date(val);
+  return isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString();
+};
+
 // Empty template items for Phase 1
 export const initialPhase1ReportItems = [
   { id: 1, category: 'basic', name: 'طبقة إعادة التدوير (FDR)', previousMeters: '', todayMeters: '', totalMeters: '', dailyTarget: '', varianceMeters: '', notes: '', color: '#16a34a', shortName: 'إعادة تدوير' },
@@ -136,16 +143,20 @@ export const TwoPhaseDailyReportForm = ({
     return 'full';
   });
 
+  // Ref flag to prevent external loads from looping back into auto-draft save
+  const isApplyingRemoteRef = useRef(false);
+
   // Auto load existing data from backend API and subscribe to real-time events
   useEffect(() => {
     let isMounted = true;
 
     const applyTwoPhaseData = (rep) => {
       if (!rep || !Array.isArray(rep.phase1Items) || rep.phase1Items.length === 0) return;
-      if (rep.reportDate) setReportDate(rep.reportDate);
-      if (rep.dateFormatted) setReportDate(rep.dateFormatted);
-      if (rep.dayName) setDayName(String(rep.dayName).replace(/^يوم\s+/g, '').trim());
-      if (rep.reportNumber) setReportNumber(rep.reportNumber);
+      isApplyingRemoteRef.current = true;
+      if (rep.reportDate !== undefined) setReportDate(rep.reportDate || '');
+      if (rep.dateFormatted !== undefined) setReportDate(rep.dateFormatted || '');
+      if (rep.dayName !== undefined) setDayName(rep.dayName ? String(rep.dayName).replace(/^يوم\s+/g, '').trim() : '');
+      if (rep.reportNumber !== undefined) setReportNumber(rep.reportNumber || '');
       if (rep.sectorDirector) setSectorDirector(rep.sectorDirector);
       if (rep.ownerRepresentative) setOwnerRepresentative(rep.ownerRepresentative);
       setPhase1Items((rep.phase1Items || []).map(it => ({
@@ -267,47 +278,50 @@ export const TwoPhaseDailyReportForm = ({
     });
   }, [phase1Items, phase2Items, combinedCustom]);
 
-  // Real-time auto-persistence so modifications are saved immediately on change
+  // Real-time auto-persistence so draft modifications are preserved safely without throwing on empty dates or looping
   const isAutoSaveFirstRender = useRef(true);
   useEffect(() => {
     if (isAutoSaveFirstRender.current) {
       isAutoSaveFirstRender.current = false;
       return;
     }
-    const currentDraft = {
-      reportNumber,
-      date: new Date(reportDate).toISOString(),
-      dateFormatted: reportDate,
-      dayName,
-      title: `بيان أعمال إنجاز المرحلتين يوم ${dayName} ${reportDate}`,
-      projectName,
-      reportType: 'تقرير إنجاز المرحلتين',
-      shiftType: 'دوام كامل',
-      sector: 'القطاع المشترك (المرحلتين الأولى والثانية)',
-      companyName: 'إدارة أعمال الطريق',
-      createdByUsername: currentUser?.username,
-      authorUsername: currentUser?.username,
-      createdByName: currentUser?.name || sectorDirector,
-      uploadedBy: currentUser?.name || sectorDirector,
-      engineer: currentUser?.name || sectorDirector,
-      sectorDirector,
-      ownerRepresentative,
-      status: 'approved',
-      approvedBy: 'مدير عام المشروع',
-      notes: 'تقرير الأعمال المنجزة للمرحلتين — حساب كل بند مستقلاً دون جمع تراكمي بين الطبقات',
-      isTwoPhaseProgressReport: true,
-      phase1Items,
-      phase2Items,
-      combinedItems,
-      remainingItems
-    };
+    if (isApplyingRemoteRef.current) {
+      isApplyingRemoteRef.current = false;
+      return;
+    }
     try {
-      localStorage.setItem('two_phase_report_data', JSON.stringify(currentDraft));
-      saveStoredTwoPhaseReport(currentDraft);
-      window.dispatchEvent(new CustomEvent('two-phase-updated', { detail: currentDraft }));
-      window.dispatchEvent(new CustomEvent('road-progress-updated', { detail: currentDraft }));
+      const currentDraft = {
+        reportNumber,
+        date: reportDate ? safeIsoDate(reportDate) : '',
+        dateFormatted: reportDate,
+        dayName,
+        title: `بيان أعمال إنجاز المرحلتين ${dayName ? 'يوم ' + dayName : ''} ${reportDate}`.trim(),
+        projectName,
+        reportType: 'تقرير إنجاز المرحلتين',
+        shiftType: 'دوام كامل',
+        sector: 'القطاع المشترك (المرحلتين الأولى والثانية)',
+        companyName: 'إدارة أعمال الطريق',
+        createdByUsername: currentUser?.username,
+        authorUsername: currentUser?.username,
+        createdByName: currentUser?.name || sectorDirector,
+        uploadedBy: currentUser?.name || sectorDirector,
+        engineer: currentUser?.name || sectorDirector,
+        sectorDirector,
+        ownerRepresentative,
+        status: 'approved',
+        approvedBy: 'مدير عام المشروع',
+        notes: 'تقرير الأعمال المنجزة للمرحلتين — حساب كل بند مستقلاً دون جمع تراكمي بين الطبقات',
+        isTwoPhaseProgressReport: true,
+        phase1Items,
+        phase2Items,
+        combinedItems,
+        remainingItems
+      };
+      if (typeof window !== 'undefined' && window.localStorage) {
+        localStorage.setItem('two_phase_report_data', JSON.stringify(currentDraft));
+      }
     } catch (_) {}
-  }, [phase1Items, phase2Items, remainingItems, combinedCustom, reportDate, reportNumber]);
+  }, [phase1Items, phase2Items, remainingItems, combinedCustom, reportDate, reportNumber, dayName, sectorDirector, ownerRepresentative]);
 
   // Handlers for Phase 1 updates
   const handleUpdatePhase1 = (id, field, value) => {
@@ -326,8 +340,8 @@ export const TwoPhaseDailyReportForm = ({
         updated.previousMeters = formatTwoPhaseNumber(prevM);
         updated.todayMeters = cleanVal;
         updated.totalMeters = formatTwoPhaseNumber(newTotal);
-        const target = parseTwoPhaseNumber(item.dailyTarget || 800);
-        updated.varianceMeters = formatTwoPhaseNumber((todayM - target).toFixed(2));
+        const target = parseTwoPhaseNumber(item.dailyTarget || 0);
+        updated.varianceMeters = target > 0 ? formatTwoPhaseNumber((todayM - target).toFixed(2)) : '';
       } else if (field === 'previousMeters') {
         const prevM = parseTwoPhaseNumber(cleanVal);
         const todayM = parseTwoPhaseNumber(item.todayMeters);
@@ -340,8 +354,8 @@ export const TwoPhaseDailyReportForm = ({
         updated.previousMeters = formatTwoPhaseNumber(Math.max(0, totM - todayM));
       } else if (field === 'dailyTarget') {
         const todayM = parseTwoPhaseNumber(item.todayMeters || 0);
-        const target = parseTwoPhaseNumber(cleanVal || 800);
-        updated.varianceMeters = formatTwoPhaseNumber((todayM - target).toFixed(2));
+        const target = parseTwoPhaseNumber(cleanVal || 0);
+        updated.varianceMeters = target > 0 ? formatTwoPhaseNumber((todayM - target).toFixed(2)) : '';
       }
       return updated;
     }));
@@ -364,8 +378,8 @@ export const TwoPhaseDailyReportForm = ({
         updated.previousMeters = formatTwoPhaseNumber(prevM);
         updated.todayMeters = cleanVal;
         updated.totalMeters = formatTwoPhaseNumber(newTotal);
-        const target = parseTwoPhaseNumber(item.dailyTarget || 800);
-        updated.varianceMeters = formatTwoPhaseNumber((todayM - target).toFixed(2));
+        const target = parseTwoPhaseNumber(item.dailyTarget || 0);
+        updated.varianceMeters = target > 0 ? formatTwoPhaseNumber((todayM - target).toFixed(2)) : '';
       } else if (field === 'previousMeters') {
         const prevM = parseTwoPhaseNumber(cleanVal);
         const todayM = parseTwoPhaseNumber(item.todayMeters);
@@ -378,8 +392,8 @@ export const TwoPhaseDailyReportForm = ({
         updated.previousMeters = formatTwoPhaseNumber(Math.max(0, totM - todayM));
       } else if (field === 'dailyTarget') {
         const todayM = parseTwoPhaseNumber(item.todayMeters || 0);
-        const target = parseTwoPhaseNumber(cleanVal || 800);
-        updated.varianceMeters = formatTwoPhaseNumber((todayM - target).toFixed(2));
+        const target = parseTwoPhaseNumber(cleanVal || 0);
+        updated.varianceMeters = target > 0 ? formatTwoPhaseNumber((todayM - target).toFixed(2)) : '';
       }
       return updated;
     }));
@@ -629,10 +643,10 @@ export const TwoPhaseDailyReportForm = ({
     const rep = createdReport || {
       id: Date.now(),
       reportNumber,
-      date: new Date(reportDate).toISOString(),
+      date: safeIsoDate(reportDate),
       dateFormatted: reportDate,
       dayName,
-      title: `بيان أعمال إنجاز المرحلتين يوم ${dayName} ${reportDate}`,
+      title: `بيان أعمال إنجاز المرحلتين ${dayName ? 'يوم ' + dayName : ''} ${reportDate}`.trim(),
       projectName,
       reportType: 'تقرير إنجاز المرحلتين',
       shiftType: 'دوام كامل',
@@ -663,11 +677,11 @@ export const TwoPhaseDailyReportForm = ({
     setStatusMessage(null);
 
     const reportPayload = {
-      reportNumber,
-      date: new Date(reportDate).toISOString(),
-      dateFormatted: reportDate,
+      reportNumber: reportNumber || `REP-TP-${Date.now().toString().slice(-4)}`,
+      date: safeIsoDate(reportDate),
+      dateFormatted: reportDate || new Date().toISOString().split('T')[0],
       dayName,
-      title: `بيان أعمال إنجاز المرحلتين يوم ${dayName} ${reportDate}`,
+      title: `بيان أعمال إنجاز المرحلتين ${dayName ? 'يوم ' + dayName : ''} ${reportDate}`.trim(),
       projectName,
       reportType: 'تقرير إنجاز المرحلتين',
       shiftType: 'دوام كامل',

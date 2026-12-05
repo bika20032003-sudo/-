@@ -510,7 +510,7 @@ export const ExecutiveProgressForm = ({
       reportType: 'الموقف التنفيذي',
       reportCategory: 'executive',
       isExecutiveProgressReport: true,
-      date: data.reportDate ? new Date(data.reportDate).toISOString() : new Date().toISOString(),
+      date: (() => { const d = data.reportDate ? new Date(data.reportDate) : new Date(); return isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString(); })(),
       dateFormatted: data.reportDate || '',
       dayName: '',
       sector: 'المسار العام للطريق',

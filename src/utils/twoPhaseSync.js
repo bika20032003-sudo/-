@@ -185,7 +185,7 @@ export function saveStoredTwoPhaseReport(report) {
         previousMeters: formatTwoPhaseNumber(it.previousMeters),
         todayMeters: it.todayMeters !== undefined && it.todayMeters !== null && it.todayMeters !== '' ? (it.todayMeters === '0' || it.todayMeters === 0 ? '0' : formatTwoPhaseNumber(it.todayMeters)) : '',
         totalMeters: formatTwoPhaseNumber(it.totalMeters),
-        dailyTarget: formatTwoPhaseNumber(it.dailyTarget || 800),
+        dailyTarget: it.dailyTarget ? formatTwoPhaseNumber(it.dailyTarget) : '',
         varianceMeters: formatTwoPhaseNumber(it.varianceMeters)
       })) : sanitized.phase1Items,
       phase2Items: Array.isArray(sanitized.phase2Items) ? sanitized.phase2Items.map(it => ({
@@ -193,7 +193,7 @@ export function saveStoredTwoPhaseReport(report) {
         previousMeters: formatTwoPhaseNumber(it.previousMeters),
         todayMeters: it.todayMeters !== undefined && it.todayMeters !== null && it.todayMeters !== '' ? (it.todayMeters === '0' || it.todayMeters === 0 ? '0' : formatTwoPhaseNumber(it.todayMeters)) : '',
         totalMeters: formatTwoPhaseNumber(it.totalMeters),
-        dailyTarget: formatTwoPhaseNumber(it.dailyTarget || 800),
+        dailyTarget: it.dailyTarget ? formatTwoPhaseNumber(it.dailyTarget) : '',
         varianceMeters: formatTwoPhaseNumber(it.varianceMeters)
       })) : sanitized.phase2Items,
       remainingItems: Array.isArray(sanitized.remainingItems) ? sanitized.remainingItems.map(it => ({
@@ -710,7 +710,7 @@ export function syncDailyRoadReportToTwoPhase(roadReport, currentUser) {
       ...currentTwoPhase,
       reportDate: targetDate,
       dateFormatted: targetSlash,
-      date: targetDate ? new Date(targetDate).toISOString() : currentTwoPhase.date,
+      date: targetDate ? (() => { const d = new Date(targetDate); return isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString(); })() : (currentTwoPhase.date || new Date().toISOString()),
       dayName: targetDay,
       phase2Items: updatedPhase2Items,
       combinedItems: updatedCombinedWithPipeline,

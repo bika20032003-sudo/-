@@ -150,7 +150,7 @@ export const CreateFuelReportModal = ({ isOpen, onClose, currentUser, onReportCr
 
     const payload = {
       reportNumber: reportNumber.trim() || `FUEL-REP-${Date.now().toString().slice(-4)}`,
-      date: new Date(reportDate).toISOString(),
+      date: (() => { const d = reportDate ? new Date(reportDate) : new Date(); return isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString(); })(),
       dateFormatted: formattedSlashDate,
       dayName: dayName,
       title: 'تقرير كميات الوقود اليومية',

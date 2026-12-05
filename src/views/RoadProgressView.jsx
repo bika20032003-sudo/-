@@ -338,7 +338,7 @@ export const RoadProgressView = ({ currentUser, onNavigateTab }) => {
             }}
           >
             <Edit3 size={15}/>
-            <span>{activeViewMode === 'form' ? 'الرجوع لمتابعة المسار' : 'تعديل تقرير أعمال الطريق المعتمد (24/10/2026)'}</span>
+            <span>{activeViewMode === 'form' ? 'الرجوع لمتابعة المسار' : 'تعديل تقرير أعمال الطريق اليومي'}</span>
           </button>
 
           
@@ -533,13 +533,13 @@ export const RoadProgressView = ({ currentUser, onNavigateTab }) => {
                       fontSize: '0.74rem',
                       padding: '0.2rem 0.5rem',
                       borderRadius: '6px',
-                      background: item.category.includes('أساسية') ? '#eff6ff' : '#f8fafc',
-                      color: item.category.includes('أساسية') ? '#2563eb' : '#64748b',
-                      border: `1px solid ${item.category.includes('أساسية') ? '#dbeafe' : '#e2e8f0'}`,
+                      background: (item.category || '').includes('أساسية') ? '#eff6ff' : '#f8fafc',
+                      color: (item.category || '').includes('أساسية') ? '#2563eb' : '#64748b',
+                      border: `1px solid ${(item.category || '').includes('أساسية') ? '#dbeafe' : '#e2e8f0'}`,
                       fontWeight: 700,
                       whiteSpace: 'nowrap'
                     }}>
-                      {item.category}
+                      {item.category || 'بنود أساسية'}
                     </span>
                   </td>
                   <td style={{ textAlign: 'center', verticalAlign: 'middle' }}>
@@ -554,7 +554,7 @@ export const RoadProgressView = ({ currentUser, onNavigateTab }) => {
                         onChange={(e) => setEditMeters(parseFloat(e.target.value) || 0)}
                         style={{ width: '85px', height: '32px', padding: '0.2rem', textAlign: 'center', margin: '0 auto' }}
                       />
-                    ) : item.todayMeters > 0 ? (
+                    ) : Number(item.todayMeters) > 0 ? (
                       <span style={{
                         display: 'inline-block',
                         background: '#dcfce7',
@@ -565,22 +565,22 @@ export const RoadProgressView = ({ currentUser, onNavigateTab }) => {
                         fontWeight: 900,
                         fontSize: '0.88rem'
                       }}>
-                        +{item.todayMeters.toLocaleString()}
+                        +{(Number(item.todayMeters) || 0).toLocaleString()}
                       </span>
                     ) : (
                       <span style={{ color: '#94a3b8', fontWeight: 600 }}>0</span>
                     )}
                   </td>
                   <td style={{ textAlign: 'center', verticalAlign: 'middle', color: '#475569', fontWeight: 600, fontSize: '0.86rem' }}>
-                    {item.previousMeters.toLocaleString()}
+                    {(Number(item.previousMeters) || 0).toLocaleString()}
                   </td>
                   <td style={{ textAlign: 'center', verticalAlign: 'middle' }}>
                     <strong style={{ color: '#0f172a', fontSize: '0.92rem', fontWeight: 900 }}>
-                      {item.totalMeters.toLocaleString()}
+                      {(Number(item.totalMeters) || 0).toLocaleString()}
                     </strong>
                   </td>
                   <td style={{ textAlign: 'center', verticalAlign: 'middle', color: '#475569', fontWeight: 700, fontSize: '0.86rem' }}>
-                    {item.dailyTarget.toLocaleString()}
+                    {(Number(item.dailyTarget) || 0).toLocaleString()}
                   </td>
                   <td style={{ textAlign: 'center', verticalAlign: 'middle' }}>
                     <span style={{
@@ -589,12 +589,12 @@ export const RoadProgressView = ({ currentUser, onNavigateTab }) => {
                       borderRadius: '6px',
                       fontWeight: 800,
                       fontSize: '0.82rem',
-                      background: item.varianceMeters > 0 ? '#ecfdf5' : (item.varianceMeters < 0 ? '#fef2f2' : '#f8fafc'),
-                      color: item.varianceMeters > 0 ? '#059669' : (item.varianceMeters < 0 ? '#dc2626' : '#94a3b8'),
-                      border: `1px solid ${item.varianceMeters > 0 ? '#a7f3d0' : (item.varianceMeters < 0 ? '#fecaca' : '#e2e8f0')}`,
+                      background: Number(item.varianceMeters) > 0 ? '#ecfdf5' : (Number(item.varianceMeters) < 0 ? '#fef2f2' : '#f8fafc'),
+                      color: Number(item.varianceMeters) > 0 ? '#059669' : (Number(item.varianceMeters) < 0 ? '#dc2626' : '#94a3b8'),
+                      border: `1px solid ${Number(item.varianceMeters) > 0 ? '#a7f3d0' : (Number(item.varianceMeters) < 0 ? '#fecaca' : '#e2e8f0')}`,
                       whiteSpace: 'nowrap'
                     }}>
-                      {item.varianceMeters > 0 ? `+${item.varianceMeters.toLocaleString()}` : item.varianceMeters.toLocaleString()}
+                      {Number(item.varianceMeters) > 0 ? `+${(Number(item.varianceMeters) || 0).toLocaleString()}` : (Number(item.varianceMeters) || 0).toLocaleString()}
                     </span>
                   </td>
                   <td style={{ textAlign: 'center', verticalAlign: 'middle' }}>
@@ -608,7 +608,7 @@ export const RoadProgressView = ({ currentUser, onNavigateTab }) => {
                       display: 'inline-block',
                       whiteSpace: 'nowrap'
                     }}>
-                      {item.readyLength.toLocaleString()} م
+                      {(Number(item.readyLength) || 0).toLocaleString()} م
                     </span>
                   </td>
                   <td style={{ textAlign: 'right', verticalAlign: 'middle', fontSize: '0.82rem', color: '#475569' }}>
@@ -747,7 +747,7 @@ export const RoadProgressView = ({ currentUser, onNavigateTab }) => {
                         <div className="flex-cell">
                           <Calendar size={14} color="#64748b" />
                           <strong>{repDate}</strong>
-                          <span style={{ fontSize: '0.78rem', color: '#64748b' }}>({rep.dayName || 'السبت'})</span>
+                          {rep.dayName && <span style={{ fontSize: '0.78rem', color: '#64748b' }}>({rep.dayName})</span>}
                         </div>
                       </td>
                       <td>

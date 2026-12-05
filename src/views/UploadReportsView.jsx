@@ -333,7 +333,7 @@ export const UploadReportsView = ({ onNavigateTab, currentUser, onPrintReport })
 
         payload = {
           reportNumber: repNum,
-          date: new Date(reportDate).toISOString(),
+          date: (() => { const d = reportDate ? new Date(reportDate) : new Date(); return isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString(); })(),
           dateFormatted: reportDate,
           dayName,
           title: 'تقرير كميات الوقود اليومية',
@@ -370,7 +370,7 @@ export const UploadReportsView = ({ onNavigateTab, currentUser, onPrintReport })
 
         payload = {
           reportNumber: repNum,
-          date: new Date(reportDate).toISOString(),
+          date: (() => { const d = reportDate ? new Date(reportDate) : new Date(); return isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString(); })(),
           dateFormatted: reportDate,
           dayName,
           title: `بيان أعمال يوم ${dayName} ${reportDate}`,
@@ -415,7 +415,7 @@ export const UploadReportsView = ({ onNavigateTab, currentUser, onPrintReport })
 
         payload = {
           reportNumber: repNum,
-          date: new Date(reportDate).toISOString(),
+          date: (() => { const d = reportDate ? new Date(reportDate) : new Date(); return isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString(); })(),
           dateFormatted: reportDate,
           dayName,
           title: `بيان أعمال إنجاز المرحلتين يوم ${dayName} ${reportDate}`,
@@ -472,7 +472,7 @@ export const UploadReportsView = ({ onNavigateTab, currentUser, onPrintReport })
 
         payload = {
           reportNumber: repNum,
-          date: new Date(reportDate).toISOString(),
+          date: (() => { const d = reportDate ? new Date(reportDate) : new Date(); return isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString(); })(),
           dateFormatted: reportDate,
           dayName,
           title: `تقرير أعمال الطريق اليومية - ${dayName} ${reportDate}`,

@@ -202,7 +202,7 @@ export const CreateReportModal = ({
       targetSectionName = 'قسم متابعة إنجاز الطريق';
       payload = {
         reportNumber: reportNumber.trim() || `ROAD-${Date.now().toString().slice(-4)}`,
-        date: new Date(reportDate).toISOString(),
+        date: (() => { const d = reportDate ? new Date(reportDate) : new Date(); return isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString(); })(),
         dateFormatted: reportDate,
         dayName: day,
         title: `تقرير أعمال الطريق اليومي - ${day} ${reportDate}`,
@@ -232,7 +232,7 @@ export const CreateReportModal = ({
       targetSectionName = 'قسم إدارة الوقود والمحروقات';
       payload = {
         reportNumber: reportNumber.trim() || `FUEL-${Date.now().toString().slice(-4)}`,
-        date: new Date(reportDate).toISOString(),
+        date: (() => { const d = reportDate ? new Date(reportDate) : new Date(); return isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString(); })(),
         dateFormatted: reportDate,
         dayName: day,
         title: 'تقرير كميات الوقود اليومية',
@@ -262,7 +262,7 @@ export const CreateReportModal = ({
       targetSectionName = 'قسم الأعمال المستهدفة';
       payload = {
         reportNumber: reportNumber.trim() || `TARGET-${Date.now().toString().slice(-4)}`,
-        date: new Date(reportDate).toISOString(),
+        date: (() => { const d = reportDate ? new Date(reportDate) : new Date(); return isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString(); })(),
         dateFormatted: reportDate,
         dayName: day,
         title: `بيان أعمال يوم ${day} ${reportDate}`,
@@ -287,7 +287,7 @@ export const CreateReportModal = ({
       targetSectionName = 'قسم متابعة إنجاز الطريق';
       payload = {
         reportNumber: reportNumber.trim() || `PHASE-REP-${Date.now().toString().slice(-4)}`,
-        date: new Date(reportDate).toISOString(),
+        date: (() => { const d = reportDate ? new Date(reportDate) : new Date(); return isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString(); })(),
         dateFormatted: reportDate,
         dayName: day,
         title: `بيان أعمال إنجاز المرحلتين يوم ${day} ${reportDate}`,

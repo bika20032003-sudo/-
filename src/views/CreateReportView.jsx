@@ -518,7 +518,7 @@ export const CreateReportView = ({ currentUser, onNavigateTab, onPrintReport }) 
       const reportTitle = `بيان أعمال يوم ${dayName} ${displayDateStr}`;
       payload = {
         reportNumber: reportNumber.trim() || `TARGET-${isSecB ? 'SEC-B' : 'SEC-A'}-${Date.now().toString().slice(-4)}`,
-        date: new Date(reportDate).toISOString(),
+        date: (() => { const d = reportDate ? new Date(reportDate) : new Date(); return isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString(); })(),
         dateFormatted: displayDateStr,
         dayName: dayName,
         title: reportTitle,
@@ -544,7 +544,7 @@ export const CreateReportView = ({ currentUser, onNavigateTab, onPrintReport }) 
       const validFuel = fuelItems.filter(r => r.location.trim() || r.dispatchedLiters || r.receivedLiters || r.remainingLiters);
       payload = {
         reportNumber: reportNumber.trim() || `FUEL-${Date.now().toString().slice(-4)}`,
-        date: new Date(reportDate).toISOString(),
+        date: (() => { const d = reportDate ? new Date(reportDate) : new Date(); return isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString(); })(),
         dateFormatted: formattedSlashDate,
         dayName: dayName,
         title: 'تقرير كميات الوقود اليومية',
@@ -575,7 +575,7 @@ export const CreateReportView = ({ currentUser, onNavigateTab, onPrintReport }) 
       const reportTitle = `بيان أعمال يوم ${dayName} ${displayDateStr}`;
       payload = {
         reportNumber: reportNumber.trim() || `REP-${isSecB ? 'SEC-B' : 'SEC-A'}-${Date.now().toString().slice(-4)}`,
-        date: new Date(reportDate).toISOString(),
+        date: (() => { const d = reportDate ? new Date(reportDate) : new Date(); return isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString(); })(),
         dayName: dayName,
         title: reportTitle,
         sector: sector,
