@@ -781,7 +781,7 @@ export const RoadProgressView = ({ currentUser, onNavigateTab }) => {
                             {rep.items.slice(0, 3).map((it, idx) => (
                               <div key={idx} style={{ whiteSpace: 'nowrap' }}>
                                 <span style={{ color: '#475569', fontWeight: 700 }}>{it.item || it.name}: </span>
-                                <strong style={{ color: '#15803d' }}>{Number(it.length || 0).toLocaleString()} م.ط</strong>
+                                <strong style={{ color: '#15803d' }}>{(Number(String(it.length || 0).replace(/,/g, '')) || 0).toLocaleString()} م.ط</strong>
                               </div>
                             ))}
                             {rep.items.length > 3 && (

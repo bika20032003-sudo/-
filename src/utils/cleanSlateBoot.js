@@ -162,51 +162,24 @@ export function runCleanSlateBootMigration() {
     localStorage.setItem('portal_clean_slate_v3', 'done');
     }
 
-    // 4. Restore Daily Road Works data (تقرير أعمال الطريق اليومي) once
-    if (localStorage.getItem('portal_restore_road_daily_v1') !== 'done') {
+    // 4. Unified one-time restoration of Road Daily, Targeted Works, and Fuel Daily Reports (v2 runs after main.jsx cleanup)
+    if (localStorage.getItem('portal_restore_approved_reports_v2') !== 'done') {
       try {
-        const deletedIds = JSON.parse(localStorage.getItem('deleted_report_ids') || '[]').map(String);
-        const isDeleted = deletedIds.includes('road-daily-2026-10-24') || deletedIds.includes('ROAD-REP-24.10.2026');
-        if (!isDeleted) {
-          let existingRoad = null;
-          try {
-            const rawRoad = localStorage.getItem('road_daily_report_data');
-            if (rawRoad) existingRoad = JSON.parse(rawRoad);
-          } catch (_) {}
+        const RESTORED_IDS = new Set([
+          'road-daily-2026-10-24',
+          'ROAD-REP-24.10.2026',
+          'target-rep-25-10-2026',
+          'TARGET-25.10.2026',
+          'fuel-daily-2026-10-24',
+          'FUEL-094834_24.10.2026'
+        ]);
 
-          const hasValidRoad = existingRoad &&
-            Array.isArray(existingRoad.items) &&
-            existingRoad.items.length > 0 &&
-            String(existingRoad.items[0]?.item || '').trim() !== '';
-
-          if (!hasValidRoad) {
-            localStorage.setItem('road_daily_report_data', JSON.stringify(OFFICIAL_BASELINE_ROAD_DAILY_REPORT));
-          }
-
-          let localReps = [];
-          try {
-            localReps = JSON.parse(localStorage.getItem('local_reports') || '[]');
-            if (!Array.isArray(localReps)) localReps = [];
-          } catch (_) {
-            localReps = [];
-          }
-
-          const hasInArchive = localReps.some(
-            r => r && (String(r.id) === 'road-daily-2026-10-24' || String(r.reportNumber) === 'ROAD-REP-24.10.2026')
-          );
-          if (!hasInArchive) {
-            localReps.unshift(OFFICIAL_BASELINE_ROAD_DAILY_REPORT);
-            localStorage.setItem('local_reports', JSON.stringify(localReps));
-          }
-        }
-      } catch (_) {}
-      localStorage.setItem('portal_restore_road_daily_v1', 'done');
-    }
-
-    // 5. Restore Targeted Works & Fuel Daily Reports once
-    if (localStorage.getItem('portal_restore_targeted_fuel_v1') !== 'done') {
-      try {
-        const deletedIds = JSON.parse(localStorage.getItem('deleted_report_ids') || '[]').map(String);
+        // Ensure restored IDs are unblocked if legacy clean-slate previously cleared them
+        try {
+          const prevDeleted = JSON.parse(localStorage.getItem('deleted_report_ids') || '[]').map(String);
+          const filteredDeleted = prevDeleted.filter(id => !RESTORED_IDS.has(id));
+          localStorage.setItem('deleted_report_ids', JSON.stringify(filteredDeleted));
+        } catch (_) {}
 
         let localReps = [];
         try {
@@ -216,46 +189,47 @@ export function runCleanSlateBootMigration() {
           localReps = [];
         }
 
-        // Targeted Works (25/10/2026)
-        const isTargetDeleted = deletedIds.includes('target-rep-25-10-2026') || deletedIds.includes('TARGET-25.10.2026');
-        if (!isTargetDeleted) {
-          const hasTargetInArchive = localReps.some(
-            r => r && (String(r.id) === 'target-rep-25-10-2026' || String(r.reportNumber) === 'TARGET-25.10.2026')
-          );
-          if (!hasTargetInArchive) {
-            localReps.unshift(RESTORED_APPROVED_TARGETED_WORKS_REPORT);
-          }
+        // A. Road Daily Works (24/10/2026)
+        let existingRoad = null;
+        try {
+          const rawRoad = localStorage.getItem('road_daily_report_data');
+          if (rawRoad) existingRoad = JSON.parse(rawRoad);
+        } catch (_) {}
+        const hasValidRoad = existingRoad &&
+          Array.isArray(existingRoad.items) &&
+          existingRoad.items.some(it => String(it?.item || '').trim() !== '' || String(it?.length || '').trim() !== '');
+        if (!hasValidRoad) {
+          localStorage.setItem('road_daily_report_data', JSON.stringify(OFFICIAL_BASELINE_ROAD_DAILY_REPORT));
+        }
+        if (!localReps.some(r => r && (String(r.id) === 'road-daily-2026-10-24' || String(r.reportNumber) === 'ROAD-REP-24.10.2026'))) {
+          localReps.unshift(OFFICIAL_BASELINE_ROAD_DAILY_REPORT);
         }
 
-        // Fuel Daily Report (24/10/2026)
-        const isFuelDeleted = deletedIds.includes('fuel-daily-2026-10-24') || deletedIds.includes('FUEL-094834_24.10.2026');
-        if (!isFuelDeleted) {
-          let existingFuel = null;
-          try {
-            const rawFuel = localStorage.getItem('fuel_daily_report_data');
-            if (rawFuel) existingFuel = JSON.parse(rawFuel);
-          } catch (_) {}
+        // B. Targeted Works (25/10/2026)
+        if (!localReps.some(r => r && (String(r.id) === 'target-rep-25-10-2026' || String(r.reportNumber) === 'TARGET-25.10.2026'))) {
+          localReps.unshift(RESTORED_APPROVED_TARGETED_WORKS_REPORT);
+        }
 
-          const hasValidFuel = existingFuel &&
-            Array.isArray(existingFuel.fuelItems) &&
-            existingFuel.fuelItems.length > 0 &&
-            (Number(existingFuel.totalDispatchedLiters) > 0 || Number(existingFuel.totalRemainingLiters) > 0);
-
-          if (!hasValidFuel) {
-            localStorage.setItem('fuel_daily_report_data', JSON.stringify(RESTORED_APPROVED_FUEL_REPORT));
-          }
-
-          const hasFuelInArchive = localReps.some(
-            r => r && (String(r.id) === 'fuel-daily-2026-10-24' || String(r.reportNumber) === 'FUEL-094834_24.10.2026')
-          );
-          if (!hasFuelInArchive) {
-            localReps.unshift(RESTORED_APPROVED_FUEL_REPORT);
-          }
+        // C. Fuel Daily Report (24/10/2026)
+        let existingFuel = null;
+        try {
+          const rawFuel = localStorage.getItem('fuel_daily_report_data');
+          if (rawFuel) existingFuel = JSON.parse(rawFuel);
+        } catch (_) {}
+        const hasValidFuel = existingFuel &&
+          Array.isArray(existingFuel.fuelItems) &&
+          existingFuel.fuelItems.length > 0 &&
+          (Number(existingFuel.totalDispatchedLiters) > 0 || Number(existingFuel.totalRemainingLiters) > 0);
+        if (!hasValidFuel) {
+          localStorage.setItem('fuel_daily_report_data', JSON.stringify(RESTORED_APPROVED_FUEL_REPORT));
+        }
+        if (!localReps.some(r => r && (String(r.id) === 'fuel-daily-2026-10-24' || String(r.reportNumber) === 'FUEL-094834_24.10.2026'))) {
+          localReps.unshift(RESTORED_APPROVED_FUEL_REPORT);
         }
 
         localStorage.setItem('local_reports', JSON.stringify(localReps));
       } catch (_) {}
-      localStorage.setItem('portal_restore_targeted_fuel_v1', 'done');
+      localStorage.setItem('portal_restore_approved_reports_v2', 'done');
     }
   } catch (e) {
     console.warn('Clean slate boot notice:', e);

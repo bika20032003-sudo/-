@@ -304,6 +304,7 @@ export function sanitizeLocalReportsStorage() {
       if (Array.isArray(r.phase1Items) && r.phase1Items.length > 0) return true;
       if (Array.isArray(r.phase2Items) && r.phase2Items.length > 0) return true;
       if (Array.isArray(r.fuelItems) && r.fuelItems.length > 0) return true;
+      if (Array.isArray(r.targetedSections) && r.targetedSections.length > 0) return true;
       return false;
     };
 

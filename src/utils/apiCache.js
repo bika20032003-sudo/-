@@ -15,7 +15,12 @@ import {
   updateRoadProgressItem
 } from './twoPhaseSync.js';
 
-import { initialExecutiveData, OFFICIAL_BASELINE_ROAD_DAILY_REPORT, RESTORED_APPROVED_FUEL_REPORT } from '../data/mockData.js';
+import {
+  initialExecutiveData,
+  OFFICIAL_BASELINE_ROAD_DAILY_REPORT,
+  RESTORED_APPROVED_FUEL_REPORT,
+  RESTORED_APPROVED_TARGETED_WORKS_REPORT
+} from '../data/mockData.js';
 
 export {
   getStoredTwoPhaseReport,
@@ -117,7 +122,12 @@ export function getFallbackData(url) {
     return { success: true, messages: allMsgs };
   }
   if (url.includes('/api/dashboard/summary')) {
-    let allReports = [...(initialRecentReports || [])];
+    let allReports = [
+      OFFICIAL_BASELINE_ROAD_DAILY_REPORT,
+      RESTORED_APPROVED_TARGETED_WORKS_REPORT,
+      RESTORED_APPROVED_FUEL_REPORT,
+      ...(initialRecentReports || [])
+    ];
     try {
       if (typeof window !== 'undefined' && window.localStorage) {
         const deleted = safeGetStorageSet('deleted_report_ids');
@@ -503,7 +513,12 @@ export function getFallbackData(url) {
     };
   }
   if (url.includes('/api/reports')) {
-    let list = [...(initialRecentReports || [])];
+    let list = [
+      OFFICIAL_BASELINE_ROAD_DAILY_REPORT,
+      RESTORED_APPROVED_TARGETED_WORKS_REPORT,
+      RESTORED_APPROVED_FUEL_REPORT,
+      ...(initialRecentReports || [])
+    ];
     try {
       if (typeof window !== 'undefined' && window.localStorage) {
         const deleted = new Set(JSON.parse(localStorage.getItem('deleted_report_ids') || '[]'));

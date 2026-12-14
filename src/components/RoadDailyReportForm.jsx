@@ -91,8 +91,12 @@ export const RoadDailyReportForm = ({
     const loadData = async () => {
       try {
         setIsLoading(true);
+        const hasNonEmptyItems = (d) =>
+          d && typeof d === 'object' && Array.isArray(d.items) &&
+          d.items.some(it => String(it?.item || '').trim() !== '' || String(it?.length || '').trim() !== '');
+
         const res = await fastFetch('/api/road-daily-report');
-        if (res && res.success && res.data && typeof res.data === 'object' && Array.isArray(res.data.items) && res.data.items.length > 0 && isMounted) {
+        if (hasNonEmptyItems(res?.data) && isMounted) {
           setReportData(res.data);
           return;
         }
@@ -101,7 +105,7 @@ export const RoadDailyReportForm = ({
         if (local && isMounted) {
           try {
             const parsed = JSON.parse(local);
-            if (parsed && typeof parsed === 'object' && Array.isArray(parsed.items) && parsed.items.length > 0) {
+            if (hasNonEmptyItems(parsed)) {
               setReportData(parsed);
               return;
             }

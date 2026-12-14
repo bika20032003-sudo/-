@@ -8,6 +8,7 @@ import './premium-ui.css';
 import { getFallbackData } from './utils/apiCache.js';
 import { initRealtimeSync } from './utils/realtimeSync.js';
 import { sanitizeLocalReportsStorage } from './utils/reportDeduplication.js';
+import { runCleanSlateBootMigration } from './utils/cleanSlateBoot.js';
 import { OFFICIAL_BASELINE_FUEL_REPORT, initialExecutiveData } from './data/mockData.js';
 
 // Purge any legacy fake reports, messages, and mock data from browser localStorage
@@ -33,6 +34,9 @@ try {
     localStorage.setItem(CLEAN_MIGRATION_KEY, 'true');
   }
 } catch (e) {}
+
+// Run boot migrations AFTER one-time legacy wipe so restored datasets persist cleanly
+runCleanSlateBootMigration();
 
 sanitizeLocalReportsStorage();
 

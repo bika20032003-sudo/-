@@ -2,9 +2,7 @@ import React, { useState } from 'react';
 import { LoginPage } from './components/LoginPage';
 import { MainSystem } from './views/MainSystem';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { resolveRoleOnlyName, runCleanSlateBootMigration } from './utils/cleanSlateBoot';
-
-runCleanSlateBootMigration();
+import { resolveRoleOnlyName } from './utils/cleanSlateBoot';
 
 export const App = () => {
     const [currentUser, setCurrentUser] = useState(() => {
