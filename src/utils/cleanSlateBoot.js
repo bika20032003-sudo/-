@@ -1,3 +1,5 @@
+import { OFFICIAL_BASELINE_ROAD_DAILY_REPORT } from '../data/mockData.js';
+
 /**
  * Clean-Slate & Role-Only Identity Boot Utility
  * Runs once on client startup to clear pre-seeded baseline data and replace
@@ -56,8 +58,6 @@ const LEGACY_SEED_REPORT_IDS = new Set([
   '082024_29.10.2026',
   'exec-2026-10-29',
   '093436_29.10.2026',
-  'road-daily-2026-10-24',
-  'ROAD-REP-24.10.2026',
   'target-rep-25-10-2026',
   'TARGET-25.10.2026',
   'fuel-daily-2026-10-24',
@@ -88,10 +88,8 @@ export function runCleanSlateBootMigration() {
       }
     });
 
-    // 3. One-time purge of legacy pre-seeded baseline data
-    if (localStorage.getItem('portal_clean_slate_v3') === 'done') {
-      return;
-    }
+    // 3. One-time purge of legacy pre-seeded baseline data (excluding Road Daily Works)
+    if (localStorage.getItem('portal_clean_slate_v3') !== 'done') {
 
     try {
       const rawTp = localStorage.getItem('two_phase_report_data');
@@ -118,19 +116,6 @@ export function runCleanSlateBootMigration() {
           Number(ex?.contractValue) === 897665675.03
         ) {
           localStorage.removeItem('executive_progress_data');
-        }
-      }
-    } catch (_) {}
-
-    try {
-      const rawRoad = localStorage.getItem('road_daily_report_data');
-      if (rawRoad) {
-        const rd = JSON.parse(rawRoad);
-        if (
-          LEGACY_SEED_REPORT_IDS.has(String(rd?.id)) ||
-          LEGACY_SEED_REPORT_IDS.has(String(rd?.reportNumber))
-        ) {
-          localStorage.removeItem('road_daily_report_data');
         }
       }
     } catch (_) {}
@@ -175,6 +160,48 @@ export function runCleanSlateBootMigration() {
     } catch (_) {}
 
     localStorage.setItem('portal_clean_slate_v3', 'done');
+    }
+
+    // 4. Restore Daily Road Works data (تقرير أعمال الطريق اليومي) once
+    if (localStorage.getItem('portal_restore_road_daily_v1') !== 'done') {
+      try {
+        const deletedIds = JSON.parse(localStorage.getItem('deleted_report_ids') || '[]').map(String);
+        const isDeleted = deletedIds.includes('road-daily-2026-10-24') || deletedIds.includes('ROAD-REP-24.10.2026');
+        if (!isDeleted) {
+          let existingRoad = null;
+          try {
+            const rawRoad = localStorage.getItem('road_daily_report_data');
+            if (rawRoad) existingRoad = JSON.parse(rawRoad);
+          } catch (_) {}
+
+          const hasValidRoad = existingRoad &&
+            Array.isArray(existingRoad.items) &&
+            existingRoad.items.length > 0 &&
+            String(existingRoad.items[0]?.item || '').trim() !== '';
+
+          if (!hasValidRoad) {
+            localStorage.setItem('road_daily_report_data', JSON.stringify(OFFICIAL_BASELINE_ROAD_DAILY_REPORT));
+          }
+
+          let localReps = [];
+          try {
+            localReps = JSON.parse(localStorage.getItem('local_reports') || '[]');
+            if (!Array.isArray(localReps)) localReps = [];
+          } catch (_) {
+            localReps = [];
+          }
+
+          const hasInArchive = localReps.some(
+            r => r && (String(r.id) === 'road-daily-2026-10-24' || String(r.reportNumber) === 'ROAD-REP-24.10.2026')
+          );
+          if (!hasInArchive) {
+            localReps.unshift(OFFICIAL_BASELINE_ROAD_DAILY_REPORT);
+            localStorage.setItem('local_reports', JSON.stringify(localReps));
+          }
+        }
+      } catch (_) {}
+      localStorage.setItem('portal_restore_road_daily_v1', 'done');
+    }
   } catch (e) {
     console.warn('Clean slate boot notice:', e);
   }

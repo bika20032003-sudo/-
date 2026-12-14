@@ -13,6 +13,7 @@ import { triggerImmediateSync } from '../utils/realtimeSync.js';
 import { OfficialPrintModal } from './OfficialPrintModal';
 import { calculateStationLength, calculateDefaultArea } from '../utils/engineeringFormulas.js';
 import { getAllSupervisors, canonicalizeUsername, getSupervisorInfo } from '../utils/supervisionTeam.js';
+import { OFFICIAL_BASELINE_ROAD_DAILY_REPORT } from '../data/mockData.js';
 
 // Clean text and force standard regular Latin digits (0-9)
 const toCleanLatin = (val) => {
@@ -26,33 +27,9 @@ const toCleanLatin = (val) => {
 
 // Default initial data matching the approved road daily works document (Saturday 24/10/2026)
 export const initialRoadDailyData = {
-  id: null,
-  projectName: 'إدارة أعمال الطريق',
-  sector: 'المسار العام للطريق',
-  reportTitle: 'تقرير أعمال الطريق اليومي',
-  reportDate: '',
-  dateFormatted: '',
-  date: '',
-  dayName: '',
-  reportNumber: '',
-  reportType: 'تقرير أعمال الطريق اليومي',
-  reportCategory: 'road',
-  isRoadProgressReport: true,
-  sectorDirector: (typeof window !== 'undefined' && localStorage.getItem('system_default_sector_director')) || 'مهندس مشرف (المرحلة الأولى)',
-  ownerRepresentative: '',
-  items: [
-    {
-      id: 1,
-      itemNumber: '1',
-      item: '',
-      stationFrom: '',
-      stationTo: '',
-      length: '',
-      area: '',
-      notes: '',
-      noteHighlight: false
-    }
-  ]
+  ...OFFICIAL_BASELINE_ROAD_DAILY_REPORT,
+  sectorDirector: (typeof window !== 'undefined' && localStorage.getItem('system_default_sector_director')) || OFFICIAL_BASELINE_ROAD_DAILY_REPORT.sectorDirector,
+  items: OFFICIAL_BASELINE_ROAD_DAILY_REPORT.items.map(it => ({ ...it }))
 };
 
 export const RoadDailyReportForm = ({
@@ -389,7 +366,7 @@ export const RoadDailyReportForm = ({
       const ws = XLSX.utils.aoa_to_sheet(dataRows);
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, 'تقرير أعمال الطريق');
-      XLSX.writeFile(wb, `تقرير_أعمال_الطريق_${reportData.reportDate || 'جديد'}.xlsx`);
+      XLSX.writeFile(wb, `تقرير_أعمال_الطريق_${reportData.reportDate || '2026-10-24'}.xlsx`);
     } catch (err) {
       console.error('Error exporting to Excel:', err);
     }

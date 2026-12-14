@@ -80,6 +80,36 @@
   "lastUpdated": "2026-01-01T00:00:00Z",
   "deletedReportIds": [],
   "executiveProgress": null,
-  "roadDailyReport": null,
+  "roadDailyReport": {
+    "id": "road-daily-2026-10-24",
+    "title": "تقرير أعمال يوم السبت 24 - 10 - 2026",
+    "projectName": "إدارة أعمال الطريق",
+    "sector": "المسار العام للطريق",
+    "reportTitle": "تقرير أعمال يوم السبت 24 - 10 - 2026",
+    "reportDate": "2026-10-24",
+    "dateFormatted": "2026-10-24",
+    "date": "2026-10-24T00:00:00.000Z",
+    "dayName": "السبت",
+    "reportNumber": "ROAD-REP-24.10.2026",
+    "reportType": "تقرير أعمال الطريق اليومي",
+    "reportCategory": "road",
+    "isRoadProgressReport": true,
+    "status": "approved",
+    "sectorDirector": "مهندس مشرف (المرحلة الأولى)",
+    "ownerRepresentative": "",
+    "createdByName": "مهندس مشرف (المرحلة الأولى)",
+    "uploadedBy": "مهندس مشرف (المرحلة الأولى)",
+    "items": [
+      { "id": 1, "itemNumber": "1", "item": "أعمال فرم FDR بدون أسمنت", "stationFrom": "242+200", "stationTo": "242+500", "length": "300.00", "area": "3,300.00", "notes": "—", "noteHighlight": false },
+      { "id": 2, "itemNumber": "2", "item": "أعمال فرم FDR بالأسمنت", "stationFrom": "241+200", "stationTo": "241+540", "length": "340.00", "area": "3,196.00", "notes": "بطول 1220 متر", "noteHighlight": false },
+      { "id": 3, "itemNumber": "2", "item": "أعمال فرم FDR بالأسمنت", "stationFrom": "241+620", "stationTo": "242+500", "length": "880.00", "area": "8,272.00", "notes": "بطول 1220 متر", "noteHighlight": false },
+      { "id": 4, "itemNumber": "3", "item": "اعمال معالجه FDR بالمياه", "stationFrom": "241+200", "stationTo": "242+500", "length": "1,220.00", "area": "11,468.00", "notes": "—", "noteHighlight": false },
+      { "id": 5, "itemNumber": "4", "item": "تسليم طبقة الأساس", "stationFrom": "236+400", "stationTo": "236+700", "length": "300.00", "area": "2,820.00", "notes": "معمل ومساحه", "noteHighlight": true },
+      { "id": 6, "itemNumber": "5", "item": "تشغيل طبقة الأساس", "stationFrom": "236+700", "stationTo": "237+900", "length": "1,200.00", "area": "10,944.00", "notes": "—", "noteHighlight": false },
+      { "id": 7, "itemNumber": "6", "item": "أعمال طبقة اسفلت 6 سم", "stationFrom": "233+280", "stationTo": "234+420", "length": "1,140.00", "area": "10,260.00", "notes": "—", "noteHighlight": false },
+      { "id": 8, "itemNumber": "7", "item": "أعمال رش مادة بـ MCO على طبقة الأساس", "stationFrom": "236+240", "stationTo": "236+700", "length": "460.00", "area": "4,195.20", "notes": "—", "noteHighlight": false },
+      { "id": 9, "itemNumber": "8", "item": "أعمال الطريق الخدمي", "stationFrom": "231+350", "stationTo": "250+000", "length": "18,650.00", "area": "", "notes": "جاري العمل", "noteHighlight": true }
+    ]
+  },
   "latestTwoPhaseReport": null
 }
