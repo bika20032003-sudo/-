@@ -1,4 +1,4 @@
-import{r as h}from"./vendor-core-BG2PaGfe-1797236479615.js";/**
+import{r as h}from"./vendor-core-BG2PaGfe-1797236860633.js";/**
  * @license lucide-react v0.344.0 - ISC
  *
  * This source code is licensed under the ISC license.

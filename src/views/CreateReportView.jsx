@@ -287,11 +287,11 @@ export const CreateReportView = ({ currentUser, onNavigateTab, onPrintReport }) 
   };
 
   const handleRestoreApprovedTargeted = () => {
-    setReportDate('');
-    setDayName('');
+    setReportDate('2026-10-25');
+    setDayName('الأحد');
     setSector('المسار العام للطريق');
-    setReportNumber('');
-    setSectorDirector(currentUser?.name || 'مهندس مشرف (المرحلة الثانية)');
+    setReportNumber('TARGET-25.10.2026');
+    setSectorDirector(currentUser?.name || 'مهندس مشرف (المرحلة الأولى)');
     setTargetedSections(initialTargetedWorksSections.map(s => ({
       ...s,
       workItems: s.workItems.map(w => ({ ...w })),
@@ -299,7 +299,7 @@ export const CreateReportView = ({ currentUser, onNavigateTab, onPrintReport }) 
     })));
     setStatusMessage({
       type: 'success',
-      text: 'تم تفريغ الحقول وتجهيز نموذج الأعمال المستهدفة لإدخال بيانات جديدة!'
+      text: 'تمت استعادة كافة البيانات المعتمدة لتقرير الأعمال المستهدفة ليوم الأحد 25-10-2026 بنجاح!'
     });
   };
 

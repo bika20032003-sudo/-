@@ -15,7 +15,7 @@ import {
   updateRoadProgressItem
 } from './twoPhaseSync.js';
 
-import { initialExecutiveData, OFFICIAL_BASELINE_ROAD_DAILY_REPORT } from '../data/mockData.js';
+import { initialExecutiveData, OFFICIAL_BASELINE_ROAD_DAILY_REPORT, RESTORED_APPROVED_FUEL_REPORT } from '../data/mockData.js';
 
 export {
   getStoredTwoPhaseReport,
@@ -221,8 +221,11 @@ export function getFallbackData(url) {
   }
   if (url.includes('/api/fuel-daily-report')) {
     let localData = null;
+    let isDeleted = false;
     try {
       if (typeof window !== 'undefined' && window.localStorage) {
+        const deleted = JSON.parse(localStorage.getItem('deleted_report_ids') || '[]').map(String);
+        isDeleted = deleted.includes('fuel-daily-2026-10-24') || deleted.includes('FUEL-094834_24.10.2026');
         const raw = localStorage.getItem('fuel_daily_report_data');
         if (raw) localData = JSON.parse(raw);
       }
@@ -230,7 +233,7 @@ export function getFallbackData(url) {
     if (localData && typeof localData === 'object' && Array.isArray(localData.fuelItems) && localData.fuelItems.length > 0 && localData.reportNumber && !isMockOrEmptyFuelReport(localData)) {
       return { success: true, data: localData };
     }
-    return { success: true, data: null };
+    return { success: true, data: isDeleted ? null : RESTORED_APPROVED_FUEL_REPORT };
   }
   if (url.includes('/api/two-phase-report')) {
     const rep = getStoredTwoPhaseReport();

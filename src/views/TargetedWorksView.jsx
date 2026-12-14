@@ -66,6 +66,25 @@ export const TargetedWorksView = ({ currentUser, onNavigateTab }) => {
         r.reportType === 'بيان الأعمال المستهدفة' ||
         (Array.isArray(r.targetedSections) && r.targetedSections.length > 0)
       );
+
+      // Auto-seed defaultApprovedTargetedWorksReport when no targeted reports exist and not explicitly deleted
+      if (defaultApprovedTargetedWorksReport && targeted.length === 0) {
+        const defaultId = String(defaultApprovedTargetedWorksReport.id);
+        const defaultNum = String(defaultApprovedTargetedWorksReport.reportNumber);
+        const isDefaultDeleted = deletedIds.includes(defaultId) || deletedIds.includes(defaultNum);
+        if (!isDefaultDeleted) {
+          targeted.unshift(defaultApprovedTargetedWorksReport);
+          try {
+            const local = JSON.parse(localStorage.getItem('local_reports') || '[]');
+            const exists = local.some(r => String(r?.reportNumber) === defaultNum || String(r?.id) === defaultId);
+            if (!exists) {
+              local.unshift(defaultApprovedTargetedWorksReport);
+              localStorage.setItem('local_reports', JSON.stringify(local));
+            }
+          } catch (e) {}
+        }
+      }
+
       targeted.sort((a, b) => new Date(b.date || b.createdAt || 0) - new Date(a.date || a.createdAt || 0));
       setReports(targeted);
     } catch (err) {

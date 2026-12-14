@@ -10,6 +10,7 @@ import { persistReportUniversal } from '../utils/reportPersistence.js';
 import { triggerImmediateSync } from '../utils/realtimeSync.js';
 import { OfficialPrintModal } from './OfficialPrintModal';
 import { getAllSupervisors, canonicalizeUsername, getSupervisorInfo } from '../utils/supervisionTeam.js';
+import { RESTORED_APPROVED_FUEL_REPORT } from '../data/mockData.js';
 
 // Clean text and force standard regular Latin digits (0-9)
 const toCleanLatin = (val) => {
@@ -21,55 +22,10 @@ const toCleanLatin = (val) => {
     .replace(/[,٬،]/g, '');
 };
 
-// Default clean initial data for daily fuel report
+// Default approved initial data for daily fuel report (24/10/2026)
 export const initialFuelDailyData = {
-  id: null,
-  reportTitle: 'تقرير كميات الوقود اليومية',
-  reportDate: '',
-  dateFormatted: '',
-  date: '',
-  formattedSlashDate: '',
-  dayName: '',
-  reportNumber: '',
-  reportType: 'تقرير كميات الوقود اليومية',
-  reportCategory: 'fuel',
-  isFuelReport: true,
-  sector: 'المسار العام للطريق',
-  fuelOfficer: 'مسؤول الوقود والمحروقات بالموقع',
-  headOfSupervision: 'رئيس جهاز الإشراف',
-  totalDispatchedLiters: 0.00,
-  totalReceivedLiters: 0.00,
-  totalRemainingLiters: 0.00,
-  fuelAmount: 0.00,
-  fuelItems: [
-    {
-      id: 1,
-      seq: '1',
-      location: '107',
-      dispatchedLiters: '0.00',
-      receivedLiters: '0.00',
-      remainingLiters: '0.00',
-      notes: ''
-    },
-    {
-      id: 2,
-      seq: '2',
-      location: '240',
-      dispatchedLiters: '0.00',
-      receivedLiters: '0.00',
-      remainingLiters: '0.00',
-      notes: ''
-    },
-    {
-      id: 3,
-      seq: '3',
-      location: 'الكسارات',
-      dispatchedLiters: '0.00',
-      receivedLiters: '0.00',
-      remainingLiters: '0.00',
-      notes: ''
-    }
-  ]
+  ...RESTORED_APPROVED_FUEL_REPORT,
+  fuelItems: RESTORED_APPROVED_FUEL_REPORT.fuelItems.map(it => ({ ...it }))
 };
 
 // Safe string cleaner for fuel numbers preventing 'NaN'
@@ -477,8 +433,8 @@ export const FuelDailyReportForm = ({
   // Prepare full printable report object
   const getFullPrintableReport = () => {
     const rawItems = currentData.fuelItems || [];
-    const repDate = reportData.reportDate || new Date().toISOString().split('T')[0];
-    const slashDate = reportData.formattedSlashDate || '';
+    const repDate = reportData.reportDate || '2026-10-24';
+    const slashDate = reportData.formattedSlashDate || '24/10/2026';
 
     return {
       id: reportData.id || ('fuel-daily-' + repDate),
@@ -490,7 +446,7 @@ export const FuelDailyReportForm = ({
       reportNumber: reportData.reportNumber || '',
       date: repDate ? new Date(repDate).toISOString() : new Date().toISOString(),
       reportDate: repDate,
-      dayName: (reportData.dayName || '').replace(/^(يوم\s*)+/gi, '').trim(),
+      dayName: (reportData.dayName || 'السبت').replace(/^(يوم\s*)+/gi, '').trim() || 'السبت',
       formattedSlashDate: slashDate,
       dateFormatted: slashDate,
       sector: reportData.sector || 'المسار العام للطريق',
@@ -828,6 +784,30 @@ export const FuelDailyReportForm = ({
                 title="تحديد تاريخ اليوم"
               >
                 اليوم
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setReportData(prev => ({
+                    ...prev,
+                    reportDate: '2026-10-24',
+                    formattedSlashDate: '24/10/2026',
+                    dayName: 'السبت'
+                  }));
+                }}
+                style={{
+                  fontSize: '0.72rem',
+                  fontWeight: 800,
+                  padding: '0.25rem 0.5rem',
+                  borderRadius: '6px',
+                  background: '#fef3c7',
+                  border: '1px solid #fde68a',
+                  color: '#92400e',
+                  cursor: 'pointer'
+                }}
+                title="تحديد التاريخ المعتمد 24-10-2026"
+              >
+                24/10
               </button>
             </div>
           </div>

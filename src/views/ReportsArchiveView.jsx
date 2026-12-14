@@ -261,7 +261,6 @@ export const ReportsArchiveView = ({ currentUser, onNavigateTab, initialMode = '
       const url = '/api/reports';
       
       const mockReportIds = new Set([
-        'fuel-daily-2026-10-24', 'FUEL-094834_24.10.2026',
         'exec-2026-10-29', '093436_29.10.2026',
         'PHASE-REP-4228', 'REP-P1-8821', 'rep-p1-8821', 'REP-P1-7445', 'rep-p1-7445', 'TW-P1-1044', 'rep-tw-p1-1044',
         'REP-P2-9934', 'rep-p2-9934', 'TW-P2-2055', 'rep-tw-p2-2055', 'QC-REP-3301', 'rep-qc-3301',

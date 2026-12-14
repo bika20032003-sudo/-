@@ -244,19 +244,12 @@ export function isMockOrEmptyFuelReport(r) {
 
   const num = String(r.reportNumber || '').trim();
   const id = String(r.id || '').trim();
-  const notes = String(r.notes || '');
 
   // Missing or empty reportNumber indicates a template/unsaved record
   if (!num || num === "''" || num === 'null' || num === 'undefined') return true;
 
-  // Known mock IDs and numbers
-  if (num === 'FUEL-094834_24.10.2026' || id === 'fuel-daily-2026-10-24' || id === 'fuel-daily-baseline') return true;
-
-  // Mock baseline notes string
-  if (notes.includes('22,738.00') && !num.startsWith('FUEL-REP-')) return true;
-
-  // Mock template officer title with no real items
-  if (r.fuelOfficer === 'مسؤول الوقود والمحروقات بالموقع' && (!r.id || String(r.id).includes('baseline'))) return true;
+  // Empty baseline template marker
+  if (id === 'fuel-daily-baseline') return true;
 
   // Zero-value empty template without real numbers
   const items = Array.isArray(r.fuelItems) ? r.fuelItems : [];
@@ -298,7 +291,6 @@ export function sanitizeLocalReportsStorage() {
 
     // Filter out deleted reports and any legacy demo/mock reports
     const mockReportIds = new Set([
-      'fuel-daily-2026-10-24', 'FUEL-094834_24.10.2026',
       'exec-2026-10-29', '093436_29.10.2026',
       'PHASE-REP-4228', 'REP-P1-8821', 'rep-p1-8821', 'REP-P1-7445', 'rep-p1-7445', 'TW-P1-1044', 'rep-tw-p1-1044',
       'REP-P2-9934', 'rep-p2-9934', 'TW-P2-2055', 'rep-tw-p2-2055', 'QC-REP-3301', 'rep-qc-3301',

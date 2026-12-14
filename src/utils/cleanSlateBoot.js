@@ -1,4 +1,8 @@
-import { OFFICIAL_BASELINE_ROAD_DAILY_REPORT } from '../data/mockData.js';
+import {
+  OFFICIAL_BASELINE_ROAD_DAILY_REPORT,
+  RESTORED_APPROVED_FUEL_REPORT,
+  RESTORED_APPROVED_TARGETED_WORKS_REPORT
+} from '../data/mockData.js';
 
 /**
  * Clean-Slate & Role-Only Identity Boot Utility
@@ -57,11 +61,7 @@ const LEGACY_SEED_REPORT_IDS = new Set([
   'two-phase-certified-2026-10-24',
   '082024_29.10.2026',
   'exec-2026-10-29',
-  '093436_29.10.2026',
-  'target-rep-25-10-2026',
-  'TARGET-25.10.2026',
-  'fuel-daily-2026-10-24',
-  'FUEL-094834_24.10.2026'
+  '093436_29.10.2026'
 ]);
 
 export function runCleanSlateBootMigration() {
@@ -201,6 +201,61 @@ export function runCleanSlateBootMigration() {
         }
       } catch (_) {}
       localStorage.setItem('portal_restore_road_daily_v1', 'done');
+    }
+
+    // 5. Restore Targeted Works & Fuel Daily Reports once
+    if (localStorage.getItem('portal_restore_targeted_fuel_v1') !== 'done') {
+      try {
+        const deletedIds = JSON.parse(localStorage.getItem('deleted_report_ids') || '[]').map(String);
+
+        let localReps = [];
+        try {
+          localReps = JSON.parse(localStorage.getItem('local_reports') || '[]');
+          if (!Array.isArray(localReps)) localReps = [];
+        } catch (_) {
+          localReps = [];
+        }
+
+        // Targeted Works (25/10/2026)
+        const isTargetDeleted = deletedIds.includes('target-rep-25-10-2026') || deletedIds.includes('TARGET-25.10.2026');
+        if (!isTargetDeleted) {
+          const hasTargetInArchive = localReps.some(
+            r => r && (String(r.id) === 'target-rep-25-10-2026' || String(r.reportNumber) === 'TARGET-25.10.2026')
+          );
+          if (!hasTargetInArchive) {
+            localReps.unshift(RESTORED_APPROVED_TARGETED_WORKS_REPORT);
+          }
+        }
+
+        // Fuel Daily Report (24/10/2026)
+        const isFuelDeleted = deletedIds.includes('fuel-daily-2026-10-24') || deletedIds.includes('FUEL-094834_24.10.2026');
+        if (!isFuelDeleted) {
+          let existingFuel = null;
+          try {
+            const rawFuel = localStorage.getItem('fuel_daily_report_data');
+            if (rawFuel) existingFuel = JSON.parse(rawFuel);
+          } catch (_) {}
+
+          const hasValidFuel = existingFuel &&
+            Array.isArray(existingFuel.fuelItems) &&
+            existingFuel.fuelItems.length > 0 &&
+            (Number(existingFuel.totalDispatchedLiters) > 0 || Number(existingFuel.totalRemainingLiters) > 0);
+
+          if (!hasValidFuel) {
+            localStorage.setItem('fuel_daily_report_data', JSON.stringify(RESTORED_APPROVED_FUEL_REPORT));
+          }
+
+          const hasFuelInArchive = localReps.some(
+            r => r && (String(r.id) === 'fuel-daily-2026-10-24' || String(r.reportNumber) === 'FUEL-094834_24.10.2026')
+          );
+          if (!hasFuelInArchive) {
+            localReps.unshift(RESTORED_APPROVED_FUEL_REPORT);
+          }
+        }
+
+        localStorage.setItem('local_reports', JSON.stringify(localReps));
+      } catch (_) {}
+      localStorage.setItem('portal_restore_targeted_fuel_v1', 'done');
     }
   } catch (e) {
     console.warn('Clean slate boot notice:', e);

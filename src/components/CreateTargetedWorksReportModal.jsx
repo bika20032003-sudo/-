@@ -11,13 +11,14 @@ import { saveReportToIndexedDB } from '../utils/secureDatabase.js';
 import { calculateStationLength } from '../utils/engineeringFormulas.js';
 import { persistReportUniversal } from '../utils/reportPersistence.js';
 import { getAllSupervisors, canonicalizeUsername, getSupervisorInfo } from '../utils/supervisionTeam.js';
+import { RESTORED_TARGETED_WORKS_SECTIONS, RESTORED_APPROVED_TARGETED_WORKS_REPORT } from '../data/mockData.js';
 
-// Empty initial sections for Targeted Works (starts completely empty)
+// Approved Targeted Works Data from official document (Sunday 25/10/2026)
 export const emptyTargetedWorksSections = [
   {
     id: 'fdr',
     title: 'أعمال تشغيل FDR',
-    startTimeNote: 'بدء أعمال الفرم',
+    startTimeNote: 'بدء أعمال الفرم الساعه 05:00 صباحاً',
     workItems: [{ id: 1, item: '', stationFrom: '', stationTo: '', length: '', notes: '' }],
     equipmentTitle: 'المعدات والإعداد المطلوبه لفرم FDR',
     equipmentItems: [{ id: 1, name: '', count: '', notes: '' }]
@@ -25,7 +26,7 @@ export const emptyTargetedWorksSections = [
   {
     id: 'base_course',
     title: 'أعمال طبقة الأساس',
-    startTimeNote: 'بدء أعمال طبقة الأساس',
+    startTimeNote: 'بدء أعمال طبقة الأساس الساعه 06:00 صباحاً',
     workItems: [{ id: 1, item: '', stationFrom: '', stationTo: '', length: '', notes: '' }],
     equipmentTitle: 'المعدات والإعداد المطلوبه لطبقة الأساس والطريق الخدمي',
     equipmentItems: [{ id: 1, name: '', count: '', notes: '' }]
@@ -33,20 +34,16 @@ export const emptyTargetedWorksSections = [
   {
     id: 'asphalt',
     title: 'أعمال طبقة الاسفلت 6 سم محسن',
-    startTimeNote: 'بدء عمل خلاطة الاسفلت',
+    startTimeNote: 'بدء عمل خلاطة الاسفلت الساعه 06:00 صباحاً',
     workItems: [{ id: 1, item: '', stationFrom: '', stationTo: '', length: '', notes: '' }],
     equipmentTitle: 'المعدات والإعداد المطلوبه لإسفلت',
     equipmentItems: [{ id: 1, name: '', count: '', notes: '' }]
   }
 ];
 
-export const initialTargetedWorksSections = emptyTargetedWorksSections.map(s => ({
-  ...s,
-  workItems: s.workItems.map(w => ({ ...w })),
-  equipmentItems: s.equipmentItems.map(e => ({ ...e }))
-}));
+export const initialTargetedWorksSections = RESTORED_TARGETED_WORKS_SECTIONS;
 
-export const defaultApprovedTargetedWorksReport = null;
+export const defaultApprovedTargetedWorksReport = RESTORED_APPROVED_TARGETED_WORKS_REPORT;
 
 export const CreateTargetedWorksReportModal = ({ 
   isOpen, 
@@ -66,24 +63,24 @@ export const CreateTargetedWorksReportModal = ({
     return days[date.getDay()] || 'الأحد';
   };
 
-  // Start completely empty by default
-  const defaultDateStr = '';
+  // Pre-fill with approved document date (Sunday 25/10/2026)
+  const defaultDateStr = '2026-10-25';
   const userSector = currentUser?.sector || 'المسار العام للطريق';
   const isSectorB = userSector.includes('B') || userSector.includes('الثانية');
 
   // Form State
   const [reportDate, setReportDate] = useState(defaultDateStr);
-  const [dayName, setDayName] = useState('');
+  const [dayName, setDayName] = useState('الأحد');
   const [sector, setSector] = useState(isSectorB ? 'المرحلة الثانية' : 'المسار العام للطريق');
-  const [reportNumber, setReportNumber] = useState('');
+  const [reportNumber, setReportNumber] = useState('TARGET-25.10.2026');
 
   // Signatures
   const [sectorDirector, setSectorDirector] = useState((typeof window !== 'undefined' && localStorage.getItem('system_default_sector_director')) || 'مهندس مشرف (المرحلة الأولى)');
   const [ownerRepresentative, setOwnerRepresentative] = useState('مدير المشروع');
 
-  // Form Sections & Fields initialized empty
+  // Form Sections & Fields initialized with approved data
   const [sections, setSections] = useState(() => 
-    emptyTargetedWorksSections.map(s => ({
+    initialTargetedWorksSections.map(s => ({
       ...s,
       workItems: s.workItems.map(w => ({ ...w })),
       equipmentItems: s.equipmentItems.map(e => ({ ...e }))
@@ -114,13 +111,13 @@ export const CreateTargetedWorksReportModal = ({
         })));
       }
     } else {
-      setReportDate('');
-      setDayName('');
+      setReportDate('2026-10-25');
+      setDayName('الأحد');
       setSector('المسار العام للطريق');
-      setReportNumber('');
+      setReportNumber('TARGET-25.10.2026');
       setSectorDirector((typeof window !== 'undefined' && localStorage.getItem('system_default_sector_director')) || 'مهندس مشرف (المرحلة الأولى)');
       setOwnerRepresentative('مدير المشروع');
-      setSections(emptyTargetedWorksSections.map(s => ({
+      setSections(initialTargetedWorksSections.map(s => ({
         ...s,
         workItems: s.workItems.map(w => ({ ...w })),
         equipmentItems: s.equipmentItems.map(e => ({ ...e }))
@@ -129,20 +126,20 @@ export const CreateTargetedWorksReportModal = ({
   }, [isOpen, reportToEdit]);
 
   const handleRestoreApprovedData = () => {
-    setReportDate('');
-    setDayName('');
+    setReportDate('2026-10-25');
+    setDayName('الأحد');
     setSector('المسار العام للطريق');
-    setReportNumber('');
+    setReportNumber('TARGET-25.10.2026');
     setSectorDirector((typeof window !== 'undefined' && localStorage.getItem('system_default_sector_director')) || 'مهندس مشرف (المرحلة الأولى)');
     setOwnerRepresentative('مدير المشروع');
-    setSections(emptyTargetedWorksSections.map(s => ({
+    setSections(initialTargetedWorksSections.map(s => ({
       ...s,
       workItems: s.workItems.map(w => ({ ...w })),
       equipmentItems: s.equipmentItems.map(e => ({ ...e }))
     })));
     setStatusMessage({
       type: 'success',
-      text: 'تم تفريغ الحقول وتجهيز نموذج الأعمال المستهدفة لإدخال بيانات جديدة!'
+      text: 'تمت استعادة كافة البيانات المعتمدة لتقرير الأعمال المستهدفة ليوم الأحد 25-10-2026 بنجاح!'
     });
   };
 
@@ -806,6 +803,24 @@ export const CreateTargetedWorksReportModal = ({
                 }}
               />
               <div style={{ display: 'flex', gap: '0.35rem', marginTop: '0.35rem' }}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    handleDateChange('2026-10-25');
+                  }}
+                  style={{
+                    padding: '0.2rem 0.5rem',
+                    borderRadius: '5px',
+                    background: reportDate === '2026-10-25' ? '#0284c7' : '#e0f2fe',
+                    border: '1px solid #bae6fd',
+                    fontSize: '0.74rem',
+                    fontWeight: 800,
+                    color: reportDate === '2026-10-25' ? '#fff' : '#0369a1',
+                    cursor: 'pointer'
+                  }}
+                >
+                  الأحد 25-10 (معتمد) 📌
+                </button>
                 <button
                   type="button"
                   onClick={() => {
